@@ -1,0 +1,1061 @@
+{
+ "version": "1.0",
+ "fecha": "2026-12-09",
+ "reglas_visibles": [
+  "enunciado",
+  "instruccion_en",
+  "opciones",
+  "explicacion",
+  "estimulo.texto",
+  "estimulo.titulo",
+  "estimulo.audio",
+  "nota_estudiante"
+ ],
+ "mezclar_opciones": true,
+ "niveles": {
+  "A1": {
+   "estimulos": [
+    {
+     "id": "A1-L1",
+     "tipo": "lectura",
+     "titulo": "Quito",
+     "texto": "Hoy estoy en Quito, la capital de Ecuador. La ciudad está en los Andes, a unos 2850 metros de altura. Desde una plaza veo techos rojos y, a lo lejos, el volcán Pichincha. El aire es fresco. Mi primo vive en Guayaquil, junto al mar. Allí el aire es cálido. Aquí uso una chaqueta."
+    },
+    {
+     "id": "A1-A1",
+     "tipo": "audio",
+     "titulo": "En la panadería",
+     "audio": "audio/lectura16.mp3",
+     "duracion_s": 42,
+     "nota_estudiante": "Escucha el audio (puedes oírlo dos veces)."
+    }
+   ],
+   "items": [
+    {
+     "id": "A1-01",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Mi hermana ___ de Chile.",
+     "opciones": [
+      "es",
+      "está",
+      "soy",
+      "son"
+     ],
+     "correcta": "es",
+     "explicacion": "Para el origen usamos «ser»: «Mi hermana es de Chile».",
+     "instruccion_en": "Choose the correct word."
+    },
+    {
+     "id": "A1-02",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "En mi ciudad ___ un parque muy grande.",
+     "opciones": [
+      "hay",
+      "está",
+      "es",
+      "tiene"
+     ],
+     "correcta": "hay",
+     "explicacion": "Para decir que algo existe usamos «hay»: «Hay un parque».",
+     "instruccion_en": "Choose the correct word."
+    },
+    {
+     "id": "A1-03",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Tengo ___ casa pequeña cerca del centro.",
+     "opciones": [
+      "una",
+      "un",
+      "uno",
+      "unos"
+     ],
+     "correcta": "una",
+     "explicacion": "«Casa» es femenina: «una casa».",
+     "instruccion_en": "Choose the correct word."
+    },
+    {
+     "id": "A1-04",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "A mí ___ gusta el café por la mañana.",
+     "opciones": [
+      "me",
+      "yo",
+      "mi",
+      "te"
+     ],
+     "correcta": "me",
+     "explicacion": "Decimos «a mí me gusta».",
+     "instruccion_en": "Choose the correct word."
+    },
+    {
+     "id": "A1-05",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Todos los días, yo ___ a las siete.",
+     "opciones": [
+      "me levanto",
+      "se levanta",
+      "me levantas",
+      "te levanto"
+     ],
+     "correcta": "me levanto",
+     "explicacion": "Con «yo» usamos «me levanto».",
+     "instruccion_en": "Choose the correct answer."
+    },
+    {
+     "id": "A1-06",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "¿Dónde ___ tu escuela?",
+     "opciones": [
+      "está",
+      "es",
+      "hay",
+      "son"
+     ],
+     "correcta": "está",
+     "explicacion": "Para preguntar por el lugar usamos «estar»: «¿Dónde está…?».",
+     "instruccion_en": "Choose the correct word."
+    },
+    {
+     "id": "A1-07",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "En invierno uso una ___ cuando hace frío.",
+     "opciones": [
+      "chaqueta",
+      "sandalia",
+      "bañador",
+      "helado"
+     ],
+     "correcta": "chaqueta",
+     "explicacion": "La chaqueta es una ropa para el frío.",
+     "instruccion_en": "Choose the correct word."
+    },
+    {
+     "id": "A1-08",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "En el restaurante, pido la ___ para ver los platos.",
+     "opciones": [
+      "carta",
+      "cuenta",
+      "propina",
+      "mesa"
+     ],
+     "correcta": "carta",
+     "explicacion": "En un restaurante, la carta tiene los platos y los precios.",
+     "instruccion_en": "Choose the correct word."
+    },
+    {
+     "id": "A1-09",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Dónde está Quito?",
+     "opciones": [
+      "En los Andes",
+      "Junto al mar",
+      "En una isla",
+      "En el desierto"
+     ],
+     "correcta": "En los Andes",
+     "explicacion": "El texto dice: «La ciudad está en los Andes».",
+     "estimulo": "A1-L1",
+     "instruccion_en": "Read the text and choose the answer."
+    },
+    {
+     "id": "A1-10",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Cómo es el aire en Guayaquil?",
+     "opciones": [
+      "Cálido",
+      "Fresco",
+      "Frío",
+      "Muy seco"
+     ],
+     "correcta": "Cálido",
+     "explicacion": "En Guayaquil, junto al mar, «el aire es cálido».",
+     "estimulo": "A1-L1",
+     "instruccion_en": "Read the text and choose the answer."
+    },
+    {
+     "id": "A1-11",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué usa la persona en Quito?",
+     "opciones": [
+      "Una chaqueta",
+      "Un sombrero",
+      "Unas sandalias",
+      "Un paraguas"
+     ],
+     "correcta": "Una chaqueta",
+     "explicacion": "El texto dice: «Aquí uso una chaqueta».",
+     "estimulo": "A1-L1",
+     "instruccion_en": "Read the text and choose the answer."
+    },
+    {
+     "id": "A1-12",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué moneda usan en Ecuador?",
+     "opciones": [
+      "El dólar",
+      "El peso",
+      "El sol",
+      "El euro"
+     ],
+     "correcta": "El dólar",
+     "explicacion": "En Ecuador pagan en dólares.",
+     "estimulo": "A1-A1",
+     "instruccion_en": "Listen and choose the answer."
+    },
+    {
+     "id": "A1-13",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué compra la persona esta tarde?",
+     "opciones": [
+      "Un jugo",
+      "Un pan",
+      "Una chaqueta",
+      "Un helado"
+     ],
+     "correcta": "Un jugo",
+     "explicacion": "Al final dice: «voy a comprar también un jugo».",
+     "estimulo": "A1-A1",
+     "instruccion_en": "Listen and choose the answer."
+    },
+    {
+     "id": "A1-14",
+     "nivel": "A1",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Mi casa ___ cerca del parque.",
+     "aceptadas": [
+      "está",
+      "esta"
+     ],
+     "incorrectas": [
+      "es",
+      "hay"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Para la ubicación usamos «estar»: «Mi casa está cerca del parque».",
+     "instruccion_en": "Write the missing word."
+    },
+    {
+     "id": "A1-15",
+     "nivel": "A1",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Yo ___ café por la mañana. (beber)",
+     "aceptadas": [
+      "bebo"
+     ],
+     "incorrectas": [
+      "bebe",
+      "bebes",
+      "beber",
+      "beben"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Con «yo», el verbo termina en -o: «bebo».",
+     "instruccion_en": "Write the correct form of the verb."
+    }
+   ]
+  },
+  "A2": {
+   "estimulos": [
+    {
+     "id": "A2-L1",
+     "tipo": "lectura",
+     "titulo": "Un día en Cuzco",
+     "texto": "En julio fui a Cuzco, en Perú. La ciudad está en los Andes, a unos 3400 metros de altura. Caminé hacia la plaza principal. Vi piedras grandes en las paredes de las calles. Un señor me dijo: «Estas piedras son de los incas». Me senté un rato en la plaza, tomé agua y miré las montañas."
+    },
+    {
+     "id": "A2-A1",
+     "tipo": "audio",
+     "titulo": "La Feria de las Flores",
+     "audio": "audio/lectura22.mp3",
+     "duracion_s": 65,
+     "nota_estudiante": "Escucha el audio (puedes oírlo dos veces)."
+    }
+   ],
+   "items": [
+    {
+     "id": "A2-01",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Ayer yo ___ al cine con un amigo.",
+     "opciones": [
+      "fui",
+      "iba",
+      "voy",
+      "fue"
+     ],
+     "correcta": "fui",
+     "explicacion": "Una acción terminada en un momento pasado: «Ayer fui al cine»."
+    },
+    {
+     "id": "A2-02",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Cuando era niño, siempre ___ en bicicleta al colegio.",
+     "opciones": [
+      "iba",
+      "fui",
+      "voy",
+      "he ido"
+     ],
+     "correcta": "iba",
+     "explicacion": "Para una costumbre del pasado usamos el imperfecto: «iba»."
+    },
+    {
+     "id": "A2-03",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Este regalo es ___ mi amiga Laura.",
+     "opciones": [
+      "para",
+      "por",
+      "a",
+      "de por"
+     ],
+     "correcta": "para",
+     "explicacion": "«Para» indica el destinatario: «un regalo para Laura»."
+    },
+    {
+     "id": "A2-04",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "—¿Compraste el pan? —Sí, ___ compré en la panadería.",
+     "opciones": [
+      "lo",
+      "la",
+      "le",
+      "se"
+     ],
+     "correcta": "lo",
+     "explicacion": "«Pan» es masculino: usamos «lo»."
+    },
+    {
+     "id": "A2-05",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Hoy ___ muy contenta porque es viernes.",
+     "opciones": [
+      "estoy",
+      "soy",
+      "tengo",
+      "hay"
+     ],
+     "correcta": "estoy",
+     "explicacion": "Un estado de ánimo de hoy usa «estar»: «estoy contenta»."
+    },
+    {
+     "id": "A2-06",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Por favor, ___ la puerta.",
+     "opciones": [
+      "cierra",
+      "cierras",
+      "cerrar",
+      "cerrando"
+     ],
+     "correcta": "cierra",
+     "explicacion": "Para dar una orden a «tú» usamos el imperativo: «cierra»."
+    },
+    {
+     "id": "A2-07",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "En el aeropuerto, dejo mi ___ antes de subir al avión.",
+     "opciones": [
+      "equipaje",
+      "receta",
+      "vestido",
+      "cocina"
+     ],
+     "correcta": "equipaje",
+     "explicacion": "El equipaje son las maletas de un viaje."
+    },
+    {
+     "id": "A2-08",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Quiero reservar una ___ en el hotel para dos noches.",
+     "opciones": [
+      "habitación",
+      "cocina",
+      "carta",
+      "maleta"
+     ],
+     "correcta": "habitación",
+     "explicacion": "En un hotel reservamos una habitación."
+    },
+    {
+     "id": "A2-09",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Cuándo viajó la persona a Cuzco?",
+     "opciones": [
+      "En julio",
+      "En marzo",
+      "En agosto",
+      "En enero"
+     ],
+     "correcta": "En julio",
+     "explicacion": "El texto dice: «En julio fui a Cuzco».",
+     "estimulo": "A2-L1"
+    },
+    {
+     "id": "A2-10",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿De quién son las piedras grandes?",
+     "opciones": [
+      "De los incas",
+      "De un señor de la plaza",
+      "De unos turistas",
+      "De una escuela"
+     ],
+     "correcta": "De los incas",
+     "explicacion": "Un señor dijo: «Estas piedras son de los incas».",
+     "estimulo": "A2-L1"
+    },
+    {
+     "id": "A2-11",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué hizo en la plaza?",
+     "opciones": [
+      "Se sentó, tomó agua y miró las montañas",
+      "Compró piedras y flores",
+      "Habló con un guía por teléfono",
+      "Esperó el autobús"
+     ],
+     "correcta": "Se sentó, tomó agua y miró las montañas",
+     "explicacion": "Al final del texto: se sentó, tomó agua y miró las montañas.",
+     "estimulo": "A2-L1"
+    },
+    {
+     "id": "A2-12",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Cuándo se celebra la Feria de las Flores?",
+     "opciones": [
+      "En agosto",
+      "En marzo",
+      "En julio",
+      "En diciembre"
+     ],
+     "correcta": "En agosto",
+     "explicacion": "La feria se celebra cada año en agosto.",
+     "estimulo": "A2-A1"
+    },
+    {
+     "id": "A2-13",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué llevan los silleteros en la espalda?",
+     "opciones": [
+      "Una estructura de madera con flores",
+      "Una mochila con agua",
+      "Un instrumento de música",
+      "Una bandera"
+     ],
+     "correcta": "Una estructura de madera con flores",
+     "explicacion": "Llevan una silleta: una estructura de madera llena de flores.",
+     "estimulo": "A2-A1"
+    },
+    {
+     "id": "A2-14",
+     "nivel": "A2",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Ayer nosotros ___ pizza en casa. (comer)",
+     "aceptadas": [
+      "comimos"
+     ],
+     "incorrectas": [
+      "comemos",
+      "comíamos",
+      "comió",
+      "comí"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Una acción terminada: «ayer comimos»."
+    },
+    {
+     "id": "A2-15",
+     "nivel": "A2",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Mañana ___ a visitar un museo con mi amiga. (yo, ir)",
+     "aceptadas": [
+      "voy"
+     ],
+     "incorrectas": [
+      "va",
+      "vas",
+      "vamos",
+      "iré a"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Para un plan usamos «ir a + infinitivo»: «voy a visitar»."
+    }
+   ]
+  },
+  "B1": {
+   "estimulos": [
+    {
+     "id": "B1-L1",
+     "tipo": "lectura",
+     "titulo": "«Llego a las cinco»",
+     "texto": "En Bogotá, una amiga me escribió: «Ven el sábado. Llegamos a las cinco». Yo puse una alarma, tomé un taxi y toqué el timbre a las cinco en punto. Natalia abrió con el pelo todavía mojado y se rió: «¡Ya llegaste! Yo pensaba que venías un poco más tarde». La casa olía a comida, pero la mesa no estaba lista. Para mí, «a las cinco» era una hora exacta. Para aquella reunión en casa, «a las cinco» era más bien el comienzo de la tarde, no un reloj de estación."
+    },
+    {
+     "id": "B1-A1",
+     "tipo": "audio",
+     "titulo": "El mate",
+     "audio": "audio/lectura09.mp3",
+     "duracion_s": 88,
+     "nota_estudiante": "Escucha el audio (puedes oírlo dos veces)."
+    }
+   ],
+   "items": [
+    {
+     "id": "B1-01",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Mientras yo ___ la cena, mi amigo llamó por teléfono.",
+     "opciones": [
+      "preparaba",
+      "preparé",
+      "preparo",
+      "he preparado"
+     ],
+     "correcta": "preparaba",
+     "explicacion": "Una acción en desarrollo interrumpida por otra usa el imperfecto: «preparaba»."
+    },
+    {
+     "id": "B1-02",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Quiero que tú ___ conmigo a la fiesta.",
+     "opciones": [
+      "vengas",
+      "vienes",
+      "venir",
+      "vendrás"
+     ],
+     "correcta": "vengas",
+     "explicacion": "Después de «querer que» usamos el subjuntivo: «vengas»."
+    },
+    {
+     "id": "B1-03",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Si tuviera más tiempo, ___ un curso de cocina.",
+     "opciones": [
+      "haría",
+      "hago",
+      "haré",
+      "hacía"
+     ],
+     "correcta": "haría",
+     "explicacion": "En «si + imperfecto de subjuntivo» usamos el condicional: «haría»."
+    },
+    {
+     "id": "B1-04",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "En Uruguay, el mate ___ en grupo.",
+     "opciones": [
+      "se toma",
+      "se toman",
+      "toma",
+      "tomas"
+     ],
+     "correcta": "se toma",
+     "explicacion": "Con «se» impersonal y un sustantivo singular: «el mate se toma»."
+    },
+    {
+     "id": "B1-05",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "No ___ tarde, por favor.",
+     "opciones": [
+      "llegues",
+      "llega",
+      "llegar",
+      "llegas"
+     ],
+     "correcta": "llegues",
+     "explicacion": "La orden negativa usa el subjuntivo: «no llegues»."
+    },
+    {
+     "id": "B1-06",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "—¿Me prestas tu libro? —Claro, ahora ___ presto.",
+     "opciones": [
+      "te lo",
+      "se lo",
+      "me lo",
+      "lo te"
+     ],
+     "correcta": "te lo",
+     "explicacion": "«A ti» + «el libro»: «te lo presto»."
+    },
+    {
+     "id": "B1-07",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "El ___ dice que mañana habrá lluvia en todo el país.",
+     "opciones": [
+      "pronóstico",
+      "titular",
+      "anuncio",
+      "reportaje"
+     ],
+     "correcta": "pronóstico",
+     "explicacion": "El pronóstico del tiempo dice qué clima habrá."
+    },
+    {
+     "id": "B1-08",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Los vecinos separan el vidrio y el papel para el ___.",
+     "opciones": [
+      "reciclaje",
+      "recibo",
+      "recado",
+      "reclamo"
+     ],
+     "correcta": "reciclaje",
+     "explicacion": "El reciclaje es separar los materiales para usarlos otra vez."
+    },
+    {
+     "id": "B1-09",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Por qué se rió Natalia cuando abrió la puerta?",
+     "opciones": [
+      "Porque la persona llegó muy temprano",
+      "Porque la persona llegó tarde",
+      "Porque no encontró el timbre",
+      "Porque la comida ya estaba lista"
+     ],
+     "correcta": "Porque la persona llegó muy temprano",
+     "explicacion": "Natalia dijo: «Yo pensaba que venías un poco más tarde».",
+     "estimulo": "B1-L1"
+    },
+    {
+     "id": "B1-10",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Cómo estaba la casa cuando llegó la persona?",
+     "opciones": [
+      "Olía a comida, pero la mesa no estaba lista",
+      "Estaba llena de invitados",
+      "Estaba vacía y sin luz",
+      "La mesa estaba lista y todos comían"
+     ],
+     "correcta": "Olía a comida, pero la mesa no estaba lista",
+     "explicacion": "El texto: «La casa olía a comida, pero la mesa no estaba lista».",
+     "estimulo": "B1-L1"
+    },
+    {
+     "id": "B1-11",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "Según el texto, ¿qué significaba «a las cinco» en esa reunión?",
+     "opciones": [
+      "El comienzo de la tarde, no una hora exacta",
+      "Una hora exacta, como en una estación",
+      "La hora de la cena",
+      "La hora de salir de la casa"
+     ],
+     "correcta": "El comienzo de la tarde, no una hora exacta",
+     "explicacion": "Para esa reunión, «a las cinco» era más bien un marco de tiempo.",
+     "estimulo": "B1-L1"
+    },
+    {
+     "id": "B1-12",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "Según Sofía, ¿qué significa «gracias» al tomar mate?",
+     "opciones": [
+      "«Ya no quiero más»",
+      "«Está muy rico»",
+      "«Prepara otro»",
+      "«Pásalo rápido»"
+     ],
+     "correcta": "«Ya no quiero más»",
+     "explicacion": "Sofía explica que aquí «gracias» significa «ya no quiero más».",
+     "estimulo": "B1-A1"
+    },
+    {
+     "id": "B1-13",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Por qué se rió la persona que cuenta la historia?",
+     "opciones": [
+      "Porque en su país «gracias» es lo primero que se dice",
+      "Porque el mate estaba muy dulce",
+      "Porque la bombilla era muy pequeña",
+      "Porque Sofía habló muy rápido"
+     ],
+     "correcta": "Porque en su país «gracias» es lo primero que se dice",
+     "explicacion": "Se rió porque en su país «gracias» es lo primero que sale de la boca.",
+     "estimulo": "B1-A1"
+    },
+    {
+     "id": "B1-14",
+     "nivel": "B1",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Si ___ más dinero, viajaría por el mundo. (yo, tener)",
+     "aceptadas": [
+      "tuviera",
+      "tuviese"
+     ],
+     "incorrectas": [
+      "tengo",
+      "tendría",
+      "tenía",
+      "tuve"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Después de «si» + hipótesis usamos el imperfecto de subjuntivo: «tuviera»."
+    },
+    {
+     "id": "B1-15",
+     "nivel": "B1",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Cuando llegué a casa, mi amigo ya ___ la cena. (preparar)",
+     "aceptadas": [
+      "había preparado",
+      "habia preparado",
+      "tenía preparada",
+      "tenia preparada"
+     ],
+     "incorrectas": [
+      "preparó",
+      "preparaba",
+      "ha preparado",
+      "preparado"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Una acción anterior a otra del pasado usa el pluscuamperfecto: «había preparado»."
+    }
+   ]
+  },
+  "B2": {
+   "estimulos": [
+    {
+     "id": "B2-L1",
+     "tipo": "lectura",
+     "titulo": "Cuando «ahorita» no es ahora",
+     "texto": "En una oficina de Ciudad de México pedí un documento que, según mi calendario, necesitaba «ahora». «Te lo mando ahorita», me dijeron, con una sonrisa amable. Yo me quedé cerca del correo, seguro de que el archivo iba a llegar en cinco minutos. Pasó una hora. No llegó. Sentí, primero, que me habían tomado el pelo. Después entendí que el problema no era la mala fe: era el reloj con el que yo había traducido la palabra. «Ahorita», en muchos países de Hispanoamérica, no siempre significa «en este instante»."
+    },
+    {
+     "id": "B2-A1",
+     "tipo": "audio",
+     "titulo": "La siesta",
+     "audio": "audio/lectura10.mp3",
+     "duracion_s": 128,
+     "nota_estudiante": "Escucha el audio (puedes oírlo dos veces)."
+    }
+   ],
+   "items": [
+    {
+     "id": "B2-01",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Si me hubieras avisado, yo ___ a buscarte.",
+     "opciones": [
+      "habría ido",
+      "iría",
+      "fui",
+      "había ido"
+     ],
+     "correcta": "habría ido",
+     "explicacion": "Una hipótesis imposible del pasado: «si hubieras… habría ido»."
+    },
+    {
+     "id": "B2-02",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Aunque mañana ___, iremos a la playa.",
+     "opciones": [
+      "llueva",
+      "llueve",
+      "lloverá",
+      "llovía"
+     ],
+     "correcta": "llueva",
+     "explicacion": "Para una posibilidad futura después de «aunque» usamos el subjuntivo."
+    },
+    {
+     "id": "B2-03",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Busco una secretaria que ___ tres idiomas.",
+     "opciones": [
+      "hable",
+      "habla",
+      "hablará",
+      "hablaba"
+     ],
+     "correcta": "hable",
+     "explicacion": "Si no conozco a la persona, la relativa usa el subjuntivo: «que hable»."
+    },
+    {
+     "id": "B2-04",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "El puente ___ por una empresa española en 1990.",
+     "opciones": [
+      "fue construido",
+      "se construyen",
+      "está construyendo",
+      "ha construido"
+     ],
+     "correcta": "fue construido",
+     "explicacion": "Pasiva en pasado con agente: «fue construido por»."
+    },
+    {
+     "id": "B2-05",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Me acuerdo ___ mi primer viaje a Perú.",
+     "opciones": [
+      "de",
+      "en",
+      "a",
+      "con"
+     ],
+     "correcta": "de",
+     "explicacion": "El verbo «acordarse» lleva «de»: «me acuerdo de»."
+    },
+    {
+     "id": "B2-06",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "El desfile se celebró ___ la lluvia.",
+     "opciones": [
+      "a pesar de",
+      "aunque",
+      "porque de",
+      "ya que"
+     ],
+     "correcta": "a pesar de",
+     "explicacion": "«A pesar de» va con un sustantivo: «a pesar de la lluvia»."
+    },
+    {
+     "id": "B2-07",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "El director intentó ___ a los empleados para que aceptaran el nuevo horario.",
+     "opciones": [
+      "convencer",
+      "vencer",
+      "ganar",
+      "vender"
+     ],
+     "correcta": "convencer",
+     "explicacion": "«Convencer» es lograr que otra persona acepte una idea."
+    },
+    {
+     "id": "B2-08",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Esa pintura forma parte del ___ cultural del país.",
+     "opciones": [
+      "patrimonio",
+      "patrón",
+      "paisaje",
+      "presupuesto"
+     ],
+     "correcta": "patrimonio",
+     "explicacion": "El patrimonio cultural son las obras y tradiciones importantes de un país."
+    },
+    {
+     "id": "B2-09",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Por qué se quedó la persona cerca del correo?",
+     "opciones": [
+      "Creía que el archivo llegaría en pocos minutos",
+      "Quería hablar con la oficina por teléfono",
+      "No tenía otro trabajo que hacer",
+      "Le habían pedido que esperara una hora"
+     ],
+     "correcta": "Creía que el archivo llegaría en pocos minutos",
+     "explicacion": "Estaba «seguro de que el archivo iba a llegar en cinco minutos».",
+     "estimulo": "B2-L1"
+    },
+    {
+     "id": "B2-10",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "Según el autor, ¿cuál era el verdadero problema?",
+     "opciones": [
+      "Había traducido «ahorita» con su propia idea del tiempo",
+      "La oficina trabajaba con mala fe",
+      "El correo no funcionaba en México",
+      "No había pedido el documento a tiempo"
+     ],
+     "correcta": "Había traducido «ahorita» con su propia idea del tiempo",
+     "explicacion": "El problema era «el reloj con el que yo había traducido la palabra».",
+     "estimulo": "B2-L1"
+    },
+    {
+     "id": "B2-11",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "En el texto, «me habían tomado el pelo» significa que...",
+     "opciones": [
+      "se habían burlado de él o lo habían engañado",
+      "le habían cortado el pelo",
+      "le habían dado un buen consejo",
+      "lo habían tratado con mucha prisa"
+     ],
+     "correcta": "se habían burlado de él o lo habían engañado",
+     "explicacion": "«Tomar el pelo» es burlarse de alguien o engañarlo.",
+     "estimulo": "B2-L1"
+    },
+    {
+     "id": "B2-12",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué imagen de España tenía el narrador al llegar a Madrid?",
+     "opciones": [
+      "Calles vacías y gente dormida después del almuerzo",
+      "Ciudades llenas de turistas toda la noche",
+      "Oficinas abiertas a todas horas",
+      "Plazas con mucho ruido por la tarde"
+     ],
+     "correcta": "Calles vacías y gente dormida después del almuerzo",
+     "explicacion": "Llegó con «persianas cerradas, calles vacías y una nación entera dormida».",
+     "estimulo": "B2-A1"
+    },
+    {
+     "id": "B2-13",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué opina el narrador sobre «todo el mundo duerme la siesta»?",
+     "opciones": [
+      "Que es un estereotipo, no un dato",
+      "Que es una costumbre general en toda España",
+      "Que solo ocurre en las ciudades grandes",
+      "Que desapareció hace años"
+     ],
+     "correcta": "Que es un estereotipo, no un dato",
+     "explicacion": "Dice que es «un estereotipo cómodo».",
+     "estimulo": "B2-A1"
+    },
+    {
+     "id": "B2-14",
+     "nivel": "B2",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Si lo hubiera sabido, te lo ___ ayer. (decir)",
+     "aceptadas": [
+      "habría dicho",
+      "habria dicho",
+      "hubiera dicho"
+     ],
+     "incorrectas": [
+      "dije",
+      "decía",
+      "diría",
+      "había dicho"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Hipótesis imposible del pasado: «habría dicho»."
+    },
+    {
+     "id": "B2-15",
+     "nivel": "B2",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Es importante que todos ___ a la reunión. (venir)",
+     "aceptadas": [
+      "vengan"
+     ],
+     "incorrectas": [
+      "vienen",
+      "venir",
+      "vendrán",
+      "vendrían"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Después de «es importante que» usamos el subjuntivo: «vengan»."
+    }
+   ]
+  }
+ }
+}
