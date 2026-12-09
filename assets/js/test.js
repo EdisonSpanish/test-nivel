@@ -7,7 +7,7 @@
   var CONTACTO = 'https://www.edisonspanish.com/#section-5b0a4ba521825';
   // Envío de resultados a Edison: pestaña «Test de nivel» de «Resultados Juegos» (Apps Script, rama tipo "test_nivel").
   // Dejar vacío hasta que ese Apps Script esté actualizado (Nueva versión): si no, el envío caería en «Hoja 1».
-  var URL_RESULTADOS = '';
+  var URL_RESULTADOS = 'https://script.google.com/macros/s/AKfycbxV0t3pXqkob4MUsPStdGxk-cEL9WFroHF6TOJ1hpmfFaYVNc7qfhQNLfhvRoxUGBVJ/exec';
   var CLAVE = 'test-nivel:ultimo';
   var HABILIDADES = [['gramatica', 'Grammar'], ['vocabulario', 'Vocabulary'], ['lectura', 'Reading'], ['escucha', 'Listening'], ['escritura', 'Writing']];
   var EXPLICA = {
