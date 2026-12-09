@@ -5,8 +5,9 @@
   var UMBRAL = 11;            // ≥ 70 % de 15
   var MAX_REPRO = 2;          // cada audio, máximo 2 veces
   var CONTACTO = 'https://www.edisonspanish.com/#section-5b0a4ba521825';
-  // Envío de resultados a Edison: dejar vacío hasta que Edison decida el destino (hoja o correo).
-  var ENVIO_URL = '';
+  // Envío de resultados a Edison: pestaña «Test de nivel» de «Resultados Juegos» (Apps Script, rama tipo "test_nivel").
+  // Dejar vacío hasta que ese Apps Script esté actualizado (Nueva versión): si no, el envío caería en «Hoja 1».
+  var URL_RESULTADOS = '';
   var CLAVE = 'test-nivel:ultimo';
   var HABILIDADES = [['gramatica', 'Grammar'], ['vocabulario', 'Vocabulary'], ['lectura', 'Reading'], ['escucha', 'Listening'], ['escritura', 'Writing']];
   var EXPLICA = {
@@ -82,23 +83,20 @@
     return m + ' min ' + (s % 60) + ' s';
   }
 
+  function alumnoActual() {
+    try { var a = window.EdisonAcceso && EdisonAcceso.alumno && EdisonAcceso.alumno(); return a && a.correo ? a : null; } catch (e) { return null; }
+  }
+
   /* ---------- pantallas ---------- */
   function pantallaInicio() {
     S = null;
-    var nombre = h('input', { type: 'text', id: 'nombre', autocomplete: 'name', required: true });
-    var email = h('input', { type: 'email', id: 'email', autocomplete: 'email', required: true });
-    var err = h('p', { class: 'error', role: 'alert', hidden: true });
-    var form = h('form', { novalidate: true, onsubmit: function (ev) {
-      ev.preventDefault();
-      var n = nombre.value.trim(), e = email.value.trim();
-      if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = 'Please enter your name and a valid email.'; err.hidden = false; return; }
-      empezar(n, e);
-    } }, [
-      h('label', { for: 'nombre' }, ['Your name']), nombre,
-      h('label', { for: 'email' }, ['Your email']), email,
-      err,
-      h('div', { class: 'acciones' }, [h('button', { class: 'btn', type: 'submit' }, ['Start the test'])]),
-      h('p', { class: 'privacidad' }, ['Privacy: your name, email and answers are used only by Edison to review your level and contact you about your trial class. They are not shared with anyone else.'])
+    var al = alumnoActual();
+    var form = h('div', { class: 'acciones' }, [
+      h('button', { class: 'btn', type: 'button', onclick: function () {
+        var a = alumnoActual();
+        if (!a) { location.reload(); return; }
+        empezar(a.nombre || a.correo, a.correo);
+      } }, ['Start the test'])
     ]);
     mostrar([
       h('h1', { text: 'Spanish Level Test (A1–B2)' }),
@@ -108,7 +106,10 @@
         h('p', { text: 'It takes between 10 and 30 minutes. There is one question per screen, and you won\'t see if an answer is right or wrong until the end.' }),
         h('p', { class: 'instruccion', lang: 'es', text: 'Este test te ayuda a conocer tu nivel de español (A1–B2). Empieza fácil y sube poco a poco. No uses traductor ni ayuda: si no sabes una respuesta, elige la que creas mejor. Puedes escuchar cada audio dos veces.' })
       ]),
-      h('div', { class: 'caja' }, [form])
+      h('div', { class: 'caja' }, [
+        h('p', { class: 'alumno-sesion' }, ['Logged in as ', h('strong', { text: al ? (al.nombre || al.correo) : '' }), al && al.nombre ? ' (' + al.correo + ')' : '']),
+        form
+      ])
     ]);
   }
 
@@ -288,7 +289,7 @@
       });
     });
     return {
-      tipo: 'test-nivel', version: banco.version || '1.0',
+      tipo: 'test_nivel', version: banco.version || '1.0',
       nombre: S.nombre, email: S.email, fecha_hora: new Date().toISOString(),
       nivel_final: nivelFinal(),
       bloques: S.bloques.map(function (b) { return { nivel: b.nivel, puntos: b.puntos, de: b.de, aprobado: b.aprobado, habilidades: b.habilidades, duracion_s: Math.round(b.duracion_ms / 1000) }; }),
@@ -328,8 +329,8 @@
     try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) {}
     var nf = datos.nivel_final;
     var envio = h('p', { class: 'privacidad', role: 'status' });
-    if (ENVIO_URL) {
-      fetch(ENVIO_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) })
+    if (URL_RESULTADOS) {
+      fetch(URL_RESULTADOS, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos), keepalive: true })
         .then(function () { envio.textContent = 'Your result was sent to Edison.'; })
         .catch(function () { envio.textContent = 'Your result could not be sent automatically. You can download it below.'; });
     }
@@ -359,14 +360,21 @@
     ]);
   }
 
-  /* ---------- arranque ---------- */
-  fetch('banco-publico.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
-    banco = b;
-    NIVELES.forEach(function (nv) { (b.niveles[nv].estimulos || []).forEach(function (e) { estimulos[e.id] = e; }); });
-    pantallaInicio();
-  }).catch(function () {
-    mostrar([h('p', { class: 'error', text: 'The test could not be loaded. Please reload the page.' })]);
-  });
+  /* ---------- arranque: solo con sesión de alumno (mismo acceso que medical/lecturas) ---------- */
+  function cargarBanco() {
+    if (banco) return;
+    fetch('banco-publico.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
+      banco = b;
+      NIVELES.forEach(function (nv) { (b.niveles[nv].estimulos || []).forEach(function (e) { estimulos[e.id] = e; }); });
+      pantallaInicio();
+    }).catch(function () {
+      mostrar([h('p', { class: 'error', text: 'The test could not be loaded. Please reload the page.' })]);
+    });
+  }
+  function comprobarAcceso() { if (alumnoActual()) cargarBanco(); }
+  document.addEventListener('acceso:entrada', comprobarAcceso);
+  if (window.EdisonAcceso && EdisonAcceso.listo && EdisonAcceso.listo.then) EdisonAcceso.listo.then(comprobarAcceso);
+  comprobarAcceso();
 
   window.__testNivel = { evaluarTexto: evaluarTexto }; // para pruebas
 })();
