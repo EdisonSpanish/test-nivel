@@ -371,7 +371,18 @@
       mostrar([h('p', { class: 'error', text: 'The test could not be loaded. Please reload the page.' })]);
     });
   }
-  function comprobarAcceso() { if (alumnoActual()) cargarBanco(); }
+  // Acceso por alumno: solo si Edison escribió «test» en la columna Sitios de «Alumnos web».
+  // Si no se puede saber la lista (sin red o Apps Script sin la lista), no se abre.
+  var SITIO = 'test', accesoDecidido = false;
+  function comprobarAcceso() {
+    if (accesoDecidido || !alumnoActual() || !(window.EdisonAcceso && EdisonAcceso.sitiosListos)) return;
+    EdisonAcceso.sitiosListos().then(function (l) {
+      if (accesoDecidido) return;
+      accesoDecidido = true;
+      if (l && l.indexOf(SITIO) >= 0) { cargarBanco(); return; }
+      document.documentElement.classList.add('test-sin-sitio');
+    });
+  }
   document.addEventListener('acceso:entrada', comprobarAcceso);
   if (window.EdisonAcceso && EdisonAcceso.listo && EdisonAcceso.listo.then) EdisonAcceso.listo.then(comprobarAcceso);
   comprobarAcceso();

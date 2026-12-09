@@ -79,3 +79,8 @@ details.revision summary{cursor:pointer;font-weight:700;color:var(--terracota-os
 html:not(.acceso-alumno) #app { display: none; }
 html.acceso-alumno .acceso-gate { display: none; }
 .acceso-gate { max-width: 34rem; margin: 1.5rem auto; padding: 1.2rem 1.4rem; border-radius: 12px; }
+html.test-sin-sitio #app { display: none !important; }
+html.test-sin-sitio .acceso-gate { display: block !important; }
+.test-sin-sitio-aviso { display: none; max-width: 34rem; margin: 1.5rem auto; }
+html.test-sin-sitio .test-sin-sitio-aviso { display: block; }
+.test-sin-sitio-aviso { background: #fff4e5; border: 1px solid #f0b46b; border-radius: 8px; padding: .6em .8em; font-weight: 600; }
