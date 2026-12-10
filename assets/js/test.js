@@ -28,6 +28,7 @@
   var banco = null, bancoN = 0, estimulos = {};
   var S = null; // estado del intento
   var tAhora = 0; // momento en que se mostró la última pantalla
+  var pantallaConEnter = null, enterSiguiente = null; // pantalla en la que Enter equivale a «Next» (pregunta o paso entre niveles)
 
   /* ---------- utilidades ---------- */
   function h(tag, attrs, hijos) {
@@ -44,6 +45,7 @@
     return e;
   }
   function mostrar(nodos) {
+    pantallaConEnter = null; enterSiguiente = null;
     app.innerHTML = '';
     nodos.forEach(function (n) { app.appendChild(n); });
     tAhora = Date.now();
@@ -252,7 +254,6 @@
       if (partes.length > 1) p.appendChild(document.createTextNode(' ' + partes.slice(1).join(' ___ ')));
       hijos.push(p);
       inp.addEventListener('input', function () { S.respuestas[item.id] = inp.value; habilitar(inp.value.trim() !== ''); });
-      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && puedeSeguir && !ev.repeat && !enGuarda()) { ev.preventDefault(); siguiente(); } });
       habilitar(inp.value.trim() !== '');
       setTimeout(function () { inp.focus(); }, 0);
     } else {
@@ -290,7 +291,22 @@
     hijos.push(acciones);
     caja.appendChild(h('div', {}, hijos));
     mostrar([caja]);
+    pantallaConEnter = 'pregunta'; enterSiguiente = function () { if (puedeSeguir && !enGuarda()) siguiente(); };
   }
+
+  /* Enter en el teclado = botón «Next» / «Finish this level» (pedido de Edison, 09-12-2026).
+     Un solo listener en document; solo actúa si la pantalla actual es una pregunta (o el paso «Continue to …» entre niveles).
+     preventDefault evita que Enter active además el botón que tenga el foco (si no, avanzaría dos veces).
+     Si el foco está en «Back» o en el botón de audio, Enter hace lo propio de ese botón. */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' || ev.repeat || ev.isComposing || !pantallaConEnter || !enterSiguiente) return;
+    var t = ev.target;
+    if (t && t.closest && (t.closest('.audio') || (t.closest('button') && t.closest('button').textContent.trim() === 'Back'))) return;
+    if (pantallaConEnter === 'pregunta' && btnSigDeshabilitado()) return;
+    ev.preventDefault();
+    if (!enGuarda()) enterSiguiente();
+  });
+  function btnSigDeshabilitado() { var b = app.querySelector('.acciones .btn:not(.btn-sec)'); return !b || b.disabled; }
 
   function pararAudios() { Object.keys(S.audios).forEach(function (k) { try { S.audios[k].pause(); } catch (e) {} }); }
 
@@ -325,16 +341,19 @@
       mostrar([h('div', { class: 'caja' }, [
         h('h1', { text: 'Well done! You passed ' + nv + '.' }),
         h('p', { text: 'Next up: ' + sig + '. The questions get a little harder.' }),
-        h('div', { class: 'acciones' }, [h('button', { class: 'btn', type: 'button', onclick: function () {
-          if (enGuarda()) return;
-          S.nivelIdx++; S.pos = 0; S.inicioBloque = Date.now(); pantallaPregunta();
-        } }, ['Continue to ' + sig]), h('button', { class: 'btn btn-sec', type: 'button', onclick: function () {
+        h('div', { class: 'acciones' }, [h('button', { class: 'btn', type: 'button', onclick: continuarNivel }, ['Continue to ' + sig]), h('button', { class: 'btn btn-sec', type: 'button', onclick: function () {
           S.bloques.pop(); S.pos = itemsNivel(nv).length - 1; pantallaPregunta();
         } }, ['Back'])])
       ])]);
+      pantallaConEnter = 'nivel';
+      enterSiguiente = function () { if (!enGuarda()) continuarNivel(); };
       return;
     }
     resultado();
+  }
+  function continuarNivel() {
+    if (enGuarda()) return;
+    S.nivelIdx++; S.pos = 0; S.inicioBloque = Date.now(); pantallaPregunta();
   }
 
   function nivelFinal() {
