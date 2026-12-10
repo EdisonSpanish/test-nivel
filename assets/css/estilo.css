@@ -55,6 +55,8 @@ input[type=text],input[type=email]{font:inherit;width:100%;padding:.6rem .8rem;b
 .audio{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
 .audio-estado{font-size:.95rem;color:var(--suave)}
 .resultado-nivel{font-size:2.4rem;margin:.2rem 0 .6rem;color:var(--terracota-osc)}
+.puntaje-nivel{display:inline-block;margin:.2rem 0 1rem;padding:.35rem 1.3rem;border:2px solid var(--musgo);border-radius:999px;background:rgba(62,86,72,.08);color:var(--musgo);font-size:1.5rem;font-family:var(--titulo)}
+.puntaje-nivel strong{font-size:1.15em}
 table{width:100%;border-collapse:collapse;margin:.5rem 0}
 th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(47,66,84,.14)}
 td.num,th.num{text-align:right;white-space:nowrap}
@@ -94,3 +96,12 @@ html.test-sin-sitio .test-sin-sitio-aviso { display: block; }
 .test-general{margin-top:1.6rem;border-style:dashed;opacity:.8}
 .test-general h2{margin-top:0}
 .icono-item{font-size:1.25em;margin-right:.15rem}
+
+/* My results */
+.btn-peq{padding:.35rem 1.1rem;font-size:.95rem}
+.intentos{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.7rem}
+.intento{background:#fff;border:2px solid rgba(47,66,84,.18);border-radius:12px;padding:.7rem .9rem}
+.intento-cab{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;flex-wrap:wrap}
+.intento-cab strong{font-family:var(--titulo);font-size:1.15rem;color:var(--pizarra)}
+.intento-nivel{margin:.35rem 0 .45rem}
+.intento-puntajes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}

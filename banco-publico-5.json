@@ -566,6 +566,54 @@
      "estimulo": "b5-A1-A1"
     },
     {
+     "id": "b5-A1-36",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Cuántos kilómetros tiene el canal?",
+     "opciones": [
+      "Unos 8 kilómetros",
+      "Unos 800 kilómetros",
+      "Unos 80 kilómetros",
+      "Unos 20 kilómetros"
+     ],
+     "correcta": "Unos 80 kilómetros",
+     "explicacion": "«El canal tiene unos 80 kilómetros».",
+     "estimulo": "b5-A1-A1"
+    },
+    {
+     "id": "b5-A1-37",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué dos océanos une el canal?",
+     "opciones": [
+      "El Atlántico y el Índico",
+      "El Pacífico y el Ártico",
+      "El Caribe y el Índico",
+      "El Atlántico y el Pacífico"
+     ],
+     "correcta": "El Atlántico y el Pacífico",
+     "explicacion": "«Une dos océanos: el Atlántico y el Pacífico».",
+     "estimulo": "b5-A1-A1"
+    },
+    {
+     "id": "b5-A1-38",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Adónde van a ir mañana la persona y su amiga Daniela?",
+     "opciones": [
+      "A otra parte del canal, cerca del lago Gatún",
+      "A la playa",
+      "A un museo",
+      "A otro país"
+     ],
+     "correcta": "A otra parte del canal, cerca del lago Gatún",
+     "explicacion": "«Mañana vamos a ir en autobús a otra parte del canal, cerca del lago Gatún».",
+     "estimulo": "b5-A1-A1"
+    },
+    {
      "id": "b5-A1-28",
      "nivel": "A1",
      "tipo": "completar",
@@ -602,9 +650,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "A2": {
@@ -1159,6 +1207,54 @@
      "estimulo": "b5-A2-A1"
     },
     {
+     "id": "b5-A2-36",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿De qué son famosas las pupusas de Olocuilta?",
+     "opciones": [
+      "De harina de trigo",
+      "De papa",
+      "De harina de arroz",
+      "De plátano"
+     ],
+     "correcta": "De harina de arroz",
+     "explicacion": "«en Olocuilta son famosas las pupusas de harina de arroz».",
+     "estimulo": "b5-A2-A1"
+    },
+    {
+     "id": "b5-A2-37",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué es el curtido?",
+     "opciones": [
+      "Una salsa picante",
+      "Un postre dulce",
+      "Una bebida de maíz",
+      "Una ensalada de repollo"
+     ],
+     "correcta": "Una ensalada de repollo",
+     "explicacion": "«Las pupusas llegaron con curtido, una ensalada de repollo».",
+     "estimulo": "b5-A2-A1"
+    },
+    {
+     "id": "b5-A2-38",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿En qué año El Salvador declaró la pupusa plato nacional?",
+     "opciones": [
+      "En 2005",
+      "En 1995",
+      "En 2015",
+      "En 1985"
+     ],
+     "correcta": "En 2005",
+     "explicacion": "«En 2005, El Salvador declaró la pupusa plato nacional».",
+     "estimulo": "b5-A2-A1"
+    },
+    {
      "id": "b5-A2-28",
      "nivel": "A2",
      "tipo": "completar",
@@ -1194,9 +1290,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "B1": {
@@ -1751,6 +1847,54 @@
      "estimulo": "b5-B1-A1"
     },
     {
+     "id": "b5-B1-36",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué significa la palabra guaraní «ñandutí»?",
+     "opciones": [
+      "«Hilo de oro»",
+      "«Flor blanca»",
+      "«Tela de araña»",
+      "«Mano de abuela»"
+     ],
+     "correcta": "«Tela de araña»",
+     "explicacion": "«ñandutí, una palabra guaraní que significa “tela de araña”».",
+     "estimulo": "b5-B1-A1"
+    },
+    {
+     "id": "b5-B1-37",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿En qué año Paraguay declaró el ñandutí patrimonio cultural inmaterial de la nación?",
+     "opciones": [
+      "En 2009",
+      "En 1999",
+      "En 1989",
+      "En 2019"
+     ],
+     "correcta": "En 2019",
+     "explicacion": "«En 2019, Paraguay lo declaró patrimonio cultural inmaterial de la nación».",
+     "estimulo": "b5-B1-A1"
+    },
+    {
+     "id": "b5-B1-38",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Por qué el niño jugaba en silencio al lado de su abuela?",
+     "opciones": [
+      "Porque a ella no le gustaba perder la concentración",
+      "Porque él no sabía hablar",
+      "Porque la abuela estaba dormida",
+      "Porque estaba prohibido jugar en el patio"
+     ],
+     "correcta": "Porque a ella no le gustaba perder la concentración",
+     "explicacion": "«no le gustaba nada perder la concentración, así que yo jugaba en silencio a su lado».",
+     "estimulo": "b5-B1-A1"
+    },
+    {
      "id": "b5-B1-28",
      "nivel": "B1",
      "tipo": "completar",
@@ -1788,9 +1932,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "B2": {
@@ -2345,6 +2489,54 @@
      "estimulo": "b5-B2-A1"
     },
     {
+     "id": "b5-B2-36",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Cuál era el nombre real de Gabriela Mistral?",
+     "opciones": [
+      "Emelina Godoy",
+      "Gabriela Alcayaga",
+      "Lucila Godoy Alcayaga",
+      "Lucila Mistral Rojas"
+     ],
+     "correcta": "Lucila Godoy Alcayaga",
+     "explicacion": "«no se llamaba Gabriela Mistral, sino Lucila Godoy Alcayaga». Emelina era su hermana.",
+     "estimulo": "b5-B2-A1"
+    },
+    {
+     "id": "b5-B2-37",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿En qué año recibió Gabriela Mistral el Premio Nobel de Literatura?",
+     "opciones": [
+      "En 1922",
+      "En 1889",
+      "En 1957",
+      "En 1945"
+     ],
+     "correcta": "En 1945",
+     "explicacion": "«En 1945 recibió el Premio Nobel de Literatura». 1922 es el año de su viaje a México.",
+     "estimulo": "b5-B2-A1"
+    },
+    {
+     "id": "b5-B2-38",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué quiere decir el narrador al final con que «no hay mejor homenaje para una maestra que un país que siga leyéndola»?",
+     "opciones": [
+      "Que recordarla es seguir leyendo su obra",
+      "Que hay que poner su cara en más billetes",
+      "Que hay que construir más museos",
+      "Que hay que cambiar el nombre del valle"
+     ],
+     "correcta": "Que recordarla es seguir leyendo su obra",
+     "explicacion": "Al final, al ver el billete, piensa en la escuela y en seguir leyendo a la poeta.",
+     "estimulo": "b5-B2-A1"
+    },
+    {
      "id": "b5-B2-28",
      "nivel": "B2",
      "tipo": "completar",
@@ -2381,9 +2573,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   }
  },

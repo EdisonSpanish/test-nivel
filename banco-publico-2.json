@@ -566,6 +566,54 @@
      "estimulo": "b2-A1-A1"
     },
     {
+     "id": "b2-A1-36",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué hay en el centro de la plaza?",
+     "opciones": [
+      "Una fuente pequeña",
+      "Un árbol muy alto",
+      "Un monumento a un presidente",
+      "Una bandera enorme"
+     ],
+     "correcta": "Una bandera enorme",
+     "explicacion": "«En el centro hay una bandera enorme».",
+     "estimulo": "b2-A1-A1"
+    },
+    {
+     "id": "b2-A1-37",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué hace una pareja frente a la bandera?",
+     "opciones": [
+      "Se saca una foto",
+      "Come un helado",
+      "Baila",
+      "Vende flores"
+     ],
+     "correcta": "Se saca una foto",
+     "explicacion": "«Una pareja se saca una foto frente a la bandera». El niño es quien come un helado.",
+     "estimulo": "b2-A1-A1"
+    },
+    {
+     "id": "b2-A1-38",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "Según el audio, ¿qué es el Zócalo para la ciudad?",
+     "opciones": [
+      "Un mercado de comida",
+      "Un punto de encuentro",
+      "Un museo cerrado",
+      "Una estación de autobuses"
+     ],
+     "correcta": "Un punto de encuentro",
+     "explicacion": "«El Zócalo no es solo un lugar bonito: es un punto de encuentro».",
+     "estimulo": "b2-A1-A1"
+    },
+    {
      "id": "b2-A1-28",
      "nivel": "A1",
      "tipo": "completar",
@@ -601,9 +649,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "A2": {
@@ -1158,6 +1206,54 @@
      "estimulo": "b2-A2-A1"
     },
     {
+     "id": "b2-A2-36",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué días dura la fiesta de las Fallas?",
+     "opciones": [
+      "Del 1 al 5 de marzo",
+      "Del 19 al 25 de marzo",
+      "Todo el mes de marzo",
+      "Del 15 al 19 de marzo"
+     ],
+     "correcta": "Del 15 al 19 de marzo",
+     "explicacion": "«Duran varios días, del 15 al 19 de marzo».",
+     "estimulo": "b2-A2-A1"
+    },
+    {
+     "id": "b2-A2-37",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué es la mascletà?",
+     "opciones": [
+      "Una serie fuerte de petardos en la plaza, por la tarde",
+      "Un desfile de flores por la mañana",
+      "Una cena típica de Valencia",
+      "Una canción de la fiesta"
+     ],
+     "correcta": "Una serie fuerte de petardos en la plaza, por la tarde",
+     "explicacion": "«Por la tarde hay mucho ruido: es la mascletà, una serie fuerte de petardos en la plaza».",
+     "estimulo": "b2-A2-A1"
+    },
+    {
+     "id": "b2-A2-38",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué pasa con el ninot que la gente salva del fuego?",
+     "opciones": [
+      "Se vende en la plaza",
+      "Entra en un museo",
+      "Se regala a los artistas",
+      "Se quema al día siguiente"
+     ],
+     "correcta": "Entra en un museo",
+     "explicacion": "«Ese ninot entra en un museo».",
+     "estimulo": "b2-A2-A1"
+    },
+    {
      "id": "b2-A2-28",
      "nivel": "A2",
      "tipo": "completar",
@@ -1193,9 +1289,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "B1": {
@@ -1750,6 +1846,54 @@
      "estimulo": "b2-B1-A1"
     },
     {
+     "id": "b2-B1-36",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿A qué instrumento se parece la marimba?",
+     "opciones": [
+      "A una guitarra",
+      "A una trompeta",
+      "A un violín",
+      "A un xilófono"
+     ],
+     "correcta": "A un xilófono",
+     "explicacion": "«La marimba es un instrumento de madera, parecido a un xilófono».",
+     "estimulo": "b2-B1-A1"
+    },
+    {
+     "id": "b2-B1-37",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿En qué año la UNESCO reconoció la música de marimba del Pacífico Sur de Colombia?",
+     "opciones": [
+      "En 2010",
+      "En 2000",
+      "En 2005",
+      "En 2020"
+     ],
+     "correcta": "En 2010",
+     "explicacion": "«En 2010, la UNESCO reconoció la música de marimba…».",
+     "estimulo": "b2-B1-A1"
+    },
+    {
+     "id": "b2-B1-38",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué idea cambió el narrador al final?",
+     "opciones": [
+      "Antes no conocía el mar; ahora quiere vivir en la costa",
+      "Antes pensaba que la marimba era folclore para una foto; ahora ve que es una tradición viva de las comunidades",
+      "Antes le gustaba la marimba; ahora prefiere el tambor",
+      "Antes quería tocar la marimba; ahora prefiere cantar"
+     ],
+     "correcta": "Antes pensaba que la marimba era folclore para una foto; ahora ve que es una tradición viva de las comunidades",
+     "explicacion": "«Yo llegué con una idea pobre… Me equivoqué. Es una memoria que se toca, se enseña y se comparte».",
+     "estimulo": "b2-B1-A1"
+    },
+    {
      "id": "b2-B1-28",
      "nivel": "B1",
      "tipo": "completar",
@@ -1788,9 +1932,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "B2": {
@@ -2345,6 +2489,54 @@
      "estimulo": "b2-B2-A1"
     },
     {
+     "id": "b2-B2-36",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿En qué año se creó el Parque Nacional Yasuní?",
+     "opciones": [
+      "En 1969",
+      "En 1989",
+      "En 1999",
+      "En 1979"
+     ],
+     "correcta": "En 1979",
+     "explicacion": "«El Parque Nacional Yasuní se creó en 1979». En 1989 la UNESCO lo declaró Reserva de la Biosfera.",
+     "estimulo": "b2-B2-A1"
+    },
+    {
+     "id": "b2-B2-37",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Dónde está el Yasuní?",
+     "opciones": [
+      "En la Amazonía ecuatoriana",
+      "En la costa del Pacífico de Ecuador",
+      "En los Andes de Colombia",
+      "En la selva de Brasil"
+     ],
+     "correcta": "En la Amazonía ecuatoriana",
+     "explicacion": "«en la Amazonía ecuatoriana».",
+     "estimulo": "b2-B2-A1"
+    },
+    {
+     "id": "b2-B2-38",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué quiere decir el narrador con «el Yasuní no cabe en una postal»?",
+     "opciones": [
+      "Que el parque es demasiado grande para una foto",
+      "Que es un lugar complejo, con muchas vidas y distintas miradas, no solo una foto bonita",
+      "Que las postales del Yasuní son caras",
+      "Que el parque está cerrado a los visitantes"
+     ],
+     "correcta": "Que es un lugar complejo, con muchas vidas y distintas miradas, no solo una foto bonita",
+     "explicacion": "Al final: «la postal no tiene contradicción. Una mirada adulta acepta la belleza y el conflicto».",
+     "estimulo": "b2-B2-A1"
+    },
+    {
      "id": "b2-B2-28",
      "nivel": "B2",
      "tipo": "completar",
@@ -2381,9 +2573,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   }
  },

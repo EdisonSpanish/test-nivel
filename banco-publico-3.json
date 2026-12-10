@@ -566,6 +566,54 @@
      "estimulo": "b3-A1-A1"
     },
     {
+     "id": "b3-A1-36",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿A qué distancia del continente están las islas?",
+     "opciones": [
+      "A unos mil kilómetros",
+      "A unos cien kilómetros",
+      "A unos diez kilómetros",
+      "A unos cinco mil kilómetros"
+     ],
+     "correcta": "A unos mil kilómetros",
+     "explicacion": "«Están lejos, a unos mil kilómetros del continente».",
+     "estimulo": "b3-A1-A1"
+    },
+    {
+     "id": "b3-A1-37",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué hacen las iguanas, según el audio?",
+     "opciones": [
+      "Nadan en el mar",
+      "Se sientan al sol",
+      "Vuelan sobre las islas",
+      "Comen frutas de los árboles"
+     ],
+     "correcta": "Se sientan al sol",
+     "explicacion": "«Las iguanas se sientan al sol».",
+     "estimulo": "b3-A1-A1"
+    },
+    {
+     "id": "b3-A1-38",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué va a hacer la persona el mes que viene?",
+     "opciones": [
+      "Viajar a las islas",
+      "Comprar una tortuga",
+      "Leer más sobre las Galápagos",
+      "Pintar un mapa"
+     ],
+     "correcta": "Leer más sobre las Galápagos",
+     "explicacion": "«El mes que viene voy a leer más sobre las Galápagos».",
+     "estimulo": "b3-A1-A1"
+    },
+    {
      "id": "b3-A1-28",
      "nivel": "A1",
      "tipo": "completar",
@@ -602,9 +650,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "A2": {
@@ -1159,6 +1207,54 @@
      "estimulo": "b3-A2-A1"
     },
     {
+     "id": "b3-A2-36",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Cuántos tipos de tambor hay en el candombe?",
+     "opciones": [
+      "Tres: el chico, el repique y el piano",
+      "Dos: el chico y el grande",
+      "Cuatro: uno para cada barrio",
+      "Uno solo"
+     ],
+     "correcta": "Tres: el chico, el repique y el piano",
+     "explicacion": "«Hay tres tambores: el chico, el repique y el piano».",
+     "estimulo": "b3-A2-A1"
+    },
+    {
+     "id": "b3-A2-37",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿En qué año la UNESCO declaró el candombe patrimonio de la humanidad?",
+     "opciones": [
+      "En 1999",
+      "En 2009",
+      "En 2005",
+      "En 2015"
+     ],
+     "correcta": "En 2009",
+     "explicacion": "«En 2009, la UNESCO declaró el candombe patrimonio de la humanidad».",
+     "estimulo": "b3-A2-A1"
+    },
+    {
+     "id": "b3-A2-38",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué tambor quiere aprender a tocar el narrador?",
+     "opciones": [
+      "El piano, el más grande",
+      "El repique",
+      "El chico, el más pequeño",
+      "Ninguno: prefiere bailar"
+     ],
+     "correcta": "El chico, el más pequeño",
+     "explicacion": "«voy a aprender a tocar el chico, el tambor más pequeño».",
+     "estimulo": "b3-A2-A1"
+    },
+    {
      "id": "b3-A2-28",
      "nivel": "A2",
      "tipo": "completar",
@@ -1195,9 +1291,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "B1": {
@@ -1752,6 +1848,54 @@
      "estimulo": "b3-B1-A1"
     },
     {
+     "id": "b3-B1-36",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿De qué año es la Constitución que declara oficiales el castellano y el guaraní?",
+     "opciones": [
+      "De 1992",
+      "De 1982",
+      "De 1972",
+      "De 2002"
+     ],
+     "correcta": "De 1992",
+     "explicacion": "«La Constitución de 1992… dice que las lenguas oficiales son el castellano y el guaraní».",
+     "estimulo": "b3-B1-A1"
+    },
+    {
+     "id": "b3-B1-37",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué significa la palabra «jopara»?",
+     "opciones": [
+      "Canción",
+      "Mezcla",
+      "Mercado",
+      "Amistad"
+     ],
+     "correcta": "Mezcla",
+     "explicacion": "«jopara, una palabra guaraní que significa “mezcla”».",
+     "estimulo": "b3-B1-A1"
+    },
+    {
+     "id": "b3-B1-38",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué idea quiere transmitir el narrador al final?",
+     "opciones": [
+      "Que el guaraní ya casi no se habla",
+      "Que el español es la única lengua oficial",
+      "Que en Paraguay el guaraní es una lengua viva, presente en la Constitución y en la vida diaria",
+      "Que el guaraní solo se usa en las escuelas"
+     ],
+     "correcta": "Que en Paraguay el guaraní es una lengua viva, presente en la Constitución y en la vida diaria",
+     "explicacion": "«en Paraguay el bilingüismo no es un folclore de museo… aquí el guaraní entra en la Constitución y en la conversación de cada día».",
+     "estimulo": "b3-B1-A1"
+    },
+    {
      "id": "b3-B1-28",
      "nivel": "B1",
      "tipo": "completar",
@@ -1789,9 +1933,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "B2": {
@@ -2346,6 +2490,54 @@
      "estimulo": "b3-B2-A1"
     },
     {
+     "id": "b3-B2-36",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Cómo se llama la novela de García Márquez en la que aparece Macondo?",
+     "opciones": [
+      "Cien años de soledad",
+      "El amor en los tiempos del cólera",
+      "Crónica de una muerte anunciada",
+      "El otoño del patriarca"
+     ],
+     "correcta": "Cien años de soledad",
+     "explicacion": "«Macondo es el pueblo de Cien años de soledad».",
+     "estimulo": "b3-B2-A1"
+    },
+    {
+     "id": "b3-B2-37",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿En qué año recibió García Márquez el Premio Nobel de Literatura?",
+     "opciones": [
+      "En 1967",
+      "En 1982",
+      "En 1972",
+      "En 1992"
+     ],
+     "correcta": "En 1982",
+     "explicacion": "«En 1982, García Márquez recibió el Premio Nobel de Literatura». 1967 es el año de publicación de la novela.",
+     "estimulo": "b3-B2-A1"
+    },
+    {
+     "id": "b3-B2-38",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué entiende el narrador al final?",
+     "opciones": [
+      "Que Macondo y Aracataca son exactamente iguales",
+      "Que Aracataca no existe",
+      "Que Macondo nació de un pueblo real, pero no es una copia exacta de Aracataca",
+      "Que la novela se escribió en otra ciudad"
+     ],
+     "correcta": "Que Macondo nació de un pueblo real, pero no es una copia exacta de Aracataca",
+     "explicacion": "«la invención nació de una tierra real, y la tierra real no tiene por qué parecerse del todo a la novela».",
+     "estimulo": "b3-B2-A1"
+    },
+    {
      "id": "b3-B2-28",
      "nivel": "B2",
      "tipo": "completar",
@@ -2382,9 +2574,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   }
  },

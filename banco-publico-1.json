@@ -600,6 +600,57 @@
      "instruccion_en": "Listen and choose the answer."
     },
     {
+     "id": "A1-36",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿En qué ciudad está la panadería?",
+     "opciones": [
+      "En Quito",
+      "En Lima",
+      "En Guayaquil",
+      "En Bogotá"
+     ],
+     "correcta": "En Guayaquil",
+     "explicacion": "Al principio dice: «Estoy en una panadería en Guayaquil».",
+     "estimulo": "A1-A1",
+     "instruccion_en": "Listen and choose the answer."
+    },
+    {
+     "id": "A1-37",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Cómo se llama la moneda de antes en Ecuador?",
+     "opciones": [
+      "El peso",
+      "El sol",
+      "El euro",
+      "El sucre"
+     ],
+     "correcta": "El sucre",
+     "explicacion": "En el medio del audio: «La moneda de antes se llama el sucre».",
+     "estimulo": "A1-A1",
+     "instruccion_en": "Listen and choose the answer."
+    },
+    {
+     "id": "A1-38",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Desde qué año se paga en dólares en Ecuador?",
+     "opciones": [
+      "Desde el año 2000",
+      "Desde el año 1990",
+      "Desde el año 2010",
+      "Desde el año 1950"
+     ],
+     "correcta": "Desde el año 2000",
+     "explicacion": "Dice: «Desde el año 2000, pagamos en dólares».",
+     "estimulo": "A1-A1",
+     "instruccion_en": "Listen and choose the answer."
+    },
+    {
      "id": "A1-14",
      "nivel": "A1",
      "tipo": "completar",
@@ -638,9 +689,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "A2": {
@@ -1196,6 +1247,54 @@
      "estimulo": "A2-A1"
     },
     {
+     "id": "A2-36",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Desde qué año existe la Feria de las Flores?",
+     "opciones": [
+      "Desde 1907",
+      "Desde 1987",
+      "Desde 1957",
+      "Desde 2007"
+     ],
+     "correcta": "Desde 1957",
+     "explicacion": "«La fiesta existe desde 1957».",
+     "estimulo": "A2-A1"
+    },
+    {
+     "id": "A2-37",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿De dónde vienen los silleteros?",
+     "opciones": [
+      "De Bogotá",
+      "De Cartagena",
+      "De Cali",
+      "De Santa Elena"
+     ],
+     "correcta": "De Santa Elena",
+     "explicacion": "«Los silleteros vienen de Santa Elena, un corregimiento de Medellín».",
+     "estimulo": "A2-A1"
+    },
+    {
+     "id": "A2-38",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué dice la persona al final sobre esta fiesta?",
+     "opciones": [
+      "Que es una tradición de familias del campo",
+      "Que es una fiesta solo para turistas",
+      "Que es un desfile de carros antiguos",
+      "Que es una competencia de jardines"
+     ],
+     "correcta": "Que es una tradición de familias del campo",
+     "explicacion": "Al final: «es una tradición de familias del campo».",
+     "estimulo": "A2-A1"
+    },
+    {
      "id": "A2-14",
      "nivel": "A2",
      "tipo": "completar",
@@ -1233,9 +1332,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "B1": {
@@ -1791,6 +1890,54 @@
      "estimulo": "B1-A1"
     },
     {
+     "id": "B1-36",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Quién sirve el mate a todos?",
+     "opciones": [
+      "Cada persona prepara su mate",
+      "El dueño de la casa nunca lo sirve",
+      "El cebador o la cebadora",
+      "El invitado más joven"
+     ],
+     "correcta": "El cebador o la cebadora",
+     "explicacion": "«Una sola persona, el cebador o la cebadora, sirve a todos».",
+     "estimulo": "B1-A1"
+    },
+    {
+     "id": "B1-37",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué es el mate para la gente de Argentina y Uruguay, además de una bebida?",
+     "opciones": [
+      "Un premio de una competencia",
+      "Una medicina para el dolor de cabeza",
+      "Una bebida solo para los turistas",
+      "Una manera de estar juntos"
+     ],
+     "correcta": "Una manera de estar juntos",
+     "explicacion": "«El mate no es solo una bebida. Es una manera de estar juntos».",
+     "estimulo": "B1-A1"
+    },
+    {
+     "id": "B1-38",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "Al final, ¿qué entiende la persona sobre la palabra «gracias»?",
+     "opciones": [
+      "Que «gracias» cierra la ronda, pero no la visita",
+      "Que «gracias» es una ofensa",
+      "Que «gracias» significa «quiero otro mate»",
+      "Que hay que decir «gracias» antes de beber"
+     ],
+     "correcta": "Que «gracias» cierra la ronda, pero no la visita",
+     "explicacion": "Al final: «no cierra la visita. Solo cierra la ronda».",
+     "estimulo": "B1-A1"
+    },
+    {
      "id": "B1-14",
      "nivel": "B1",
      "tipo": "completar",
@@ -1832,9 +1979,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   },
   "B2": {
@@ -2390,6 +2537,54 @@
      "estimulo": "B2-A1"
     },
     {
+     "id": "B2-36",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "Según la encuesta de 2024, ¿cuántas personas adultas duermen la siesta de forma habitual en España?",
+     "opciones": [
+      "Casi todas",
+      "Más o menos la mitad",
+      "Más o menos una de cada cuatro",
+      "Una de cada diez"
+     ],
+     "correcta": "Más o menos una de cada cuatro",
+     "explicacion": "«una de cada cuatro duerme la siesta de forma habitual».",
+     "estimulo": "B2-A1"
+    },
+    {
+     "id": "B2-37",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "Según el audio, ¿a qué hora puede ser la cena en España?",
+     "opciones": [
+      "A las seis",
+      "A las siete",
+      "Al mediodía",
+      "A las nueve o más tarde"
+     ],
+     "correcta": "A las nueve o más tarde",
+     "explicacion": "«La cena, a las nueve o más tarde».",
+     "estimulo": "B2-A1"
+    },
+    {
+     "id": "B2-38",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué quiere mostrar el narrador al final del audio?",
+     "opciones": [
+      "Que el mito de «la siesta española» es más simple que la vida real",
+      "Que en España ya nadie duerme la siesta",
+      "Que la siesta es obligatoria en todas las oficinas",
+      "Que los horarios de comida son iguales en todo el mundo"
+     ],
+     "correcta": "Que el mito de «la siesta española» es más simple que la vida real",
+     "explicacion": "Al final dice que le alegra «que el mito sea siempre más simple que la vida».",
+     "estimulo": "B2-A1"
+    },
+    {
      "id": "B2-14",
      "nivel": "B2",
      "tipo": "completar",
@@ -2429,9 +2624,9 @@
     }
    ],
    "umbral": {
-    "total_puntos": 35,
+    "total_puntos": 38,
     "porcentaje_para_pasar": 70,
-    "puntos_para_pasar": 25
+    "puntos_para_pasar": 27
    }
   }
  },

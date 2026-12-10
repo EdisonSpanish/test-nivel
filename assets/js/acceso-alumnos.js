@@ -476,6 +476,11 @@
     if (!alumno() || !CFG.api) return Promise.reject(new Error('sin-sesion'));
     return api({ accion: 'historial', token: sesion.t, sitio: CFG.sitio }).then(function (j) { if (j.result !== 'success') throw new Error(j.message || 'error'); return j.filas || []; });
   }
+  // «My results» del test de nivel (solo sitio test): el servidor toma el correo del TOKEN verificado, no de lo que envíe el navegador
+  function misResultadosTest() {
+    if (!alumno() || !CFG.api) return Promise.reject(new Error('sin-sesion'));
+    return api({ accion: 'mis_resultados_test', token: sesion.t, sitio: CFG.sitio }).then(function (j) { if (j.result !== 'success') throw new Error(j.message || 'error'); return j.filas || []; });
+  }
   function aviso(txt) {
     var a = document.querySelector('.progreso-aviso');
     if (!a) { a = document.createElement('p'); a.className = 'progreso-aviso'; a.setAttribute('role', 'status'); a.lang = 'en'; document.body.appendChild(a); }
@@ -538,7 +543,7 @@
 
   window.EdisonAcceso = {
     pendiente: pendiente, desbloqueado: function () { return !!llave; }, probar: probar,
-    alumno: alumno, guardarResultado: guardarResultado, historial: historial, pedirCodigo: pedirCodigo, validarCodigo: validarCodigo,
+    alumno: alumno, guardarResultado: guardarResultado, historial: historial, misResultadosTest: misResultadosTest, pedirCodigo: pedirCodigo, validarCodigo: validarCodigo,
     descifrarJSON: descifrarJSON, descifrarTexto: descifrarTexto, abrir: abrir, salir: salir, listo: listo, sitios: sitios, tieneSitio: tieneSitio, sitiosListos: sitiosListos,
     esCifrado: function (o) { return !!(o && o.acceso_cifrado === 1 && o.ct); }
   };
