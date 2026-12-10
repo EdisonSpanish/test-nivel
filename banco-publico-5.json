@@ -1,0 +1,2391 @@
+{
+ "version": "1.0",
+ "banco": 5,
+ "fecha": "2026-12-09",
+ "reglas_visibles": [
+  "enunciado",
+  "instruccion_en",
+  "opciones",
+  "explicacion",
+  "estimulo.texto",
+  "estimulo.titulo",
+  "estimulo.audio",
+  "nota_estudiante"
+ ],
+ "mezclar_opciones": true,
+ "niveles": {
+  "A1": {
+   "estimulos": [
+    {
+     "id": "b5-A1-L1",
+     "tipo": "lectura",
+     "titulo": "La Mitad del Mundo",
+     "texto": "El país se llama Ecuador porque por aquí pasa la línea ecuatorial. Esa línea divide el norte y el sur del mundo. Hoy visito un lugar cerca de Quito: la Mitad del Mundo. Hay un monumento alto y una línea amarilla en el suelo.\n\nMuchas personas se sacan una foto con un pie a cada lado de la línea. Yo también me saco una foto. Un pie parece estar en el norte y el otro en el sur. La línea exacta está muy cerca, un poco más al norte. El monumento marca la idea: estamos en la mitad del mundo.\n\nMe gusta este lugar. El aire es fresco y hay mucha luz. Esta tarde voy a mirar otra vez la línea amarilla. Ahora entiendo el nombre del país: Ecuador es la mitad del mundo."
+    },
+    {
+     "id": "b5-A1-A1",
+     "tipo": "audio",
+     "titulo": "Un barco entre dos océanos",
+     "audio": "audio/lectura34.mp3",
+     "nota_estudiante": "Escucha el audio (puedes oírlo dos veces)."
+    }
+   ],
+   "items": [
+    {
+     "id": "b5-A1-01",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Quiero comprar ___ libro de cocina.",
+     "opciones": [
+      "una",
+      "un",
+      "unos",
+      "uno"
+     ],
+     "correcta": "un",
+     "explicacion": "«Libro» es masculino singular: «un libro».",
+     "tema": "articulos"
+    },
+    {
+     "id": "b5-A1-02",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Tengo una hermana ___ un hermano.",
+     "opciones": [
+      "pero",
+      "porque",
+      "y",
+      "que"
+     ],
+     "correcta": "y",
+     "explicacion": "«Y» une dos elementos.",
+     "tema": "conectores"
+    },
+    {
+     "id": "b5-A1-03",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "En la nevera hay ___ leche.",
+     "opciones": [
+      "pocos",
+      "muy",
+      "poco",
+      "poca"
+     ],
+     "correcta": "poca",
+     "explicacion": "«Leche» es femenina singular: «poca leche».",
+     "tema": "cuantificadores"
+    },
+    {
+     "id": "b5-A1-04",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "¿Quieres ___ bolso, el que está en esa mesa a tu lado?",
+     "opciones": [
+      "ese",
+      "este",
+      "aquel",
+      "esta"
+     ],
+     "correcta": "ese",
+     "explicacion": "«Ese» señala algo a distancia media, cerca de ti.",
+     "tema": "demostrativos"
+    },
+    {
+     "id": "b5-A1-05",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "La profesora es ___.",
+     "opciones": [
+      "simpático",
+      "simpática",
+      "simpáticas",
+      "simpáticos"
+     ],
+     "correcta": "simpática",
+     "explicacion": "«Profesora» (femenino singular) pide «simpática».",
+     "tema": "genero-numero"
+    },
+    {
+     "id": "b5-A1-06",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "A ella ___ gustan los gatos.",
+     "opciones": [
+      "les",
+      "me",
+      "le",
+      "lo"
+     ],
+     "correcta": "le",
+     "explicacion": "Decimos «a ella le gustan».",
+     "tema": "gustar"
+    },
+    {
+     "id": "b5-A1-07",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "En la plaza ___ un mercado todos los domingos.",
+     "opciones": [
+      "está",
+      "es",
+      "son",
+      "hay"
+     ],
+     "correcta": "hay",
+     "explicacion": "«Hay» indica existencia.",
+     "tema": "hay-estar"
+    },
+    {
+     "id": "b5-A1-08",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "¿___ años tienes? —Treinta.",
+     "opciones": [
+      "Cuántos",
+      "Cuánto",
+      "Cuál",
+      "Quién"
+     ],
+     "correcta": "Cuántos",
+     "explicacion": "«Cuántos años» pregunta por la edad.",
+     "tema": "interrogativos"
+    },
+    {
+     "id": "b5-A1-09",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Yo ___ a la escuela por la mañana.",
+     "opciones": [
+      "va",
+      "voy",
+      "vas",
+      "vamos"
+     ],
+     "correcta": "voy",
+     "explicacion": "Con «yo»: «voy».",
+     "tema": "irregulares-frecuentes"
+    },
+    {
+     "id": "b5-A1-10",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "El museo está ___ de mi casa, a dos minutos a pie.",
+     "opciones": [
+      "cerca",
+      "encima",
+      "sobre",
+      "debajo"
+     ],
+     "correcta": "cerca",
+     "explicacion": "«Cerca de» indica poca distancia.",
+     "tema": "lugar"
+    },
+    {
+     "id": "b5-A1-11",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Estoy ___ contento hoy.",
+     "opciones": [
+      "mucho",
+      "mucha",
+      "muchos",
+      "muy"
+     ],
+     "correcta": "muy",
+     "explicacion": "«Muy» + adjetivo.",
+     "tema": "muy-mucho"
+    },
+    {
+     "id": "b5-A1-12",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "No hay ___ en la caja.",
+     "opciones": [
+      "nada",
+      "nadie",
+      "nunca",
+      "algo"
+     ],
+     "correcta": "nada",
+     "explicacion": "«No hay nada».",
+     "tema": "negacion"
+    },
+    {
+     "id": "b5-A1-13",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Son las diez ___ media.",
+     "opciones": [
+      "con",
+      "y",
+      "de",
+      "en"
+     ],
+     "correcta": "y",
+     "explicacion": "«Las diez y media».",
+     "tema": "numeros-hora"
+    },
+    {
+     "id": "b5-A1-14",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "¿Dónde está ___ mochila, Ana?",
+     "opciones": [
+      "tuya",
+      "ti",
+      "tu",
+      "tú"
+     ],
+     "correcta": "tu",
+     "explicacion": "Delante del sustantivo: «tu mochila».",
+     "tema": "posesivos"
+    },
+    {
+     "id": "b5-A1-15",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Salgo de casa ___ las ocho.",
+     "opciones": [
+      "en",
+      "de",
+      "por",
+      "a"
+     ],
+     "correcta": "a",
+     "explicacion": "La hora usa «a».",
+     "tema": "preposiciones-tiempo"
+    },
+    {
+     "id": "b5-A1-16",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Yo ___ una manzana todos los días.",
+     "opciones": [
+      "como",
+      "come",
+      "comes",
+      "comemos"
+     ],
+     "correcta": "como",
+     "explicacion": "Con «yo»: «como».",
+     "tema": "presente"
+    },
+    {
+     "id": "b5-A1-17",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Mi hermano ___ levanta a las seis.",
+     "opciones": [
+      "me",
+      "se",
+      "te",
+      "nos"
+     ],
+     "correcta": "se",
+     "explicacion": "Con «él»: «se levanta».",
+     "tema": "pronombres-reflexivos"
+    },
+    {
+     "id": "b5-A1-18",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "¿Dónde ___ (tú) comer hoy?",
+     "opciones": [
+      "quiero",
+      "quiere",
+      "quieres",
+      "queréis"
+     ],
+     "correcta": "quieres",
+     "explicacion": "Con «tú»: «quieres».",
+     "tema": "querer-poder-necesitar"
+    },
+    {
+     "id": "b5-A1-19",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Mis padres ___ de Panamá.",
+     "opciones": [
+      "están",
+      "hay",
+      "tienen",
+      "son"
+     ],
+     "correcta": "son",
+     "explicacion": "Para el origen usamos «ser».",
+     "tema": "ser-estar"
+    },
+    {
+     "id": "b5-A1-20",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Yo ___ una bicicleta nueva.",
+     "opciones": [
+      "tengo",
+      "tiene",
+      "tienes",
+      "tenemos"
+     ],
+     "correcta": "tengo",
+     "explicacion": "Con «yo»: «tengo».",
+     "tema": "tener"
+    },
+    {
+     "id": "b5-A1-21",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Para abrir la puerta necesito la ___.",
+     "opciones": [
+      "llama",
+      "llave",
+      "lluvia",
+      "luna"
+     ],
+     "correcta": "llave",
+     "explicacion": "La llave abre la puerta.",
+     "tema_vocab": "a1-08-objetos-personales"
+    },
+    {
+     "id": "b5-A1-22",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "En mi cumpleaños mis amigos me dan un ___.",
+     "opciones": [
+      "regla",
+      "reloj",
+      "regalo",
+      "recibo"
+     ],
+     "correcta": "regalo",
+     "explicacion": "Un regalo es algo que se da en una fiesta.",
+     "tema_vocab": "a1-12-tiempo-libre"
+    },
+    {
+     "id": "b5-A1-30",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "— ¿Cuál es tu número de ___? Te llamo mañana. — Es el 099 123 4567.",
+     "opciones": [
+      "edad",
+      "teléfono",
+      "calle",
+      "apellido"
+     ],
+     "correcta": "teléfono",
+     "explicacion": "Un número para llamar es un número de teléfono.",
+     "icono": "☎️",
+     "tema_vocab": "a1-01-identidad"
+    },
+    {
+     "id": "b5-A1-31",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Quieres caminar entre árboles y descansar en una banca. ¿A dónde vas?",
+     "opciones": [
+      "a la farmacia",
+      "a la panadería",
+      "al parque",
+      "al banco"
+     ],
+     "correcta": "al parque",
+     "explicacion": "En el parque hay árboles y bancas.",
+     "icono": "🌳",
+     "tema_vocab": "a1-03-el-barrio"
+    },
+    {
+     "id": "b5-A1-32",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "El hijo de mi tío es mi ___.",
+     "opciones": [
+      "hermano",
+      "abuelo",
+      "sobrino",
+      "primo"
+     ],
+     "correcta": "primo",
+     "explicacion": "El hijo de un tío es un primo.",
+     "icono": "👨‍👩‍👧",
+     "tema_vocab": "a1-06-la-familia"
+    },
+    {
+     "id": "b5-A1-33",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "El sábado vas a la piscina. ¿Qué haces?",
+     "opciones": [
+      "nado",
+      "bailo",
+      "cocino",
+      "leo"
+     ],
+     "correcta": "nado",
+     "explicacion": "En la piscina se nada.",
+     "icono": "🏊",
+     "tema_vocab": "a1-12-tiempo-libre"
+    },
+    {
+     "id": "b5-A1-34",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "— ¿Cuánto cuesta esta camiseta? — Quinientos dólares. — ¡Qué ___!",
+     "opciones": [
+      "barata",
+      "cara",
+      "pequeña",
+      "rápida"
+     ],
+     "correcta": "cara",
+     "explicacion": "Un precio muy alto es «caro».",
+     "icono": "🛒",
+     "tema_vocab": "a1-15-supermercado"
+    },
+    {
+     "id": "b5-A1-35",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Antes de dormir, me cepillo los ___.",
+     "opciones": [
+      "ojos",
+      "manos",
+      "dientes",
+      "pies"
+     ],
+     "correcta": "dientes",
+     "explicacion": "Nos cepillamos los dientes.",
+     "icono": "🪥",
+     "tema_vocab": "a1-11-cuerpo-e-higiene"
+    },
+    {
+     "id": "b5-A1-23",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Por qué el país se llama Ecuador?",
+     "opciones": [
+      "Porque es muy grande",
+      "Porque tiene muchas montañas",
+      "Porque hace mucho calor",
+      "Porque por allí pasa la línea ecuatorial"
+     ],
+     "correcta": "Porque por allí pasa la línea ecuatorial",
+     "explicacion": "«El país se llama Ecuador porque por aquí pasa la línea ecuatorial».",
+     "estimulo": "b5-A1-L1"
+    },
+    {
+     "id": "b5-A1-24",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué hay en la Mitad del Mundo?",
+     "opciones": [
+      "Un monumento alto y una línea amarilla",
+      "Un museo de oro",
+      "Una playa",
+      "Un mercado de flores"
+     ],
+     "correcta": "Un monumento alto y una línea amarilla",
+     "explicacion": "«Hay un monumento alto y una línea amarilla».",
+     "estimulo": "b5-A1-L1"
+    },
+    {
+     "id": "b5-A1-25",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué hacen muchas personas allí?",
+     "opciones": [
+      "Compran un regalo",
+      "Se sacan una foto con un pie a cada lado de la línea",
+      "Suben a una montaña",
+      "Comen en un restaurante"
+     ],
+     "correcta": "Se sacan una foto con un pie a cada lado de la línea",
+     "explicacion": "Muchas personas se sacan una foto con un pie a cada lado.",
+     "estimulo": "b5-A1-L1"
+    },
+    {
+     "id": "b5-A1-26",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué visita la persona en Panamá?",
+     "opciones": [
+      "Un mercado",
+      "Una playa",
+      "El Canal de Panamá",
+      "Una catedral"
+     ],
+     "correcta": "El Canal de Panamá",
+     "explicacion": "Visita el Canal de Panamá, en Miraflores.",
+     "estimulo": "b5-A1-A1"
+    },
+    {
+     "id": "b5-A1-27",
+     "nivel": "A1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "Según la persona, ¿el barco en la esclusa es como…?",
+     "opciones": [
+      "Un tren",
+      "Una casa",
+      "Un avión",
+      "Un ascensor de agua"
+     ],
+     "correcta": "Un ascensor de agua",
+     "explicacion": "Dice: «Es como un ascensor de agua».",
+     "estimulo": "b5-A1-A1"
+    },
+    {
+     "id": "b5-A1-28",
+     "nivel": "A1",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Ellos ___ de México. (ser)",
+     "aceptadas": [
+      "son"
+     ],
+     "incorrectas": [
+      "es",
+      "están",
+      "somos"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Con «ellos»: «son»."
+    },
+    {
+     "id": "b5-A1-29",
+     "nivel": "A1",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "El libro ___ en la mesa. (estar)",
+     "aceptadas": [
+      "está",
+      "esta"
+     ],
+     "incorrectas": [
+      "es",
+      "hay",
+      "son"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Para la ubicación usamos «estar»."
+    }
+   ],
+   "umbral": {
+    "total_puntos": 35,
+    "porcentaje_para_pasar": 70,
+    "puntos_para_pasar": 25
+   }
+  },
+  "A2": {
+   "estimulos": [
+    {
+     "id": "b5-A2-L1",
+     "tipo": "lectura",
+     "titulo": "El ceviche es patrimonio",
+     "texto": "En Lima, un mediodía, entré en una cevichería con mi amigo Diego. Pedí ceviche: pescado fresco con limón, ají y un poco de sal, con camote y maíz. No fue solo un almuerzo. Diego sonrió y dijo: «Aquí el ceviche es una fiesta en el plato». En las mesas vi familias y también gente sola, con prisa. El lugar se llenó de voces y de limón.\n\nEl 6 de diciembre de 2023, la UNESCO puso en su lista las prácticas y los significados del ceviche peruano. No es solo una receta. Es el trabajo de los pescadores, de las personas que cultivan los ingredientes y de quien cocina en casa o en una cevichería. En cada región el plato cambia un poco, pero la idea es la misma: pescado, limón y un momento para compartir.\n\nAl día siguiente hablé con una amiga de Guayaquil."
+    },
+    {
+     "id": "b5-A2-A1",
+     "tipo": "audio",
+     "titulo": "Un domingo de pupusas",
+     "audio": "audio/lectura42.mp3",
+     "nota_estudiante": "Escucha el audio (puedes oírlo dos veces)."
+    }
+   ],
+   "items": [
+    {
+     "id": "b5-A2-01",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Mi profesor explica las lecciones ___.",
+     "opciones": [
+      "claras",
+      "claramente",
+      "claros",
+      "claridad"
+     ],
+     "correcta": "claramente",
+     "explicacion": "«Clara» + «-mente».",
+     "tema": "adverbios-mente"
+    },
+    {
+     "id": "b5-A2-02",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Madrid es ___ grande que Quito.",
+     "opciones": [
+      "tan",
+      "tanto",
+      "más",
+      "muy"
+     ],
+     "correcta": "más",
+     "explicacion": "Comparativo: «más… que».",
+     "tema": "comparativos"
+    },
+    {
+     "id": "b5-A2-03",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "El restaurante ___ lleno los viernes.",
+     "opciones": [
+      "es",
+      "hay",
+      "tiene",
+      "está"
+     ],
+     "correcta": "está",
+     "explicacion": "Estado: «está lleno».",
+     "tema": "estar-participio"
+    },
+    {
+     "id": "b5-A2-04",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "¡___ bien cantas!",
+     "opciones": [
+      "Qué",
+      "Cómo",
+      "Cuánto",
+      "Cuál"
+     ],
+     "correcta": "Qué",
+     "explicacion": "Con adverbio: «¡Qué bien!».",
+     "tema": "exclamativos"
+    },
+    {
+     "id": "b5-A2-05",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "___ la ventana, por favor. (tú, abrir)",
+     "opciones": [
+      "Abres",
+      "Abre",
+      "Abrir",
+      "Abriendo"
+     ],
+     "correcta": "Abre",
+     "explicacion": "Imperativo afirmativo: «abre».",
+     "tema": "imperativo"
+    },
+    {
+     "id": "b5-A2-06",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Cuando vivíamos en el campo, ___ a caballo.",
+     "opciones": [
+      "montamos",
+      "hemos montado",
+      "montábamos",
+      "montaríamos"
+     ],
+     "correcta": "montábamos",
+     "explicacion": "Costumbre pasada: imperfecto.",
+     "tema": "imperfecto"
+    },
+    {
+     "id": "b5-A2-07",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "El mes pasado ___ un curso de baile. (yo, empezar)",
+     "opciones": [
+      "empiezo",
+      "empezaba",
+      "he empezado",
+      "empecé"
+     ],
+     "correcta": "empecé",
+     "explicacion": "Tiempo terminado: indefinido.",
+     "tema": "indefinido"
+    },
+    {
+     "id": "b5-A2-08",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "¿Quieres ___ de beber?",
+     "opciones": [
+      "algo",
+      "alguien",
+      "nada",
+      "nadie"
+     ],
+     "correcta": "algo",
+     "explicacion": "«Algo de beber» = alguna bebida.",
+     "tema": "indefinidos"
+    },
+    {
+     "id": "b5-A2-09",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Esta semana mis amigos y yo ___ muy ocupados. (estar)",
+     "opciones": [
+      "estando",
+      "hemos estado",
+      "estábamos",
+      "estaremos"
+     ],
+     "correcta": "hemos estado",
+     "explicacion": "«Esta semana» (no terminada): perfecto.",
+     "tema": "perfecto"
+    },
+    {
+     "id": "b5-A2-10",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Hace tres años ___ a Cuenca. (yo, mudarse)",
+     "opciones": [
+      "me he mudado",
+      "me mudo",
+      "me mudé",
+      "me mudaba"
+     ],
+     "correcta": "me mudé",
+     "explicacion": "Tiempo terminado: indefinido.",
+     "tema": "perfecto-indefinido"
+    },
+    {
+     "id": "b5-A2-11",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Ahora ___ preparando la cena.",
+     "opciones": [
+      "hay",
+      "tengo",
+      "soy",
+      "estoy"
+     ],
+     "correcta": "estoy",
+     "explicacion": "«Estar + gerundio».",
+     "tema": "perifrasis"
+    },
+    {
+     "id": "b5-A2-12",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "El trabajo es ___ la semana próxima.",
+     "opciones": [
+      "para",
+      "por",
+      "a",
+      "de"
+     ],
+     "correcta": "para",
+     "explicacion": "«Para» + fecha límite.",
+     "tema": "por-para"
+    },
+    {
+     "id": "b5-A2-13",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Estos zapatos no son tuyos: son ___.",
+     "opciones": [
+      "mis",
+      "míos",
+      "mi",
+      "me"
+     ],
+     "correcta": "míos",
+     "explicacion": "El posesivo tónico: «míos».",
+     "tema": "posesivos-tonicos"
+    },
+    {
+     "id": "b5-A2-14",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Los sábados (nosotros) ___ al mercado. (ir)",
+     "opciones": [
+      "vais",
+      "van",
+      "vamos",
+      "iremos"
+     ],
+     "correcta": "vamos",
+     "explicacion": "Presente irregular: «vamos».",
+     "tema": "presente-irregular"
+    },
+    {
+     "id": "b5-A2-15",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "—¿Dónde compraste el pan? —___ compré en la panadería.",
+     "opciones": [
+      "La",
+      "Le",
+      "Se",
+      "Lo"
+     ],
+     "correcta": "Lo",
+     "explicacion": "«Pan» es masculino: «lo».",
+     "tema": "pronombres-od-oi"
+    },
+    {
+     "id": "b5-A2-16",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Se me ___ las gafas en casa.",
+     "opciones": [
+      "quedaron",
+      "quedó",
+      "quedé",
+      "quedamos"
+     ],
+     "correcta": "quedaron",
+     "explicacion": "Se accidental: «quedaron las gafas».",
+     "tema": "se-accidental"
+    },
+    {
+     "id": "b5-A2-17",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Mi primo ___ muy deportista; juega al fútbol cada día.",
+     "opciones": [
+      "está",
+      "es",
+      "hay",
+      "tiene"
+     ],
+     "correcta": "es",
+     "explicacion": "Una característica: «ser».",
+     "tema": "ser-estar"
+    },
+    {
+     "id": "b5-A2-18",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Es la ciudad ___ bonita del país.",
+     "opciones": [
+      "tan",
+      "muy",
+      "más",
+      "mucho"
+     ],
+     "correcta": "más",
+     "explicacion": "«La más bonita» = superlativo.",
+     "tema": "superlativos"
+    },
+    {
+     "id": "b5-A2-19",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Si estudias mucho, ___ el examen.",
+     "opciones": [
+      "aprobaras",
+      "apruebes",
+      "aprobaste",
+      "aprobarás"
+     ],
+     "correcta": "aprobarás",
+     "explicacion": "Condicional real: «si + presente, futuro».",
+     "tema": "temporales-si"
+    },
+    {
+     "id": "b5-A2-20",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "—¿Ya has visto esa serie? —No, ___ no la he visto.",
+     "opciones": [
+      "todavía",
+      "ya",
+      "siempre",
+      "nunca más"
+     ],
+     "correcta": "todavía",
+     "explicacion": "«Todavía no» = aún no.",
+     "tema": "ya-todavia"
+    },
+    {
+     "id": "b5-A2-21",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "En la papelería compro ___ para escribir en mi cuaderno.",
+     "opciones": [
+      "manzanas",
+      "bolígrafos",
+      "bufandas",
+      "toallas"
+     ],
+     "correcta": "bolígrafos",
+     "explicacion": "Un bolígrafo sirve para escribir.",
+     "tema_vocab": "a2-16-ir-de-compras"
+    },
+    {
+     "id": "b5-A2-22",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Mi tía vive en un ___ pequeño, con dos habitaciones.",
+     "opciones": [
+      "aparato",
+      "aplauso",
+      "apartamento",
+      "armario"
+     ],
+     "correcta": "apartamento",
+     "explicacion": "Un apartamento es una vivienda pequeña.",
+     "tema_vocab": "a2-08-buscar-vivienda"
+    },
+    {
+     "id": "b5-A2-30",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "En mi escuela, los lunes todos nos poníamos el ___ gris y la corbata.",
+     "opciones": [
+      "recreo",
+      "uniforme",
+      "maestro",
+      "patio"
+     ],
+     "correcta": "uniforme",
+     "explicacion": "El uniforme es la ropa igual para todos los alumnos.",
+     "icono": "🎒",
+     "tema_vocab": "a2-05-la-infancia-y-la-escuela"
+    },
+    {
+     "id": "b5-A2-31",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Vas a freír huevos. ¿Qué utensilio necesitas?",
+     "opciones": [
+      "un cuchillo",
+      "una cuchara",
+      "una sartén",
+      "un tenedor"
+     ],
+     "correcta": "una sartén",
+     "explicacion": "Los huevos se fríen en una sartén.",
+     "icono": "🍳",
+     "tema_vocab": "a2-06-en-la-cocina"
+    },
+    {
+     "id": "b5-A2-32",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Mi hermana siempre llega a tiempo y guarda todo en su lugar. Es muy ___.",
+     "opciones": [
+      "callada",
+      "sociable",
+      "divertida",
+      "organizada"
+     ],
+     "correcta": "organizada",
+     "explicacion": "Una persona organizada tiene todo en orden.",
+     "icono": "🗂️",
+     "tema_vocab": "a2-09-caracter-y-animo"
+    },
+    {
+     "id": "b5-A2-33",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Necesitas dinero en efectivo y el banco está cerrado. ¿Adónde vas?",
+     "opciones": [
+      "a un cajero automático",
+      "a una panadería",
+      "a un cine",
+      "a una escuela"
+     ],
+     "correcta": "a un cajero automático",
+     "explicacion": "En un cajero automático sacas dinero a cualquier hora.",
+     "icono": "🏧",
+     "tema_vocab": "a2-11-banco-y-correo"
+    },
+    {
+     "id": "b5-A2-34",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "En la tienda hay una ___ larga: todos esperan para pagar.",
+     "opciones": [
+      "talla",
+      "cola",
+      "vitrina",
+      "marca"
+     ],
+     "correcta": "cola",
+     "explicacion": "Hacemos cola para esperar turno.",
+     "icono": "🛍️",
+     "tema_vocab": "a2-16-ir-de-compras"
+    },
+    {
+     "id": "b5-A2-35",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Para pedir un certificado, primero tienes que ___ un formulario.",
+     "opciones": [
+      "cantar",
+      "nadar",
+      "llenar",
+      "barrer"
+     ],
+     "correcta": "llenar",
+     "explicacion": "Un formulario se llena o se rellena con tus datos.",
+     "icono": "📄",
+     "tema_vocab": "a2-18-servicios-de-la-ciudad"
+    },
+    {
+     "id": "b5-A2-23",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Con quién fue a la cevichería el narrador?",
+     "opciones": [
+      "Con su hermana",
+      "Con su profesora",
+      "Solo",
+      "Con su amigo Diego"
+     ],
+     "correcta": "Con su amigo Diego",
+     "explicacion": "Entró «con mi amigo Diego».",
+     "estimulo": "b5-A2-L1"
+    },
+    {
+     "id": "b5-A2-24",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué lleva el ceviche, según el texto?",
+     "opciones": [
+      "Pescado fresco, limón, ají y sal",
+      "Carne, queso y tomate",
+      "Arroz, pollo y frijoles",
+      "Pan, huevo y leche"
+     ],
+     "correcta": "Pescado fresco, limón, ají y sal",
+     "explicacion": "El ceviche lleva «pescado fresco con limón, ají y un poco de sal».",
+     "estimulo": "b5-A2-L1"
+    },
+    {
+     "id": "b5-A2-25",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué hizo la UNESCO en diciembre de 2023?",
+     "opciones": [
+      "Cerró una cevichería",
+      "Puso el ceviche peruano en su lista",
+      "Dio un premio a un chef",
+      "Escribió un libro de cocina"
+     ],
+     "correcta": "Puso el ceviche peruano en su lista",
+     "explicacion": "La UNESCO puso en su lista las prácticas del ceviche peruano.",
+     "estimulo": "b5-A2-L1"
+    },
+    {
+     "id": "b5-A2-26",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿A qué pueblo fue el narrador?",
+     "opciones": [
+      "A Antigua",
+      "A Granada",
+      "A Olocuilta",
+      "A Cuzco"
+     ],
+     "correcta": "A Olocuilta",
+     "explicacion": "Fue «a Olocuilta, un pueblo cerca de San Salvador».",
+     "estimulo": "b5-A2-A1"
+    },
+    {
+     "id": "b5-A2-27",
+     "nivel": "A2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Con quién fue?",
+     "opciones": [
+      "Con su primo",
+      "Con su profesora",
+      "Con un guía",
+      "Con su compañera de trabajo Karla"
+     ],
+     "correcta": "Con su compañera de trabajo Karla",
+     "explicacion": "Fue con «mi compañera de trabajo Karla».",
+     "estimulo": "b5-A2-A1"
+    },
+    {
+     "id": "b5-A2-28",
+     "nivel": "A2",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Mañana ___ a visitar a mi tía. (yo, ir)",
+     "aceptadas": [
+      "voy"
+     ],
+     "incorrectas": [
+      "va",
+      "vas",
+      "vamos"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "«Ir a + infinitivo»: «voy a visitar»."
+    },
+    {
+     "id": "b5-A2-29",
+     "nivel": "A2",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "El verano pasado ellos ___ en Cuenca. (vivir)",
+     "aceptadas": [
+      "vivieron"
+     ],
+     "incorrectas": [
+      "viven",
+      "vivían",
+      "han vivido"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Tiempo terminado: indefinido."
+    }
+   ],
+   "umbral": {
+    "total_puntos": 35,
+    "porcentaje_para_pasar": 70,
+    "puntos_para_pasar": 25
+   }
+  },
+  "B1": {
+   "estimulos": [
+    {
+     "id": "b5-B1-L1",
+     "tipo": "lectura",
+     "titulo": "Cinco cuadras de historia",
+     "texto": "Esta vez, en Quito, no fui a hablar del clima ni de la altura. Quería caminar el centro histórico: un conjunto de techos, patios, plazas e iglesias donde la gente todavía vive, trabaja y se encuentra. No es un museo cerrado.\n\nEmpecé en la Plaza Grande —la Plaza de la Independencia—, con la catedral y el palacio de gobierno. Una cuadra más allá, en la calle García Moreno, entré a la iglesia de la Compañía. El interior, de estilo barroco, brilla con láminas de oro; me quedé callado, porque aquel espacio pide silencio. Después seguí hacia la plaza de San Francisco, amplia, con la iglesia y el convento al fondo. En total caminé unas cinco cuadras, despacio, mirando también las casas y los balcones, no solo las fachadas famosas.\n\nEn 1978, la UNESCO declaró el centro histórico de Quito Patrimonio de la Humanidad. Fue, junto con el de Cracovia, en Polonia, uno de los primeros centros históricos de esa lista. No es un dato para repetir como una placa. Se entiende mejor cuando uno ve que las calles siguen abiertas: hay tiendas, oficinas, campanas y pasos de cada día. Aunque el centro sea un patrimonio de todos, la vida cotidiana no se detiene. La arquitectura no está guardada detrás de una cuerda; está en el trazado mismo de la ciudad.\n\nYo venía con la idea de «visitar iglesias». Salí con otra: este centro es un archivo vivo, y por eso hay que caminarlo con respeto, sin tratarlo como un decorado. Si vuelvo, voy a entrar otra vez a la Compañía, pero también voy a sentarme un rato en San Francisco, a mirar cómo cruza la gente. Cinco cuadras no son un mapa completo. Son suficientes para entender que la historia, aquí, no está solo en los libros."
+    },
+    {
+     "id": "b5-B1-A1",
+     "tipo": "audio",
+     "titulo": "Telarañas de hilo blanco",
+     "audio": "audio/lectura48.mp3",
+     "nota_estudiante": "Escucha el audio (puedes oírlo dos veces)."
+    }
+   ],
+   "items": [
+    {
+     "id": "b5-B1-01",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "—¿Le enseñaste las fotos a Rosa? —Sí, ___ enseñé ayer.",
+     "opciones": [
+      "te las",
+      "se las",
+      "me las",
+      "las se"
+     ],
+     "correcta": "se las",
+     "explicacion": "A una tercera persona + «las fotos»: «se las».",
+     "tema": "combinaciones-pronombres"
+    },
+    {
+     "id": "b5-B1-02",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Perdona, ¿___ prestarme un bolígrafo?",
+     "opciones": [
+      "pudiste",
+      "poder",
+      "podrías",
+      "puedes"
+     ],
+     "correcta": "podrías",
+     "explicacion": "El condicional de cortesía: «podrías».",
+     "tema": "condicional"
+    },
+    {
+     "id": "b5-B1-03",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Si ___ mucho, mañana nos quedamos en casa.",
+     "opciones": [
+      "lloverá",
+      "lloviera",
+      "llueva",
+      "llueve"
+     ],
+     "correcta": "llueve",
+     "explicacion": "Condicional real: «si + presente».",
+     "tema": "condicionales-aunque"
+    },
+    {
+     "id": "b5-B1-04",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Había mucho ruido; ___, no pudimos dormir bien.",
+     "opciones": [
+      "por eso",
+      "aunque",
+      "sin embargo",
+      "a pesar de"
+     ],
+     "correcta": "por eso",
+     "explicacion": "«Por eso» expresa consecuencia.",
+     "tema": "conectores-causales"
+    },
+    {
+     "id": "b5-B1-05",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Es muy joven; ___, tiene mucha experiencia.",
+     "opciones": [
+      "por eso",
+      "sin embargo",
+      "porque",
+      "así que"
+     ],
+     "correcta": "sin embargo",
+     "explicacion": "«Sin embargo» marca contraste.",
+     "tema": "conectores-contraste"
+    },
+    {
+     "id": "b5-B1-06",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Ayer ___ al mercado cuando vi a mi profesora.",
+     "opciones": [
+      "fui",
+      "he ido",
+      "iba",
+      "iré"
+     ],
+     "correcta": "iba",
+     "explicacion": "Acción en curso interrumpida: imperfecto.",
+     "tema": "contraste-pasados"
+    },
+    {
+     "id": "b5-B1-07",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "___ participante recibe un diploma.",
+     "opciones": [
+      "Mucho",
+      "Ambos",
+      "Tal",
+      "Cada"
+     ],
+     "correcta": "Cada",
+     "explicacion": "«Cada + singular».",
+     "tema": "cuantificadores"
+    },
+    {
+     "id": "b5-B1-08",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "En esta oficina ___ respetar el silencio.",
+     "opciones": [
+      "se debe",
+      "se deben de",
+      "debe de",
+      "debiste"
+     ],
+     "correcta": "se debe",
+     "explicacion": "«Se debe + infinitivo» expresa obligación.",
+     "tema": "deber"
+    },
+    {
+     "id": "b5-B1-09",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Rosa preguntó: «¿Dónde vives?». → Rosa preguntó dónde ___.",
+     "opciones": [
+      "vives",
+      "vivía",
+      "vivo",
+      "viviré"
+     ],
+     "correcta": "vivía",
+     "explicacion": "En estilo indirecto en pasado: «vivía».",
+     "tema": "estilo-indirecto"
+    },
+    {
+     "id": "b5-B1-10",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Cuando seas mayor, ___ lo que quieras.",
+     "opciones": [
+      "haces",
+      "hacías",
+      "harás",
+      "hiciste"
+     ],
+     "correcta": "harás",
+     "explicacion": "Futuro: «harás».",
+     "tema": "futuro"
+    },
+    {
+     "id": "b5-B1-11",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Estoy ___ un libro muy interesante.",
+     "opciones": [
+      "leído",
+      "leer",
+      "lee",
+      "leyendo"
+     ],
+     "correcta": "leyendo",
+     "explicacion": "«Estar + gerundio».",
+     "tema": "gerundio"
+    },
+    {
+     "id": "b5-B1-12",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "No ___ (tú) el coche delante de la puerta.",
+     "opciones": [
+      "aparques",
+      "aparca",
+      "aparcas",
+      "aparcar"
+     ],
+     "correcta": "aparques",
+     "explicacion": "Imperativo negativo: «no aparques».",
+     "tema": "imperativo-negativo"
+    },
+    {
+     "id": "b5-B1-13",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Eso es justo ___ que quería decirte.",
+     "opciones": [
+      "el",
+      "lo",
+      "la",
+      "que"
+     ],
+     "correcta": "lo",
+     "explicacion": "«Lo que» = «aquello que».",
+     "tema": "lo-neutro"
+    },
+    {
+     "id": "b5-B1-14",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Mi abuelo ___ de trabajar el año pasado.",
+     "opciones": [
+      "se puso",
+      "siguió",
+      "dejó",
+      "llevó"
+     ],
+     "correcta": "dejó",
+     "explicacion": "«Dejar de + infinitivo» = terminar una actividad.",
+     "tema": "perifrasis-aspectuales"
+    },
+    {
+     "id": "b5-B1-15",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Cuando entré en la clase, los alumnos ya ___.",
+     "opciones": [
+      "se sentaban",
+      "se sientan",
+      "se sentarán",
+      "se habían sentado"
+     ],
+     "correcta": "se habían sentado",
+     "explicacion": "Acción anterior: pluscuamperfecto.",
+     "tema": "pluscuamperfecto"
+    },
+    {
+     "id": "b5-B1-16",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "—Hay luz en la cocina. —___ mi hermano; siempre cena tarde.",
+     "opciones": [
+      "Será",
+      "Fue",
+      "Era",
+      "Sea"
+     ],
+     "correcta": "Será",
+     "explicacion": "«Será» expresa probabilidad.",
+     "tema": "probabilidad"
+    },
+    {
+     "id": "b5-B1-17",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "La tienda ___ compré el reloj ya no existe.",
+     "opciones": [
+      "que donde",
+      "donde",
+      "cuyo",
+      "lo que"
+     ],
+     "correcta": "donde",
+     "explicacion": "«Donde» + lugar.",
+     "tema": "relativos-indicativo"
+    },
+    {
+     "id": "b5-B1-18",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Aquí ___ mucho temprano.",
+     "opciones": [
+      "se desayunan",
+      "desayuna",
+      "se desayuna",
+      "desayunas"
+     ],
+     "correcta": "se desayuna",
+     "explicacion": "«Se» impersonal: «se desayuna».",
+     "tema": "se-impersonal"
+    },
+    {
+     "id": "b5-B1-19",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Me alegro de que ___ (tú) tan bien.",
+     "opciones": [
+      "estás",
+      "estarás",
+      "estuviste",
+      "estés"
+     ],
+     "correcta": "estés",
+     "explicacion": "Después de «alegrarse de que»: subjuntivo.",
+     "tema": "subjuntivo-i"
+    },
+    {
+     "id": "b5-B1-20",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Te lo diré cuando ___ la respuesta.",
+     "opciones": [
+      "tenga",
+      "tengo",
+      "tendré",
+      "tuve"
+     ],
+     "correcta": "tenga",
+     "explicacion": "«Cuando» + futuro: subjuntivo.",
+     "tema": "subjuntivo-ii"
+    },
+    {
+     "id": "b5-B1-21",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Para solicitar el trabajo, envié mi ___ por correo electrónico.",
+     "opciones": [
+      "cumpleaños",
+      "currículum",
+      "cuaderno",
+      "cartel"
+     ],
+     "correcta": "currículum",
+     "explicacion": "El currículum resume tu formación y experiencia.",
+     "tema_vocab": "b1-01-buscar-trabajo"
+    },
+    {
+     "id": "b5-B1-22",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Los pasajeros esperan en la ___ de embarque.",
+     "opciones": [
+      "puesta",
+      "pierna",
+      "puerta",
+      "puente"
+     ],
+     "correcta": "puerta",
+     "explicacion": "La puerta de embarque es el lugar para subir al avión.",
+     "tema_vocab": "b1-16-viajes-de-trabajo"
+    },
+    {
+     "id": "b5-B1-30",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Quieres quedarte en la habitación hasta las 4 p. m. y la salida normal es a las 12. Pides una ___.",
+     "opciones": [
+      "cancelación gratuita",
+      "salida tardía",
+      "temporada baja",
+      "reserva doble"
+     ],
+     "correcta": "salida tardía",
+     "explicacion": "La salida tardía te deja salir más tarde del hotel.",
+     "icono": "🕓",
+     "tema_vocab": "b1-02-hotel-y-peticiones"
+    },
+    {
+     "id": "b5-B1-31",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "— ¿Está Marta? — No, ¿quieres dejarle un ___? — Sí, dile que me llame.",
+     "opciones": [
+      "brindis",
+      "trámite",
+      "recado",
+      "expediente"
+     ],
+     "correcta": "recado",
+     "explicacion": "Un recado es un mensaje para otra persona.",
+     "icono": "☎️",
+     "tema_vocab": "b1-10-mensajes-y-recados"
+    },
+    {
+     "id": "b5-B1-32",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Mi celular es viejo: la ___ se acaba en dos horas.",
+     "opciones": [
+      "aplicación",
+      "contraseña",
+      "configuración",
+      "batería"
+     ],
+     "correcta": "batería",
+     "explicacion": "La batería da energía al celular.",
+     "icono": "🔋",
+     "tema_vocab": "b1-11-tecnologia"
+    },
+    {
+     "id": "b5-B1-33",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Quieres hacer un trámite en una oficina pública. ¿Qué haces primero?",
+     "opciones": [
+      "Presentar una solicitud",
+      "Rastrear un pedido",
+      "Dejar un recado",
+      "Brindar con una copa"
+     ],
+     "correcta": "Presentar una solicitud",
+     "explicacion": "Un trámite empieza con una solicitud.",
+     "icono": "🏛️",
+     "tema_vocab": "b1-12-tramites-y-servicios"
+    },
+    {
+     "id": "b5-B1-34",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "La empresa hace una ___ de publicidad en televisión y redes para vender sus zapatos.",
+     "opciones": [
+      "matrícula",
+      "campaña",
+      "beca",
+      "tarifa"
+     ],
+     "correcta": "campaña",
+     "explicacion": "Una campaña es un conjunto de anuncios con un objetivo.",
+     "icono": "📺",
+     "tema_vocab": "b1-15-publicidad-y-consumo"
+    },
+    {
+     "id": "b5-B1-35",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "«Adelantar el vuelo» significa…",
+     "opciones": [
+      "cancelarlo",
+      "cambiarlo a una hora más tarde",
+      "cambiarlo a una hora más temprana",
+      "pagarlo después"
+     ],
+     "correcta": "cambiarlo a una hora más temprana",
+     "explicacion": "Adelantar es hacer algo antes.",
+     "icono": "✈️",
+     "tema_vocab": "b1-16-viajes-de-trabajo"
+    },
+    {
+     "id": "b5-B1-23",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué quería hacer el narrador esta vez en Quito?",
+     "opciones": [
+      "Subir al volcán",
+      "Hablar del clima",
+      "Visitar un museo cerrado",
+      "Caminar el centro histórico"
+     ],
+     "correcta": "Caminar el centro histórico",
+     "explicacion": "Quería «caminar el centro histórico».",
+     "estimulo": "b5-B1-L1"
+    },
+    {
+     "id": "b5-B1-24",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Cuándo declaró la UNESCO el centro histórico de Quito Patrimonio de la Humanidad?",
+     "opciones": [
+      "En 1978",
+      "En 1998",
+      "En 1958",
+      "En 2008"
+     ],
+     "correcta": "En 1978",
+     "explicacion": "El texto dice: «En 1978, la UNESCO declaró…».",
+     "estimulo": "b5-B1-L1"
+    },
+    {
+     "id": "b5-B1-25",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué idea defiende el narrador sobre el centro histórico?",
+     "opciones": [
+      "Que es un museo cerrado",
+      "Que es un archivo vivo, no un decorado",
+      "Que solo sirve para turistas",
+      "Que solo tiene iglesias"
+     ],
+     "correcta": "Que es un archivo vivo, no un decorado",
+     "explicacion": "Dice que «este centro es un archivo vivo».",
+     "estimulo": "b5-B1-L1"
+    },
+    {
+     "id": "b5-B1-26",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Dónde vivía la abuela Teresa?",
+     "opciones": [
+      "En Quito",
+      "En Montevideo",
+      "En Itauguá, cerca de Asunción",
+      "En Lima"
+     ],
+     "correcta": "En Itauguá, cerca de Asunción",
+     "explicacion": "Vivía en Itauguá, a unos 30 km de Asunción.",
+     "estimulo": "b5-B1-A1"
+    },
+    {
+     "id": "b5-B1-27",
+     "nivel": "B1",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué hacía la abuela cada tarde?",
+     "opciones": [
+      "Cocinaba en el patio",
+      "Pintaba paisajes",
+      "Leía en voz alta",
+      "Cosía círculos de hilo blanco en un bastidor"
+     ],
+     "correcta": "Cosía círculos de hilo blanco en un bastidor",
+     "explicacion": "Cosía «círculos de hilo blanco» en un bastidor.",
+     "estimulo": "b5-B1-A1"
+    },
+    {
+     "id": "b5-B1-28",
+     "nivel": "B1",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Si ___ (yo) tiempo, haría un curso de fotografía. (tener)",
+     "aceptadas": [
+      "tuviera",
+      "tuviese"
+     ],
+     "incorrectas": [
+      "tengo",
+      "tendría",
+      "tenía",
+      "tuve"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Hipótesis: imperfecto de subjuntivo."
+    },
+    {
+     "id": "b5-B1-29",
+     "nivel": "B1",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Cuando llamaste, yo ya ___ de casa. (salir)",
+     "aceptadas": [
+      "había salido"
+     ],
+     "incorrectas": [
+      "salí",
+      "salía",
+      "he salido"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Acción anterior: pluscuamperfecto."
+    }
+   ],
+   "umbral": {
+    "total_puntos": 35,
+    "porcentaje_para_pasar": 70,
+    "puntos_para_pasar": 25
+   }
+  },
+  "B2": {
+   "estimulos": [
+    {
+     "id": "b5-B2-L1",
+     "tipo": "lectura",
+     "titulo": "Una cola que no es solo fe",
+     "texto": "Llegué a la Villa de Guadalupe, en Ciudad de México, la mañana del 12 de diciembre. Antes de ver la basílica vi la cola: una fila lenta, densa, que no se parecía a la de un museo. Había familias enteras, gente que venía caminando desde lejos, vendedores, música y un silencio interrumpido por oraciones. Yo iba de visita; ellos, muchos, cumplían una cita que no se improvisa.\n\nEl 12 de diciembre se celebra a la Virgen de Guadalupe, un referente de identidad mexicana que no se entiende solo como una lección de doctrina. Para unos, es fe. Para otros, es pertenencia: la familia, el barrio, el país. Hay quien recorre kilómetros durante días; hay quien avanza de rodillas un tramo del atrio; hay quien acompaña a un pariente aunque no se considere muy religioso. La cola, entonces, no es un capricho turístico. Es una manera de decir «también yo formo parte de esta historia».\n\nLa basílica actual, de planta circular, fue diseñada por un equipo de arquitectos, entre ellos Pedro Ramírez Vázquez, e inaugurada el 12 de octubre de 1976. Se construyó porque el templo anterior se hundía y ya no bastaba para tantas personas. Dentro se venera la imagen; los visitantes pasan, en un andén móvil, frente al ayate, para que la fila no se detenga. Al lado sigue la basílica antigua, inclinada, como un recordatorio de que este santuario tiene capas: no nació en 1976, aunque ese año le diera una casa nueva.\n\nLas cifras exactas de peregrinos cambian según el año y la fuente, y no conviene inventar un número único."
+    },
+    {
+     "id": "b5-B2-A1",
+     "tipo": "audio",
+     "titulo": "La maestra del valle de Elqui",
+     "audio": "audio/lectura55.mp3",
+     "nota_estudiante": "Escucha el audio (puedes oírlo dos veces)."
+    }
+   ],
+   "items": [
+    {
+     "id": "b5-B2-01",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Se esfuerza mucho ___ mejorar su nivel.",
+     "opciones": [
+      "a causa de",
+      "con el fin de",
+      "puesto que",
+      "dado que"
+     ],
+     "correcta": "con el fin de",
+     "explicacion": "«Con el fin de + infinitivo» = finalidad.",
+     "tema": "causales-finales"
+    },
+    {
+     "id": "b5-B2-02",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Cuanto menos tiempo tengo, ___ organizo mis tareas.",
+     "opciones": [
+      "tanto",
+      "muy",
+      "mejor",
+      "más bueno"
+     ],
+     "correcta": "mejor",
+     "explicacion": "«Cuanto menos… mejor…».",
+     "tema": "comparativas-complejas"
+    },
+    {
+     "id": "b5-B2-03",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Aunque ___ mucho, nunca lo conseguirás. (tú, intentar)",
+     "opciones": [
+      "intentas",
+      "intentarás",
+      "intentabas",
+      "intentes"
+     ],
+     "correcta": "intentes",
+     "explicacion": "Concesiva hipotética: subjuntivo.",
+     "tema": "concesivas"
+    },
+    {
+     "id": "b5-B2-04",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Si no hubiera llovido, ___ al campo.",
+     "opciones": [
+      "habríamos ido",
+      "iremos",
+      "fuimos",
+      "habíamos ido"
+     ],
+     "correcta": "habríamos ido",
+     "explicacion": "Irreal del pasado.",
+     "tema": "condicionales-irreales"
+    },
+    {
+     "id": "b5-B2-05",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Si hubiera nacido en Chile, ahora ___ con otro acento.",
+     "opciones": [
+      "hablé",
+      "hablaría",
+      "habría hablado",
+      "hablo"
+     ],
+     "correcta": "hablaría",
+     "explicacion": "Condicional mixta.",
+     "tema": "condicionales-mixtas"
+    },
+    {
+     "id": "b5-B2-06",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "El proyecto es caro; ___, vale la pena.",
+     "opciones": [
+      "puesto que",
+      "ya que",
+      "con todo",
+      "dado que"
+     ],
+     "correcta": "con todo",
+     "explicacion": "«Con todo» = aun así.",
+     "tema": "conectores"
+    },
+    {
+     "id": "b5-B2-07",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Lo que más me gusta de esta ciudad ___ su gente.",
+     "opciones": [
+      "son",
+      "está",
+      "hay",
+      "es"
+     ],
+     "correcta": "es",
+     "explicacion": "Enfática: «lo que… es».",
+     "tema": "enfaticas"
+    },
+    {
+     "id": "b5-B2-08",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Me prometió que ___ el trabajo al día siguiente.",
+     "opciones": [
+      "terminaría",
+      "terminará",
+      "terminó",
+      "termina"
+     ],
+     "correcta": "terminaría",
+     "explicacion": "Estilo indirecto en pasado: condicional.",
+     "tema": "estilo-indirecto"
+    },
+    {
+     "id": "b5-B2-09",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "___, el tren llegará con retraso, pero no lo sé con seguridad.",
+     "opciones": [
+      "En cambio",
+      "Al parecer",
+      "Por suerte",
+      "Por desgracia"
+     ],
+     "correcta": "Al parecer",
+     "explicacion": "«Al parecer» = información no confirmada.",
+     "tema": "evidencialidad"
+    },
+    {
+     "id": "b5-B2-10",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Para el domingo, ya ___ a casa. (nosotros, volver)",
+     "opciones": [
+      "hemos vuelto",
+      "volvíamos",
+      "habremos vuelto",
+      "habríamos vuelto"
+     ],
+     "correcta": "habremos vuelto",
+     "explicacion": "Futuro perfecto.",
+     "tema": "futuro-condicional-compuestos"
+    },
+    {
+     "id": "b5-B2-11",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Tras ___ el examen, nos fuimos a celebrar.",
+     "opciones": [
+      "terminando",
+      "terminado",
+      "termina",
+      "haber terminado"
+     ],
+     "correcta": "haber terminado",
+     "explicacion": "Infinitivo compuesto.",
+     "tema": "infinitivo-compuesto"
+    },
+    {
+     "id": "b5-B2-12",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Cancelaron el vuelo ___ la tormenta.",
+     "opciones": [
+      "a causa de",
+      "a través de",
+      "a fin de",
+      "por si"
+     ],
+     "correcta": "a causa de",
+     "explicacion": "«A causa de» = causa.",
+     "tema": "locuciones-prepositivas"
+    },
+    {
+     "id": "b5-B2-13",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "___ más que insistas, no cambiará de idea.",
+     "opciones": [
+      "Aunque",
+      "Por",
+      "Puesto",
+      "Dado"
+     ],
+     "correcta": "Por",
+     "explicacion": "«Por más que insistas».",
+     "tema": "otras-concesivas"
+    },
+    {
+     "id": "b5-B2-14",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "La ley ___ por el parlamento en 2018.",
+     "opciones": [
+      "se aprueban",
+      "está aprobando",
+      "fue aprobada",
+      "ha aprobado"
+     ],
+     "correcta": "fue aprobada",
+     "explicacion": "Pasiva con ser.",
+     "tema": "pasiva"
+    },
+    {
+     "id": "b5-B2-15",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Mi hermana lleva meses ___ para el maratón.",
+     "opciones": [
+      "entrenado",
+      "entrenar",
+      "entrena",
+      "entrenando"
+     ],
+     "correcta": "entrenando",
+     "explicacion": "«Llevar + gerundio».",
+     "tema": "perifrasis-avanzadas"
+    },
+    {
+     "id": "b5-B2-16",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Confío ___ mi equipo.",
+     "opciones": [
+      "en",
+      "de",
+      "a",
+      "con"
+     ],
+     "correcta": "en",
+     "explicacion": "«Confiar en».",
+     "tema": "regimen"
+    },
+    {
+     "id": "b5-B2-17",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Es un escritor ___ obras han sido traducidas a muchos idiomas.",
+     "opciones": [
+      "que sus",
+      "cuyas",
+      "cuya",
+      "cuyos"
+     ],
+     "correcta": "cuyas",
+     "explicacion": "«Cuyas» + «obras».",
+     "tema": "relativas"
+    },
+    {
+     "id": "b5-B2-18",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Desde que vive en la playa, mi tío ___ muy tranquilo.",
+     "opciones": [
+      "está haciendo",
+      "se ha estado",
+      "se ha vuelto",
+      "ha llegado"
+     ],
+     "correcta": "se ha vuelto",
+     "explicacion": "«Volverse» = cambio duradero.",
+     "tema": "ser-estar-cambio"
+    },
+    {
+     "id": "b5-B2-19",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Me pidió que le ___ la verdad.",
+     "opciones": [
+      "digo",
+      "diré",
+      "dije",
+      "dijera"
+     ],
+     "correcta": "dijera",
+     "explicacion": "Subjuntivo imperfecto tras pedir que.",
+     "tema": "subjuntivo-pasados"
+    },
+    {
+     "id": "b5-B2-20",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "gramatica",
+     "enunciado": "Seguiremos aquí ___ nos avisen.",
+     "opciones": [
+      "hasta que",
+      "desde que",
+      "cuando",
+      "mientras"
+     ],
+     "correcta": "hasta que",
+     "explicacion": "«Hasta que + subjuntivo».",
+     "tema": "temporales-avanzadas"
+    },
+    {
+     "id": "b5-B2-21",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "El jurado dará su ___ mañana.",
+     "opciones": [
+      "verdura",
+      "veredicto",
+      "versión",
+      "vivienda"
+     ],
+     "correcta": "veredicto",
+     "explicacion": "El veredicto es la decisión final.",
+     "tema_vocab": "b2-08-ley-y-ciudadania"
+    },
+    {
+     "id": "b5-B2-22",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Con esta ___ la empresa mejora la seguridad.",
+     "opciones": [
+      "invasión",
+      "inversa",
+      "inversión",
+      "invitación"
+     ],
+     "correcta": "inversión",
+     "explicacion": "Una inversión es dinero para mejorar algo.",
+     "tema_vocab": "b2-13-empresas-y-economia"
+    },
+    {
+     "id": "b5-B2-30",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Un cuadro que muestra la cara de una persona es un ___.",
+     "opciones": [
+      "paisaje",
+      "retrato",
+      "escultura",
+      "patrimonio"
+     ],
+     "correcta": "retrato",
+     "explicacion": "Un retrato muestra a una persona.",
+     "icono": "🖼️",
+     "tema_vocab": "b2-05-arte-y-patrimonio"
+    },
+    {
+     "id": "b5-B2-31",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Después de discutir, todos aceptan la misma solución. Hay ___.",
+     "opciones": [
+      "desacuerdo",
+      "retraso",
+      "consenso",
+      "plantilla"
+     ],
+     "correcta": "consenso",
+     "explicacion": "Consenso es acuerdo de todos.",
+     "icono": "🤝",
+     "tema_vocab": "b2-09-reuniones-de-trabajo"
+    },
+    {
+     "id": "b5-B2-32",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "«Polarización» significa que las opiniones…",
+     "opciones": [
+      "son todas iguales",
+      "se olvidan rápido",
+      "se publican en periódicos",
+      "se separan en dos extremos"
+     ],
+     "correcta": "se separan en dos extremos",
+     "explicacion": "Polarizar es dividir en dos posiciones opuestas.",
+     "icono": "📢",
+     "tema_vocab": "b2-10-debate-y-sociedad"
+    },
+    {
+     "id": "b5-B2-33",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Para el estudio, los investigadores tomaron una ___ de cien personas.",
+     "opciones": [
+      "muestra",
+      "sede",
+      "tarifa",
+      "escultura"
+     ],
+     "correcta": "muestra",
+     "explicacion": "Una muestra es un grupo pequeño que representa a un grupo mayor.",
+     "icono": "📊",
+     "tema_vocab": "b2-11-ciencia-e-innovacion"
+    },
+    {
+     "id": "b5-B2-34",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "La ciudad quiere más plazas y parques: es parte de la mejora del ___ público.",
+     "opciones": [
+      "consenso",
+      "espacio",
+      "acta",
+      "brindis"
+     ],
+     "correcta": "espacio",
+     "explicacion": "«Espacio público» son las calles, las plazas y los parques.",
+     "icono": "🌆",
+     "tema_vocab": "b2-15-urbanismo-y-movilidad"
+    },
+    {
+     "id": "b5-B2-35",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "vocabulario",
+     "enunciado": "Después de meses sin lluvia, el campo sufre una fuerte ___.",
+     "opciones": [
+      "evidencia",
+      "hipótesis",
+      "sequía",
+      "sede"
+     ],
+     "correcta": "sequía",
+     "explicacion": "Una sequía es una falta larga de lluvia.",
+     "icono": "☀️",
+     "tema_vocab": "b2-18-crisis-climatica-y-energia"
+    },
+    {
+     "id": "b5-B2-23",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué vio el narrador antes de ver la basílica?",
+     "opciones": [
+      "Un museo",
+      "Un desfile militar",
+      "Un mercado cerrado",
+      "Una larga cola de gente"
+     ],
+     "correcta": "Una larga cola de gente",
+     "explicacion": "«Antes de ver la basílica vi la cola».",
+     "estimulo": "b5-B2-L1"
+    },
+    {
+     "id": "b5-B2-24",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Qué es la cola para muchas personas, según el texto?",
+     "opciones": [
+      "Una manera de sentirse parte de una historia común",
+      "Un capricho turístico",
+      "Un trámite obligatorio",
+      "Una forma de ganar dinero"
+     ],
+     "correcta": "Una manera de sentirse parte de una historia común",
+     "explicacion": "Es «una manera de decir: también yo formo parte de esta historia».",
+     "estimulo": "b5-B2-L1"
+    },
+    {
+     "id": "b5-B2-25",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "lectura",
+     "enunciado": "¿Por qué se construyó la basílica actual?",
+     "opciones": [
+      "Porque la antigua se quemó",
+      "Porque el templo anterior se hundía y no bastaba para tantas personas",
+      "Porque querían un museo",
+      "Porque cambió la ciudad"
+     ],
+     "correcta": "Porque el templo anterior se hundía y no bastaba para tantas personas",
+     "explicacion": "El templo anterior se hundía y no bastaba.",
+     "estimulo": "b5-B2-L1"
+    },
+    {
+     "id": "b5-B2-26",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿Qué le mostró Tomás al narrador?",
+     "opciones": [
+      "Un libro de poemas",
+      "Una foto de su familia",
+      "Un billete con la cara de Gabriela Mistral",
+      "Un mapa de Chile"
+     ],
+     "correcta": "Un billete con la cara de Gabriela Mistral",
+     "explicacion": "Le mostró un billete con la imagen de Gabriela Mistral.",
+     "estimulo": "b5-B2-A1"
+    },
+    {
+     "id": "b5-B2-27",
+     "nivel": "B2",
+     "tipo": "opcion_multiple",
+     "habilidad": "escucha",
+     "enunciado": "¿A qué lugar invitó Tomás al narrador?",
+     "opciones": [
+      "A Santiago",
+      "A Valparaíso",
+      "A Chiloé",
+      "Al valle de Elqui"
+     ],
+     "correcta": "Al valle de Elqui",
+     "explicacion": "Lo invitó al valle de Elqui, en el norte de Chile.",
+     "estimulo": "b5-B2-A1"
+    },
+    {
+     "id": "b5-B2-28",
+     "nivel": "B2",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Si ___ el problema, habríamos actuado antes. (nosotros, conocer)",
+     "aceptadas": [
+      "hubiéramos conocido",
+      "hubiésemos conocido"
+     ],
+     "incorrectas": [
+      "conocíamos",
+      "conocimos",
+      "habíamos conocido"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Irreal del pasado."
+    },
+    {
+     "id": "b5-B2-29",
+     "nivel": "B2",
+     "tipo": "completar",
+     "habilidad": "escritura",
+     "enunciado": "Dudo que ellos ___ a tiempo. (llegar)",
+     "aceptadas": [
+      "lleguen"
+     ],
+     "incorrectas": [
+      "llegan",
+      "llegarán",
+      "llegar"
+     ],
+     "tolerancia_tildes": true,
+     "explicacion": "Después de «dudar que»: subjuntivo."
+    }
+   ],
+   "umbral": {
+    "total_puntos": 35,
+    "porcentaje_para_pasar": 70,
+    "puntos_para_pasar": 25
+   }
+  }
+ },
+ "test": 5
+}

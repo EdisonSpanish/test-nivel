@@ -2,7 +2,13 @@
 (function () {
   'use strict';
   var NIVELES = ['A1', 'A2', 'B1', 'B2'];
-  var UMBRAL = 11;            // ≥ 70 % de 15
+  var PORC_PASAR = 0.7;       // ≥ 70 % de los puntos del bloque (si el banco trae umbral, se usa ese)
+  var NUM_TESTS = 5;          // Test 1 … Test 5 (bancos banco-publico-N.json)
+  /* Test general: ítems por nivel. null = los mismos que tiene un banco normal en ese nivel (ahora 35), con la misma mezcla
+     por habilidad (20 gramática, 8 vocabulario, 3 lectura, 2 escucha, 2 completar). Para otra cantidad (p. ej. si Edison pide 29),
+     poner aquí un número: la mezcla se escala en proporción y el umbral pasa a ser ceil(70 % × total). */
+  var GENERAL_ITEMS_POR_NIVEL = null;
+  var GUARDA_ANTI_TOQUE = 450; // ms tras mostrar cada pantalla en que se ignoran toques (evita toques dobles / «clic fantasma» en móvil)
   var MAX_REPRO = 2;          // cada audio, máximo 2 veces
   var CONTACTO = 'https://www.edisonspanish.com/#section-5b0a4ba521825';
   // Envío de resultados a Edison: pestaña «Test de nivel» de «Resultados Juegos» (Apps Script, rama tipo "test_nivel").
@@ -19,8 +25,9 @@
   };
 
   var app = document.getElementById('app');
-  var banco = null, estimulos = {};
+  var banco = null, bancoN = 0, estimulos = {};
   var S = null; // estado del intento
+  var tAhora = 0; // momento en que se mostró la última pantalla
 
   /* ---------- utilidades ---------- */
   function h(tag, attrs, hijos) {
@@ -39,6 +46,7 @@
   function mostrar(nodos) {
     app.innerHTML = '';
     nodos.forEach(function (n) { app.appendChild(n); });
+    tAhora = Date.now();
     window.scrollTo(0, 0);
   }
   function mezclar(a) {
@@ -83,6 +91,19 @@
     return m + ' min ' + (s % 60) + ' s';
   }
 
+  function enGuarda() { return Date.now() - tAhora < GUARDA_ANTI_TOQUE; }
+  function umbralDe(nv) {
+    var n = banco.niveles[nv], u = n.umbral && Number(n.umbral.puntos_para_pasar);
+    return u > 0 ? u : Math.ceil(PORC_PASAR * n.items.length);
+  }
+  // Tests ya terminados por este alumno en este navegador (solo para mostrar «Done»)
+  function hechos(correo) {
+    try { return JSON.parse(localStorage.getItem('test-nivel:hechos:' + String(correo || '').toLowerCase()) || '{}'); } catch (e) { return {}; }
+  }
+  function marcarHecho(correo, n, nivel) {
+    try { var o = hechos(correo); o[n] = nivel; localStorage.setItem('test-nivel:hechos:' + String(correo || '').toLowerCase(), JSON.stringify(o)); } catch (e) {}
+  }
+
   function alumnoActual() {
     try { var a = window.EdisonAcceso && EdisonAcceso.alumno && EdisonAcceso.alumno(); return a && a.correo ? a : null; } catch (e) { return null; }
   }
@@ -91,31 +112,68 @@
   function pantallaInicio() {
     S = null;
     var al = alumnoActual();
-    var form = h('div', { class: 'acciones' }, [
-      h('button', { class: 'btn', type: 'button', onclick: function () {
+    var hecho = al ? hechos(al.correo) : {};
+    var cargando = false;
+    var tarjetas = [];
+    for (var n = 1; n <= NUM_TESTS; n++) (function (n) {
+      var nivelHecho = hecho[n];
+      var btn = h('button', { class: 'btn', type: 'button', 'data-test': String(n), onclick: function () {
+        if (cargando) return;
         var a = alumnoActual();
         if (!a) { location.reload(); return; }
-        empezar(a.nombre || a.correo, a.correo);
-      } }, ['Start the test'])
-    ]);
+        cargando = true;
+        cargarBanco(n).then(function () { empezar(a.nombre || a.correo, a.correo); }).catch(function () {
+          cargando = false;
+          mostrar([h('p', { class: 'error', text: 'The test could not be loaded. Please reload the page.' })]);
+        });
+      } }, [nivelHecho ? 'Take Test ' + n + ' again' : 'Start Test ' + n]);
+      tarjetas.push(h('li', { class: 'test-tarjeta' + (nivelHecho ? ' hecho' : '') }, [
+        h('div', {}, [
+          h('strong', { text: 'Test ' + n }),
+          nivelHecho ? h('span', { class: 'test-hecho', text: ' ✓ Done · ' + nivelHecho }) : null
+        ]),
+        btn
+      ]));
+    })(n);
     mostrar([
       h('h1', { text: 'Spanish Level Test (A1–B2)' }),
       h('div', { class: 'caja' }, [
         h('p', { text: 'This test helps you find your Spanish level, from A1 to B2. It starts easy and goes up step by step: you move to the next level only if you pass the current one.' }),
         h('p', { text: "Don't use a translator or any help. If you don't know an answer, choose the one you think is best. You can listen to each audio twice." }),
-        h('p', { text: 'It takes between 10 and 30 minutes. There is one question per screen, and you won\'t see if an answer is right or wrong until the end.' }),
+        h('p', { text: 'It takes between 15 and 70 minutes, depending on how far you go. There is one question per screen, and you won\'t see if an answer is right or wrong until the end.' }),
         h('p', { class: 'instruccion', lang: 'es', text: 'Este test te ayuda a conocer tu nivel de español (A1–B2). Empieza fácil y sube poco a poco. No uses traductor ni ayuda: si no sabes una respuesta, elige la que creas mejor. Puedes escuchar cada audio dos veces.' })
       ]),
       h('div', { class: 'caja' }, [
         h('p', { class: 'alumno-sesion' }, ['Logged in as ', h('strong', { text: al ? (al.nombre || al.correo) : '' }), al && al.nombre ? ' (' + al.correo + ')' : '']),
-        form
+        h('h2', { text: 'Choose a test' }),
+        h('p', { class: 'privacidad', text: 'The five tests have different questions and follow the same steps. Take the one Edison asks you to take.' }),
+        h('ul', { class: 'test-lista', 'data-seccion': 'tests' }, tarjetas)
+      ]),
+      h('div', { class: 'caja test-general', 'data-slot': 'test-general' }, [
+        h('h2', { text: 'General test' }),
+        h('p', { text: 'Same as the other tests (A1 to B2, one level after another), but each level takes ' + itemsPorNivelTexto() + ' questions at random from Tests 1 to 5. Every attempt is different.' }),
+        h('ul', { class: 'test-lista' }, [
+          h('li', { class: 'test-tarjeta' + (hecho.general ? ' hecho' : '') }, [
+            h('div', {}, [h('strong', { text: 'General test' }), hecho.general ? h('span', { class: 'test-hecho', text: ' ✓ Done · ' + hecho.general }) : null]),
+            h('button', { class: 'btn', type: 'button', 'data-test': 'general', onclick: function () {
+              if (cargando) return;
+              var a = alumnoActual();
+              if (!a) { location.reload(); return; }
+              cargando = true;
+              cargarGeneral().then(function () { empezar(a.nombre || a.correo, a.correo); }).catch(function () {
+                cargando = false;
+                mostrar([h('p', { class: 'error', text: 'The test could not be loaded. Please reload the page.' })]);
+              });
+            } }, [hecho.general ? 'Take the general test again' : 'Start the general test'])
+          ])
+        ])
       ])
     ]);
   }
 
   function empezar(nombre, email) {
     S = {
-      nombre: nombre, email: email, inicio: Date.now(), inicioBloque: Date.now(),
+      nombre: nombre, email: email, test: bancoN, inicio: Date.now(), inicioBloque: Date.now(),
       nivelIdx: 0, pos: 0, respuestas: {}, orden: {}, bloques: [], reproducciones: {}, audios: {}
     };
     pantallaPregunta();
@@ -126,7 +184,7 @@
   function barraProgreso(nv, pos, total) {
     return h('div', { class: 'progreso' }, [
       h('div', { class: 'progreso-txt' }, [
-        h('span', {}, ['Level ', h('span', { class: 'nivel-chip', text: nv })]),
+        h('span', {}, [etiquetaTest() + ' · Level ', h('span', { class: 'nivel-chip', text: nv })]),
         h('span', { text: 'Question ' + (pos + 1) + ' of ' + total })
       ]),
       h('div', { class: 'barra-prog', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(pos + 1) }, [
@@ -194,11 +252,14 @@
       if (partes.length > 1) p.appendChild(document.createTextNode(' ' + partes.slice(1).join(' ___ ')));
       hijos.push(p);
       inp.addEventListener('input', function () { S.respuestas[item.id] = inp.value; habilitar(inp.value.trim() !== ''); });
-      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && puedeSeguir) { ev.preventDefault(); siguiente(); } });
+      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && puedeSeguir && !ev.repeat && !enGuarda()) { ev.preventDefault(); siguiente(); } });
       habilitar(inp.value.trim() !== '');
       setTimeout(function () { inp.focus(); }, 0);
     } else {
-      hijos.push(h('p', { class: 'enunciado', lang: 'es', id: 'enun', text: item.enunciado }));
+      var pen = h('p', { class: 'enunciado', lang: 'es', id: 'enun' });
+      if (item.icono) pen.appendChild(h('span', { class: 'icono-item', 'aria-hidden': 'true', text: item.icono + ' ' }));
+      pen.appendChild(document.createTextNode(item.enunciado));
+      hijos.push(pen);
       if (!S.orden[item.id]) S.orden[item.id] = banco.mezclar_opciones === false ? item.opciones.slice() : mezclar(item.opciones);
       var grupo = h('div', { class: 'opciones', role: 'radiogroup', 'aria-labelledby': 'enun' });
       S.orden[item.id].forEach(function (op, i) {
@@ -207,6 +268,7 @@
           h('span', { class: 'letra', 'aria-hidden': 'true', text: 'ABCD'[i] }), h('span', { lang: 'es', text: op })
         ]);
         b.addEventListener('click', function () {
+          if (enGuarda()) return;
           S.respuestas[item.id] = op;
           Array.prototype.forEach.call(grupo.children, function (c) { c.setAttribute('aria-checked', c === b ? 'true' : 'false'); });
           habilitar(true);
@@ -216,7 +278,7 @@
       habilitar(S.respuestas[item.id] != null);
       hijos.push(grupo);
     }
-    btnSig.addEventListener('click', function () { if (puedeSeguir) siguiente(); });
+    btnSig.addEventListener('click', function () { if (puedeSeguir && !enGuarda()) siguiente(); });
     var acciones = h('div', { class: 'acciones' });
     if (S.pos > 0 || S.nivelIdx > 0) acciones.appendChild(h('button', { class: 'btn btn-sec', type: 'button', onclick: function () {
             pararAudios();
@@ -255,7 +317,8 @@
     var nv = NIVELES[S.nivelIdx];
     var b = puntajeBloque(nv);
     b.duracion_ms = Date.now() - S.inicioBloque;
-    b.aprobado = b.puntos >= UMBRAL;
+    b.umbral = umbralDe(nv);
+    b.aprobado = b.puntos >= b.umbral;
     S.bloques.push(b);
     if (b.aprobado && S.nivelIdx + 1 < NIVELES.length) {
       var sig = NIVELES[S.nivelIdx + 1];
@@ -263,6 +326,7 @@
         h('h1', { text: 'Well done! You passed ' + nv + '.' }),
         h('p', { text: 'Next up: ' + sig + '. The questions get a little harder.' }),
         h('div', { class: 'acciones' }, [h('button', { class: 'btn', type: 'button', onclick: function () {
+          if (enGuarda()) return;
           S.nivelIdx++; S.pos = 0; S.inicioBloque = Date.now(); pantallaPregunta();
         } }, ['Continue to ' + sig]), h('button', { class: 'btn btn-sec', type: 'button', onclick: function () {
           S.bloques.pop(); S.pos = itemsNivel(nv).length - 1; pantallaPregunta();
@@ -285,14 +349,14 @@
     S.bloques.forEach(function (b) {
       itemsNivel(b.nivel).forEach(function (it) {
         var r = S.respuestas[it.id] || '';
-        respuestas.push({ id: it.id, respuesta: r, correcta: esCorrecta(it, r) });
+        respuestas.push({ id: it.id, respuesta: r, correcta: esCorrecta(it, r) }); // en el Test general, el id identifica el ítem sorteado (p. ej. b3-A1-05)
       });
     });
     return {
-      tipo: 'test_nivel', version: banco.version || '1.0',
+      tipo: 'test_nivel', version: S.test === 'general' ? 'test-general' : 'test-' + S.test, test: S.test, version_banco: banco.version || '',
       nombre: S.nombre, email: S.email, fecha_hora: new Date().toISOString(),
       nivel_final: nivelFinal(),
-      bloques: S.bloques.map(function (b) { return { nivel: b.nivel, puntos: b.puntos, de: b.de, aprobado: b.aprobado, habilidades: b.habilidades, duracion_s: Math.round(b.duracion_ms / 1000) }; }),
+      bloques: S.bloques.map(function (b) { return { nivel: b.nivel, puntos: b.puntos, de: b.de, para_pasar: b.umbral, aprobado: b.aprobado, habilidades: b.habilidades, duracion_s: Math.round(b.duracion_ms / 1000) }; }),
       respuestas: respuestas,
       tiempo_total_s: Math.round((Date.now() - S.inicio) / 1000)
     };
@@ -327,6 +391,7 @@
   function resultado() {
     var datos = datosResultado();
     try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) {}
+    marcarHecho(S.email, S.test, datos.nivel_final);
     var nf = datos.nivel_final;
     var envio = h('p', { class: 'privacidad', role: 'status' });
     if (URL_RESULTADOS) {
@@ -345,7 +410,7 @@
         h('h1', { class: 'resultado-nivel', text: 'Your level: ' + nf }),
         h('p', { text: EXPLICA[nf] || '' }),
         h('p', {}, S.bloques.map(function (b) { return h('span', { style: 'margin-right:1rem' }, [b.nivel + ': ', h('strong', { text: b.puntos + '/' + b.de })]); })),
-        h('p', { class: 'privacidad', text: 'Total time: ' + fmtDur(Date.now() - S.inicio) })
+        h('p', { class: 'privacidad', text: etiquetaTest() + ' · Total time: ' + fmtDur(Date.now() - S.inicio) })
       ]),
       h('div', { class: 'caja' }, [h('h2', { text: 'Score by skill' })].concat(S.bloques.map(tablaHabilidades))),
       h('div', { class: 'caja' }, [
@@ -354,23 +419,149 @@
         h('div', { class: 'acciones' }, [h('a', { class: 'btn', href: CONTACTO, target: '_blank', rel: 'noopener' }, ['Book a trial class'])]),
         h('p', { class: 'privacidad', text: 'This is a guide; in the trial class we confirm your level.' }),
         envio,
-        h('div', { class: 'acciones' }, [descargar, h('button', { class: 'btn btn-sec', type: 'button', onclick: pantallaInicio }, ['Take the test again'])]),
+        h('div', { class: 'acciones' }, [descargar, h('button', { class: 'btn btn-sec', type: 'button', onclick: pantallaInicio }, ['Back to the tests'])]),
         revision()
       ])
     ]);
   }
 
   /* ---------- arranque: solo con sesión de alumno (mismo acceso que medical/lecturas) ---------- */
-  function cargarBanco() {
-    if (banco) return;
-    fetch('banco-publico.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
-      banco = b;
+  var bancosCache = {};
+  function cargarBanco(n) {
+    var url = 'banco-publico-' + n + '.json';
+    var p = bancosCache[n] || (bancosCache[n] = fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (x) { bancosCache[n].valor = x; return x; }, function (e) { delete bancosCache[n]; throw e; }));
+    return p.then(function (b) {
+      banco = b; bancoN = n; estimulos = {};
       NIVELES.forEach(function (nv) { (b.niveles[nv].estimulos || []).forEach(function (e) { estimulos[e.id] = e; }); });
-      pantallaInicio();
-    }).catch(function () {
-      mostrar([h('p', { class: 'error', text: 'The test could not be loaded. Please reload the page.' })]);
+    }, function (err) { delete bancosCache[n]; throw err; });
+  }
+  /* ---------- Test general: en cada nivel, ítems al azar de los 5 bancos (sorteo nuevo en cada intento) ----------
+     Proporción como un banco normal: 20 gramática, 2 vocabulario, 3 lectura, 2 escucha, 2 escritura.
+     Gramática: 1 ítem por tema (el tema está en item.tema), con el banco elegido al azar para cada tema.
+     Lectura: se elige UN texto y se toman sus 3 preguntas. Escucha: se elige UN audio y se toman sus 2 preguntas.
+     Vocabulario y escritura: al azar, evitando enunciados casi iguales (similitud de texto y misma respuesta esperada). */
+  function etiquetaTest() { return S && S.test === 'general' ? 'General test' : 'Test ' + S.test; }
+  function cargarBase(n) {
+    return bancosCache[n] || (bancosCache[n] = fetch('banco-publico-' + n + '.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (b) { bancosCache[n].valor = b; return b; }, function (e) { delete bancosCache[n]; throw e; }));
+  }
+  function cargarGeneral() {
+    var ps = [];
+    for (var n = 1; n <= NUM_TESTS; n++) ps.push(cargarBase(n));
+    return Promise.all(ps).then(function (bancos) {
+      banco = sortearGeneral(bancos); bancoN = 'general'; estimulos = {};
+      NIVELES.forEach(function (nv) { (banco.niveles[nv].estimulos || []).forEach(function (e) { estimulos[e.id] = e; }); });
     });
   }
+  function itemsPorNivelTexto() {
+    if (GENERAL_ITEMS_POR_NIVEL) return String(GENERAL_ITEMS_POR_NIVEL);
+    var b1 = bancosCache[1] && bancosCache[1].valor;
+    try { return String(b1.niveles.A1.items.length); } catch (e) { return 'the same number of'; }
+  }
+  function uno(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function normTxt(t) { return normalizar(String(t || '').replace(/\(.*?\)/g, ' ').replace(/_+/g, ' ')); }
+  function parecido(a, b) {           // similitud 0..1 entre dos enunciados (por palabras comunes)
+    var A = normTxt(a).split(' ').filter(Boolean), B = normTxt(b).split(' ').filter(Boolean), inter = 0;
+    var bb = B.slice();
+    A.forEach(function (w) { var i = bb.indexOf(w); if (i >= 0) { inter++; bb.splice(i, 1); } });
+    return (A.length + B.length) ? 2 * inter / (A.length + B.length) : 0;
+  }
+  function respuestasDe(it) { return it.tipo === 'completar' ? (it.aceptadas || []) : [it.correcta]; }
+  function casiIgual(a, b) {
+    if (parecido(a.enunciado, b.enunciado) >= 0.6) return true;
+    var ra = respuestasDe(a).map(normalizar), rb = respuestasDe(b).map(normalizar);
+    return ra.some(function (x) { return x && rb.indexOf(x) >= 0; }) && parecido(a.enunciado, b.enunciado) >= 0.4;
+  }
+  // elige k ítems al azar evitando casi-duplicados (si no alcanza, relaja la condición)
+  function elegirSueltos(cand, k, yaElegidos) {
+    var pool = mezclar(cand), out = [], i;
+    for (i = 0; i < pool.length && out.length < k; i++) {
+      if (!yaElegidos.concat(out).some(function (o) { return o.id === pool[i].id || casiIgual(o, pool[i]); })) out.push(pool[i]);
+    }
+    for (i = 0; i < pool.length && out.length < k; i++) if (out.indexOf(pool[i]) < 0) out.push(pool[i]);
+    return out;
+  }
+  /* Mezcla por habilidad del Test general para un nivel: misma proporción que el banco normal (escalada si GENERAL_ITEMS_POR_NIVEL es distinto) */
+  function mezclaGeneral(itemsBanco) {
+    var cuenta = {}, orden = ['gramatica', 'vocabulario', 'lectura', 'escucha', 'escritura'];
+    itemsBanco.forEach(function (it) { cuenta[it.habilidad] = (cuenta[it.habilidad] || 0) + 1; });
+    if (!GENERAL_ITEMS_POR_NIVEL || GENERAL_ITEMS_POR_NIVEL === itemsBanco.length) return cuenta;
+    var total = itemsBanco.length, objetivo = GENERAL_ITEMS_POR_NIVEL, out = {}, suma = 0, resto = [];
+    orden.forEach(function (hb) {
+      var exacto = (cuenta[hb] || 0) * objetivo / total;
+      out[hb] = Math.floor(exacto); suma += out[hb];
+      resto.push({ hb: hb, r: exacto - out[hb] });
+    });
+    resto.sort(function (a, b) { return b.r - a.r; });
+    for (var i = 0; suma < objetivo; i++, suma++) out[resto[i % resto.length].hb]++;
+    return out;
+  }
+  // gramática: como máximo 1 ítem por tema; si hacen falta más que temas, se completa sin repetir ítems
+  function elegirGramatica(gram, temas, k) {
+    var out = mezclar(temas).slice(0, k).map(function (t) { return uno(gram[t]); });
+    if (out.length < k) {
+      var usados = {}; out.forEach(function (i) { usados[i.id] = 1; });
+      var resto = []; temas.forEach(function (t) { gram[t].forEach(function (i) { if (!usados[i.id]) resto.push(i); }); });
+      out = out.concat(mezclar(resto).slice(0, k - out.length));
+    }
+    return out;
+  }
+  // vocabulario: al azar, evitando (1) el mismo tema de vocabulario dos veces y (2) enunciados casi iguales; si no alcanza, se relaja
+  function elegirVocabulario(cand, k, yaElegidos) {
+    var pool = mezclar(cand), out = [];
+    function choca(c, lista, tema) {
+      return lista.some(function (o) { return o.id === c.id || casiIgual(o, c) || (tema && o.tema_vocab && o.tema_vocab === c.tema_vocab); });
+    }
+    for (var paso = 0; paso < 3 && out.length < k; paso++) {
+      for (var i = 0; i < pool.length && out.length < k; i++) {
+        var c = pool[i];
+        if (out.indexOf(c) >= 0) continue;
+        if (paso === 0 && choca(c, yaElegidos.concat(out), true)) continue;
+        if (paso === 1 && choca(c, yaElegidos.concat(out), false)) continue;
+        out.push(c);
+      }
+    }
+    return out;
+  }
+  function sortearGeneral(bancos) {
+    var niveles = {}, base = bancos[0];
+    NIVELES.forEach(function (nv) {
+      var gram = {}, temas = [], otros = { vocabulario: [], escritura: [] }, grupos = { lectura: {}, escucha: {} }, estIdx = {};
+      bancos.forEach(function (b, bi) {
+        var N = b.niveles[nv];
+        (N.estimulos || []).forEach(function (e) { estIdx[e.id] = e; });
+        N.items.forEach(function (it) {
+          var c = {}; Object.keys(it).forEach(function (k) { c[k] = it[k]; }); c.banco = bi + 1;
+          if (it.habilidad === 'gramatica') { var t = it.tema || it.id; if (!gram[t]) { gram[t] = []; temas.push(t); } gram[t].push(c); }
+          else if (it.habilidad === 'lectura' || it.habilidad === 'escucha') { var g = grupos[it.habilidad]; var e = it.estimulo || it.id; (g[e] = g[e] || []).push(c); }
+          else (otros[it.habilidad] = otros[it.habilidad] || []).push(c);
+        });
+      });
+      var items = [];
+      var mezcla = mezclaGeneral(base.niveles[nv].items);
+      var gramSel = elegirGramatica(gram, temas, mezcla.gramatica || 0);
+      var vocab = elegirVocabulario(otros.vocabulario || [], mezcla.vocabulario || 0, []);
+      var escr = elegirSueltos(otros.escritura || [], mezcla.escritura || 0, vocab);
+      var stim = [], leerG = Object.keys(grupos.lectura), escG = Object.keys(grupos.escucha);
+      var eL = uno(leerG), eE = uno(escG);
+      if (eL && mezcla.lectura) stim.push(estIdx[eL]); if (eE && mezcla.escucha) stim.push(estIdx[eE]);
+      items = gramSel.concat(vocab, (eL && mezcla.lectura) ? grupos.lectura[eL].slice(0, mezcla.lectura) : [], (eE && mezcla.escucha) ? grupos.escucha[eE].slice(0, mezcla.escucha) : [], escr);
+      var umbral = base.niveles[nv].umbral;
+      if (items.length !== base.niveles[nv].items.length) {   // cantidad distinta a la del banco (constante GENERAL_ITEMS_POR_NIVEL)
+        var pct = (umbral && umbral.porcentaje_para_pasar) || PORC_PASAR * 100;
+        umbral = { total_puntos: items.length, porcentaje_para_pasar: pct, puntos_para_pasar: Math.ceil(pct / 100 * items.length) };
+      }
+      niveles[nv] = { estimulos: stim, items: items, umbral: umbral, mezcla: mezcla };
+    });
+    return { version: 'general', test: 'general', mezclar_opciones: base.mezclar_opciones !== false, niveles: niveles };
+  }
+  function abrirTest() { cargarBase(1).then(pantallaInicio, pantallaInicio); } // precarga el banco 1 para el texto «N questions» del Test general
+
   // Acceso por alumno: solo si Edison escribió «test» en la columna Sitios de «Alumnos web».
   // Si no se puede saber la lista (sin red o Apps Script sin la lista), no se abre.
   var SITIO = 'test', accesoDecidido = false;
@@ -379,7 +570,7 @@
     EdisonAcceso.sitiosListos().then(function (l) {
       if (accesoDecidido) return;
       accesoDecidido = true;
-      if (l && l.indexOf(SITIO) >= 0) { cargarBanco(); return; }
+      if (l && l.indexOf(SITIO) >= 0) { abrirTest(); return; }
       document.documentElement.classList.add('test-sin-sitio');
     });
   }
@@ -387,5 +578,5 @@
   if (window.EdisonAcceso && EdisonAcceso.listo && EdisonAcceso.listo.then) EdisonAcceso.listo.then(comprobarAcceso);
   comprobarAcceso();
 
-  window.__testNivel = { evaluarTexto: evaluarTexto }; // para pruebas
+  window.__testNivel = { evaluarTexto: evaluarTexto, sortearGeneral: sortearGeneral, casiIgual: casiIgual }; // para pruebas
 })();

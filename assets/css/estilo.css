@@ -84,3 +84,13 @@ html.test-sin-sitio .acceso-gate { display: block !important; }
 .test-sin-sitio-aviso { display: none; max-width: 34rem; margin: 1.5rem auto; }
 html.test-sin-sitio .test-sin-sitio-aviso { display: block; }
 .test-sin-sitio-aviso { background: #fff4e5; border: 1px solid #f0b46b; border-radius: 8px; padding: .6em .8em; font-weight: 600; }
+
+/* Selector de tests */
+.test-lista{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.6rem}
+.test-tarjeta{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;background:#fff;border:2px solid rgba(47,66,84,.18);border-radius:12px;padding:.6rem .9rem}
+.test-tarjeta strong{font-family:var(--titulo);font-size:1.15rem;color:var(--pizarra)}
+.test-tarjeta.hecho{border-color:var(--musgo)}
+.test-hecho{color:var(--musgo);font-size:.95rem;font-weight:700}
+.test-general{margin-top:1.6rem;border-style:dashed;opacity:.8}
+.test-general h2{margin-top:0}
+.icono-item{font-size:1.25em;margin-right:.15rem}
