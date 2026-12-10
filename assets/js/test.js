@@ -47,7 +47,7 @@
   function mostrar(nodos) {
     pantallaConEnter = null; enterSiguiente = null;
     app.innerHTML = '';
-    nodos.forEach(function (n) { app.appendChild(n); });
+    nodos.forEach(function (n) { if (n) app.appendChild(n); });
     tAhora = Date.now();
     window.scrollTo(0, 0);
   }
@@ -106,13 +106,189 @@
     try { var o = hechos(correo); o[n] = nivel; localStorage.setItem('test-nivel:hechos:' + String(correo || '').toLowerCase(), JSON.stringify(o)); } catch (e) {}
   }
 
+  /* ---------- Progreso en curso (reanudar): localStorage['test-nivel:en-curso:<correo>'] ----------
+     Se guarda al pasar cada nivel, tras cada pregunta y al salir de la página (pagehide / pestaña oculta).
+     Guarda: test, bloques ya hechos, respuestas, orden de opciones y de preguntas (ids), reproducciones de audio y tiempo acumulado. */
+  var EN_CURSO_MAX_MS = 14 * 24 * 3600 * 1000;   // pasadas 2 semanas, el progreso guardado se descarta
+  function claveEnCurso(correo) { return 'test-nivel:en-curso:' + String(correo || '').toLowerCase(); }
+  function leerEnCurso(correo) {
+    try {
+      var o = JSON.parse(localStorage.getItem(claveEnCurso(correo)) || 'null');
+      if (!o || o.v !== 1 || !o.bloques || !o.ordenItems || !(Date.now() - o.guardado < EN_CURSO_MAX_MS)) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function borrarEnCurso(correo) { try { localStorage.removeItem(claveEnCurso(correo)); } catch (e) {} }
+  function guardarEnCurso() {
+    if (!S || S.terminado || !S.email || !S.ordenItems) return;
+    var ni = S.pasoNivel ? S.nivelIdx + 1 : S.nivelIdx, po = S.pasoNivel ? 0 : S.pos;   // en la pantalla «Continue to …» se reanuda en el nivel siguiente
+    if (ni === 0 && po === 0 && !Object.keys(S.respuestas).length) return;   // todavía no hay nada que reanudar
+    var ids = {};
+    NIVELES.forEach(function (nv) { ids[nv] = (S.ordenItems[nv] || []).map(function (it) { return it.id; }); });
+    try {
+      localStorage.setItem(claveEnCurso(S.email), JSON.stringify({
+        v: 1, guardado: Date.now(), test: S.test, nombre: S.nombre, email: S.email,
+        nivelIdx: ni, pos: po, respuestas: S.respuestas, orden: S.orden, bloques: S.bloques,
+        reproducciones: S.reproducciones, ordenItems: ids, transcurrido_ms: Date.now() - S.inicio, bloque_ms: Date.now() - S.inicioBloque
+      }));
+    } catch (e) {}
+  }
+  function restaurarEstado(o) {   // el banco (o el general) ya está cargado; null si el banco cambió y no coincide
+    var ordenItems = {};
+    for (var i = 0; i < NIVELES.length; i++) {
+      var nv = NIVELES[i], porId = {};
+      banco.niveles[nv].items.forEach(function (it) { porId[it.id] = it; });
+      var lista = (o.ordenItems[nv] || []).map(function (id) { return porId[id]; });
+      if (!lista.length || lista.length !== banco.niveles[nv].items.length || lista.some(function (x) { return !x; })) return null;
+      ordenItems[nv] = lista;
+    }
+    return {
+      nombre: o.nombre, email: o.email, test: bancoN, inicio: Date.now() - (o.transcurrido_ms || 0), inicioBloque: Date.now() - (o.bloque_ms || 0),
+      nivelIdx: o.nivelIdx, pos: o.pos, respuestas: o.respuestas || {}, orden: o.orden || {}, bloques: o.bloques || [],
+      reproducciones: o.reproducciones || {}, audios: {}, ordenItems: ordenItems
+    };
+  }
+  function nombreTestCorto(t) { var g = /^general-(\d)$/.exec(String(t)); return g ? 'General test ' + g[1] : 'Test ' + t; }
+  function reanudar(o) {
+    var carga = /^general-[1-5]$/.test(String(o.test)) ? cargarGeneral(Number(String(o.test).split('-')[1])) : cargarBanco(o.test);
+    return carga.then(function () {
+      var st = restaurarEstado(o);
+      if (!st) { borrarEnCurso(o.email); throw new Error('banco-cambiado'); }
+      S = st;
+      pantallaPregunta();
+    });
+  }
+  /* ---------- Reanudar desde la hoja (otro navegador u otro dispositivo) ----------
+     Si no hay progreso local, se consulta «mis_resultados_test» (lee la pestaña «Test de nivel» del correo del token).
+     Si la fila MÁS RECIENTE de un test es parcial («test-N parcial»), se ofrece continuar en el nivel siguiente.
+     Los bloques ya superados se reconstruyen con las columnas A1…B2 y, si el Apps Script devuelve «respuestas», con las respuestas (JSON):
+     así el resultado final conserva A1 y A2 y la revisión de respuestas. El orden de las preguntas restantes es nuevo.
+     «Start over» recuerda en este navegador las filas parciales descartadas (no borra nada de la hoja). */
+  var REMOTO_ESPERA_MS = 6000;     // si la consulta tarda más, se muestra el inicio normal (la caja aparece si llega después y sigue en el inicio)
+  var remotoPeticion = {};         // correo → Promise<filas> (petición real, sin límite)
+  function pedirRemoto(correo) {
+    var k = String(correo || '').toLowerCase();
+    if (!remotoPeticion[k]) {
+      if (!(window.EdisonAcceso && EdisonAcceso.misResultadosTest)) return Promise.resolve(null);   // null = no se pudo consultar
+      var mia;
+      mia = remotoPeticion[k] = Promise.resolve().then(function () { return EdisonAcceso.misResultadosTest(); })
+        .then(function (f) { return Array.isArray(f) ? f : []; }, function () { if (remotoPeticion[k] === mia) delete remotoPeticion[k]; return null; });
+    }
+    return remotoPeticion[k];
+  }
+  /* Descartados: { ids: ["fecha|versión", …], antes: ms } en localStorage['test-nivel:descartados:<correo>']. La hoja no se toca.
+     «antes» = momento en que se pulsó «Start over» (o se empezó de cero) sin poder leer la hoja: se ignoran las filas parciales anteriores. */
+  function claveDescartados(correo) { return 'test-nivel:descartados:' + String(correo || '').toLowerCase(); }
+  function leerDescartadosObj(correo) { try { var o = JSON.parse(localStorage.getItem(claveDescartados(correo)) || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } }
+  function guardarDescartadosObj(correo, o) { try { localStorage.setItem(claveDescartados(correo), JSON.stringify(o)); } catch (e) {} }
+  function idFila(f) { return String(f.fecha || '') + '|' + String(f.version || ''); }
+  function descartarFilas(correo, filas) {
+    var o = leerDescartadosObj(correo), l = Array.isArray(o.ids) ? o.ids : [];
+    filas.forEach(function (f) { var id = idFila(f); if (l.indexOf(id) < 0) l.push(id); });
+    o.ids = l.slice(-50); guardarDescartadosObj(correo, o);
+  }
+  function marcarAntes(correo, ms) { var o = leerDescartadosObj(correo); o.antes = Math.max(Number(o.antes) || 0, ms); guardarDescartadosObj(correo, o); }
+  // «Start over» / empezar de cero: descarta las filas parciales vivas (las de ese test si se indica). Si la hoja no responde a tiempo, marca «antes».
+  function descartarRemotos(correo, test) {
+    var t0 = Date.now(), hecho = false;
+    var limite = new Promise(function (res) { setTimeout(function () { res(undefined); }, REMOTO_ESPERA_MS); });
+    return Promise.race([pedirRemoto(correo), limite]).then(function (filas) {
+      if (hecho) return;
+      hecho = true;
+      if (!filas) { marcarAntes(correo, t0); return; }
+      var vivos = parcialesVivos(filas, correo);
+      if (test !== undefined) vivos = vivos.filter(function (f) { return String(testDeVersion(f)) === String(test); });
+      descartarFilas(correo, vivos);
+    });
+  }
+  function testDeVersion(f) {     // «test-1 parcial» → 1 ; «test-general-2 parcial» → 'general-2' ; otra cosa → null
+    var v = baseVersion(f);
+    var g = /^test-general-([1-5])$/.exec(v); if (g) return 'general-' + g[1];
+    var m = /^test-([1-5])$/.exec(v); return m ? Number(m[1]) : null;
+  }
+  function msFechaHoja(f) {       // «2026-12-10 15:20:10», hora de Ecuador (UTC-5, sin horario de verano)
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(f || ''));
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] + 5, +m[5], +(m[6] || 0)) : NaN;
+  }
+  // Filas parciales «vivas»: de cada test, su fila más reciente es parcial, y no fue descartada con «Start over»
+  function parcialesVivos(filas, correo) {
+    if (!Array.isArray(filas)) return [];
+    var o = leerDescartadosObj(correo), desc = Array.isArray(o.ids) ? o.ids : [], antes = Number(o.antes) || 0, vistos = {}, vivos = [];
+    filas = filas.slice().sort(function (a, b) { return String(b.fecha) < String(a.fecha) ? -1 : String(b.fecha) > String(a.fecha) ? 1 : 0; });   // más nueva primero
+    filas.forEach(function (f) {
+      var t = testDeVersion(f); if (t == null || vistos[t]) return;
+      vistos[t] = true;
+      var tf = msFechaHoja(f.fecha);
+      if (esParcial(f) && desc.indexOf(idFila(f)) < 0 && !(antes && !isNaN(tf) && tf <= antes) && NIVELES.indexOf(String(f.nivel_final)) >= 0 && NIVELES.indexOf(String(f.nivel_final)) < NIVELES.length - 1) vivos.push(f);
+    });
+    return vivos;
+  }
+  // Respuestas (JSON) de la fila → { id: { respuesta, correcta } }. Devuelve null si falta o está incompleta (no trae respuestas de algún nivel con puntaje).
+  function respuestasDeFila(f, nivelesConPuntaje) {
+    var r = f.respuestas;
+    if (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { return null; } }
+    if (!Array.isArray(r) || !r.length) return null;
+    var mapa = {};
+    r.forEach(function (x) { if (x && x.id) mapa[x.id] = { respuesta: x.respuesta == null ? '' : String(x.respuesta), correcta: !!x.correcta }; });
+    return { mapa: mapa, niveles: nivelesConPuntaje };
+  }
+  function nivelDeItem(it) {
+    if (it.nivel && NIVELES.indexOf(it.nivel) >= 0) return it.nivel;
+    var m = /(?:^|-)(A1|A2|B1|B2)-/.exec(String(it.id)); return m ? m[1] : null;
+  }
+  function estadoDesdeFila(f, al) {   // el banco (o general) del test ya está cargado
+    var sigIdx = NIVELES.indexOf(String(f.nivel_final)) + 1;
+    if (sigIdx <= 0 || sigIdx >= NIVELES.length) return null;
+    var hechos_ = NIVELES.slice(0, sigIdx);
+    var rs = respuestasDeFila(f);
+    var ordenItems = {}, respuestas = {}, bloques = [];
+    NIVELES.forEach(function (nv) { ordenItems[nv] = barajarGrupos(banco.niveles[nv].items); });
+    for (var i = 0; i < hechos_.length; i++) {
+      var nv = hechos_[i], items = ordenItems[nv], m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(f[nv] || ''));
+      var hab = {}, puntos = 0, conResp = 0;
+      HABILIDADES.forEach(function (x) { hab[x[0]] = { ok: 0, n: 0 }; });
+      items.forEach(function (it) {
+        var x = rs && rs.mapa[it.id];
+        if (!x) return;
+        conResp++; respuestas[it.id] = x.respuesta;
+        var hb = hab[it.habilidad] || (hab[it.habilidad] = { ok: 0, n: 0 }); hb.n++; if (x.correcta) { hb.ok++; puntos++; }
+      });
+      if (conResp < items.length) {   // sin respuestas completas: se conserva solo el puntaje del nivel (la revisión de ese nivel no mostrará respuestas)
+        if (!m) return null;
+        puntos = Number(m[1]); hab = {};
+      }
+      var de = m ? Number(m[2]) : items.length;
+      if (m && conResp >= items.length) puntos = Number(m[1]);   // el puntaje del nivel es el de la hoja
+      bloques.push({ nivel: nv, puntos: puntos, de: de, habilidades: hab, duracion_ms: 0, umbral: umbralDe(nv), aprobado: true, respuestas_guardadas: conResp >= items.length });
+    }
+    return {
+      nombre: al.nombre || al.correo, email: al.correo, test: bancoN, inicio: Date.now(), inicioBloque: Date.now(),
+      nivelIdx: sigIdx, pos: 0, respuestas: respuestas, orden: {}, bloques: bloques, reproducciones: {}, audios: {}, ordenItems: ordenItems, remoto: true
+    };
+  }
+  function reanudarRemoto(f, al) {
+    var t = testDeVersion(f);
+    var carga = /^general-/.test(String(t)) ? cargarGeneral(Number(String(t).split('-')[1])) : cargarBanco(t);
+    return carga.then(function () {
+      var st = estadoDesdeFila(f, al);
+      if (!st) throw new Error('fila-incompleta');
+      S = st; pantallaPregunta();
+    });
+  }
+
+  // Guardar al salir: pagehide (cerrar, recargar, ir a otra página) y pestaña oculta (móviles no siempre disparan pagehide)
+  window.addEventListener('pagehide', guardarEnCurso);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') guardarEnCurso(); });
+
   function alumnoActual() {
     try { var a = window.EdisonAcceso && EdisonAcceso.alumno && EdisonAcceso.alumno(); return a && a.correo ? a : null; } catch (e) { return null; }
   }
 
   /* ---------- pantallas ---------- */
+  var inicioSeq = 0, inicioId = 0, pantallaInicioActual = -1;
   function pantallaInicio() {
     S = null;
+    inicioId = ++inicioSeq; pantallaInicioActual = inicioId;
     var al = alumnoActual();
     var hecho = al ? hechos(al.correo) : {};
     var cargando = false;
@@ -155,6 +331,46 @@
         btn
       ]));
     })(g);
+    var enCurso = al ? leerEnCurso(al.correo) : null;
+    var slotReanudar = h('div', { 'data-slot': 'reanudar-contenedor' });
+    function cajaDe(info) {   // info: { test, nivelIdx, pos, pasados: [..], remoto: bool, fila }
+      var nvSig = NIVELES[info.nivelIdx] || NIVELES[NIVELES.length - 1];
+      var btnReanudar = h('button', { class: 'btn', type: 'button', 'data-reanudar': info.remoto ? 'remoto' : 'local', onclick: function () {
+        if (cargando) return;
+        cargando = true; btnReanudar.disabled = true;
+        (info.remoto ? reanudarRemoto(info.fila, al) : reanudar(enCurso)).catch(function () {
+          cargando = false; btnReanudar.disabled = false;
+          mostrar([h('p', { class: 'error', text: 'Your saved progress could not be restored. Please start the test again.' }), h('div', { class: 'acciones' }, [h('button', { class: 'btn', type: 'button', onclick: pantallaInicio }, ['Back to the tests'])])]);
+        });
+      } }, ['Continue ' + nombreTestCorto(info.test) + ' at ' + nvSig]);
+      var btnDeCero = h('button', { class: 'btn btn-sec', type: 'button', 'data-empezar-de-nuevo': '', onclick: function () {
+        if (!window.confirm('Start over? Your saved progress will be deleted from this device.')) return;
+        borrarEnCurso(al.correo);
+        // las filas parciales vivas de la hoja se marcan como descartadas en este navegador (la hoja no se toca)
+        descartarRemotos(al.correo).then(pantallaInicio);   // todas las filas parciales vivas de este alumno
+      } }, ['Start over']);
+      return h('div', { class: 'caja caja-reanudar', 'data-slot': 'reanudar', 'data-origen': info.remoto ? 'hoja' : 'local' }, [
+        h('h2', { text: 'You have a test in progress' }),
+        h('p', { text: nombreTestCorto(info.test) + (info.pasados.length ? ' · you passed ' + info.pasados.join(' and ') + '. ' : '. ') +
+          (info.pos > 0 ? 'You stopped at level ' + nvSig + ', question ' + (info.pos + 1) + '.' : 'Next up: ' + nvSig + '.') +
+          ' You don\'t need to repeat the levels you already passed.' }),
+        h('div', { class: 'acciones' }, [btnReanudar, btnDeCero])
+      ]);
+    }
+    if (al) {
+      if (enCurso) {
+        slotReanudar.appendChild(cajaDe({ test: enCurso.test, nivelIdx: enCurso.nivelIdx, pos: enCurso.pos, remoto: false,
+          pasados: (enCurso.bloques || []).filter(function (b) { return b.aprobado; }).map(function (b) { return b.nivel; }) }));
+      } else {
+        pedirRemoto(al.correo).then(function (filas) {
+          var vivos = parcialesVivos(filas, al.correo);
+          if (!vivos.length || pantallaInicioActual !== inicioId || slotReanudar.parentNode == null || slotReanudar.childNodes.length) return;
+          if (leerEnCurso(al.correo)) return;   // el progreso local manda
+          var f = vivos[0], idx = NIVELES.indexOf(String(f.nivel_final)) + 1;
+          slotReanudar.appendChild(cajaDe({ test: testDeVersion(f), nivelIdx: idx, pos: 0, remoto: true, fila: f, pasados: NIVELES.slice(0, idx) }));
+        });
+      }
+    }
     mostrar([
       h('h1', { text: 'Spanish Level Test (A1–B2)' }),
       h('div', { class: 'caja' }, [
@@ -163,6 +379,7 @@
         h('p', { text: 'It takes between 15 and 75 minutes, depending on how far you go. There is one question per screen, and you won\'t see if an answer is right or wrong until the end.' }),
         h('p', { class: 'instruccion', lang: 'es', text: 'Este test te ayuda a conocer tu nivel de español (A1–B2). Empieza fácil y sube poco a poco. No uses traductor ni ayuda: si no sabes una respuesta, elige la que creas mejor. Puedes escuchar cada audio dos veces.' })
       ]),
+      slotReanudar,
       h('div', { class: 'caja' }, [
         h('p', { class: 'alumno-sesion' }, ['Logged in as ', h('strong', { text: al ? (al.nombre || al.correo) : '' }), al && al.nombre ? ' (' + al.correo + ')' : '']),
         (window.EdisonAcceso && EdisonAcceso.misResultadosTest) ? h('p', {}, [h('button', { class: 'btn btn-sec btn-peq', type: 'button', 'data-mis-resultados': '', onclick: pantallaMisResultados }, ['📊 My results'])]) : null,
@@ -186,6 +403,11 @@
     // Todos los tests (1–5 y General 1–5): orden de preguntas al azar dentro de cada nivel en cada intento
     // (los ítems de un mismo texto/audio van juntos). Los 5 generales tienen ítems FIJOS (rotación de Asesor); solo cambia el orden.
     NIVELES.forEach(function (nv) { S.ordenItems[nv] = barajarGrupos(banco.niveles[nv].items); });
+    borrarEnCurso(email);   // empezar de cero descarta cualquier progreso guardado
+    (function (t) {   // y deja de ofrecer las filas parciales de la hoja de ESE test
+      var a = alumnoActual(); if (!a) return;
+      descartarRemotos(a.correo, t);
+    })(bancoN);
     pantallaPregunta();
   }
 
@@ -195,8 +417,22 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(f || ''));
     return m ? MESES[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] + ' · ' + m[4] + ':' + m[5] : String(f || '');
   }
+  var SUF_PARCIAL = ' parcial';
+  function esParcial(f) { return String(f && f.version || '').slice(-SUF_PARCIAL.length) === SUF_PARCIAL; }
+  function baseVersion(f) { var v = String(f && f.version || ''); return esParcial(f) ? v.slice(0, -SUF_PARCIAL.length) : v; }
+  // Una fila parcial se oculta si hay otra fila MÁS NUEVA del mismo test que ya la incluye (mismos puntajes en sus niveles): es el mismo intento, ya más avanzado o terminado
+  function visibles(filas) {
+    return filas.filter(function (f) {
+      if (!esParcial(f)) return true;
+      return !filas.some(function (g) {
+        if (g === f || String(g.fecha) <= String(f.fecha) || baseVersion(g) !== baseVersion(f)) return false;
+        return NIVELES.every(function (nv) { return !f[nv] || f[nv] === g[nv]; });
+      });
+    });
+  }
   function nombreDeTest(v) {
     v = String(v || '');
+    if (v.slice(-SUF_PARCIAL.length) === SUF_PARCIAL) v = v.slice(0, -SUF_PARCIAL.length);
     if (v === 'test-general') return 'General test';
     var g = /^test-general-(\d)$/.exec(v);
     if (g) return 'General test ' + g[1];
@@ -208,9 +444,14 @@
     var puntajes = NIVELES.filter(function (nv) { return f[nv]; }).map(function (nv) {
       return h('li', {}, [h('span', { class: 'nivel-chip', text: nv }), ' ', h('strong', { text: f[nv] })]);
     });
-    return h('li', { class: 'intento' }, [
-      h('div', { class: 'intento-cab' }, [h('strong', { text: nombreDeTest(f.version) }), h('span', { class: 'privacidad', text: fechaBonita(f.fecha) })]),
-      h('p', { class: 'intento-nivel' }, ['Final level: ', h('strong', { text: NIVEL_FINAL_EN[f.nivel_final] || f.nivel_final || '—' })]),
+    var parcial = esParcial(f);
+    return h('li', { class: 'intento' + (parcial ? ' intento-parcial' : ''), 'data-parcial': parcial ? '1' : '0' }, [
+      h('div', { class: 'intento-cab' }, [
+        h('strong', {}, [nombreDeTest(f.version), parcial ? h('span', { class: 'etiqueta-parcial', text: 'In progress' }) : null]),
+        h('span', { class: 'privacidad', text: fechaBonita(f.fecha) })]),
+      parcial
+        ? h('p', { class: 'intento-nivel' }, ['Passed so far: ', h('strong', { text: NIVEL_FINAL_EN[f.nivel_final] || f.nivel_final || '—' }), ' · not finished yet'])
+        : h('p', { class: 'intento-nivel' }, ['Final level: ', h('strong', { text: NIVEL_FINAL_EN[f.nivel_final] || f.nivel_final || '—' })]),
       puntajes.length ? h('ul', { class: 'intento-puntajes', 'aria-label': 'Score by level' }, puntajes) : null
     ]);
   }
@@ -229,8 +470,10 @@
     function cargar() {
       cuerpo.innerHTML = '';
       cuerpo.appendChild(h('p', { class: 'privacidad', role: 'status', text: 'Loading your results…' }));
+      remotoPeticion = {};   // refrescar: puede haber filas nuevas desde la última consulta
       EdisonAcceso.misResultadosTest().then(function (filas) {
         cuerpo.innerHTML = '';
+        filas = visibles(filas);
         if (!filas.length) { cuerpo.appendChild(h('p', { text: "You haven't taken a test yet. When you finish one, it will appear here." })); return; }
         cuerpo.appendChild(h('ul', { class: 'intentos' }, filas.map(tarjetaIntento)));
       }).catch(function () {
@@ -384,7 +627,7 @@
   function siguiente() {
     pararAudios();
     var nv = NIVELES[S.nivelIdx], items = itemsNivel(nv);
-    if (S.pos + 1 < items.length) { S.pos++; pantallaPregunta(); return; }
+    if (S.pos + 1 < items.length) { S.pos++; guardarEnCurso(); pantallaPregunta(); return; }
     finBloque();
   }
 
@@ -409,10 +652,14 @@
     S.bloques.push(b);
     if (b.aprobado && S.nivelIdx + 1 < NIVELES.length) {
       var sig = NIVELES[S.nivelIdx + 1];
+      // Nivel superado: guardar el progreso en este navegador y enviar un resultado PARCIAL a «Test de nivel» (versión «test-N parcial»)
+      S.pasoNivel = true; guardarEnCurso();
+      enviarResultado(datosResultado(true));
       mostrar([h('div', { class: 'caja' }, [
         h('h1', { text: 'Well done! You passed ' + nv + '.' }),
         h('p', { class: 'puntaje-nivel' }, ['Your score: ', h('strong', { text: b.puntos + '/' + b.de })]),
         h('p', { text: 'Next up: ' + sig + '. The questions get a little harder.' }),
+        h('p', { class: 'privacidad', 'data-slot': 'progreso-guardado', text: 'Your progress is saved. You can stop here and continue this test later from the start screen, on this device or another one.' }),
         h('div', { class: 'acciones' }, [h('button', { class: 'btn', type: 'button', onclick: continuarNivel }, ['Continue to ' + sig])])
       ])]);
       pantallaConEnter = 'nivel';
@@ -423,7 +670,7 @@
   }
   function continuarNivel() {
     if (enGuarda()) return;
-    S.nivelIdx++; S.pos = 0; S.inicioBloque = Date.now(); pantallaPregunta();
+    S.pasoNivel = false; S.nivelIdx++; S.pos = 0; S.inicioBloque = Date.now(); pantallaPregunta();
   }
 
   function nivelFinal() {
@@ -433,7 +680,15 @@
     return alto === 'B2' ? 'B2 o superior' : alto;
   }
 
-  function datosResultado() {
+  function enviarResultado(datos) {
+    remotoPeticion = {};   // la hoja va a cambiar: la próxima consulta debe ser nueva
+    if (!URL_RESULTADOS) return Promise.resolve(false);
+    try {
+      return fetch(URL_RESULTADOS, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos), keepalive: true })
+        .then(function () { return true; }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function datosResultado(parcial) {
     var respuestas = [];
     S.bloques.forEach(function (b) {
       itemsNivel(b.nivel).forEach(function (it) {
@@ -442,7 +697,7 @@
       });
     });
     return {
-      tipo: 'test_nivel', version: 'test-' + S.test, test: S.test, version_banco: banco.version || '',
+      tipo: 'test_nivel', version: 'test-' + S.test + (parcial ? ' parcial' : ''), test: S.test, parcial: !!parcial, version_banco: banco.version || '',
       nombre: S.nombre, email: S.email, fecha_hora: new Date().toISOString(),
       nivel_final: nivelFinal(),
       bloques: S.bloques.map(function (b) { return { nivel: b.nivel, puntos: b.puntos, de: b.de, para_pasar: b.umbral, aprobado: b.aprobado, habilidades: b.habilidades, duracion_s: Math.round(b.duracion_ms / 1000) }; }),
@@ -463,6 +718,10 @@
     var d = h('details', { class: 'revision' }, [h('summary', { text: 'Review my answers (optional)' })]);
     S.bloques.forEach(function (b) {
       d.appendChild(h('h3', { text: 'Level ' + b.nivel }));
+      if (b.respuestas_guardadas === false) {   // nivel hecho en otro dispositivo y la hoja no devolvió las respuestas
+        d.appendChild(h('p', { class: 'privacidad' }, ['Score: ' + b.puntos + '/' + b.de + '. The answers for this level were saved on another device and are not available here.']));
+        return;
+      }
       itemsNivel(b.nivel).forEach(function (it, i) {
         var r = S.respuestas[it.id] || '', ok = esCorrecta(it, r);
         var correcta = it.tipo === 'completar' ? it.aceptadas[0] : it.correcta;
@@ -479,14 +738,15 @@
 
   function resultado() {
     var datos = datosResultado();
+    S.terminado = true; borrarEnCurso(S.email);   // test terminado: ya no hay nada que reanudar
     try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) {}
     marcarHecho(S.email, S.test, datos.nivel_final);
     var nf = datos.nivel_final;
     var envio = h('p', { class: 'privacidad', role: 'status' });
     if (URL_RESULTADOS) {
-      fetch(URL_RESULTADOS, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos), keepalive: true })
-        .then(function () { envio.textContent = 'Your result was sent to Edison.'; })
-        .catch(function () { envio.textContent = 'Your result could not be sent automatically. You can download it below.'; });
+      enviarResultado(datos).then(function (ok) {
+        envio.textContent = ok ? 'Your result was sent to Edison.' : 'Your result could not be sent automatically. You can download it below.';
+      });
     }
     // «Take the test again»: mismo test desde el principio con respuestas nuevas y orden nuevo; en General N, los mismos ítems de General N.
     var repetir = h('button', { class: 'btn', type: 'button', onclick: function () {
@@ -617,5 +877,5 @@
   if (window.EdisonAcceso && EdisonAcceso.listo && EdisonAcceso.listo.then) EdisonAcceso.listo.then(comprobarAcceso);
   comprobarAcceso();
 
-  window.__testNivel = { evaluarTexto: evaluarTexto, armarGeneral: armarGeneral }; // para pruebas
+  window.__testNivel = { evaluarTexto: evaluarTexto, armarGeneral: armarGeneral, visibles: visibles, parcialesVivos: parcialesVivos }; // para pruebas
 })();

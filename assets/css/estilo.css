@@ -105,3 +105,8 @@ html.test-sin-sitio .test-sin-sitio-aviso { display: block; }
 .intento-cab strong{font-family:var(--titulo);font-size:1.15rem;color:var(--pizarra)}
 .intento-nivel{margin:.35rem 0 .45rem}
 .intento-puntajes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+
+/* Reanudar test y filas parciales de «My results» (10-12-2026) */
+.caja-reanudar{border:2px solid var(--terracota-osc)}
+.intento-parcial{border-style:dashed;border-color:var(--terracota-osc);background:#fffaf2}
+.etiqueta-parcial{display:inline-block;margin-left:.6rem;background:var(--terracota-osc);color:var(--papel-claro);font-size:.78rem;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:.05rem .65rem;vertical-align:middle}
