@@ -18,11 +18,13 @@
   var HABILIDADES = [['gramatica', 'Grammar'], ['vocabulario', 'Vocabulary'], ['lectura', 'Reading'], ['escucha', 'Listening'], ['escritura', 'Writing']];
   var EXPLICA = {
     'A1 en curso': "You're just starting. With a solid base, you'll move forward quickly.",
-    'A1': 'You understand and use very basic phrases about yourself, your home and your day.',
-    'A2': 'You communicate in everyday situations and talk about things in the past.',
-    'B1': 'You can manage in most situations and talk about experiences and plans.',
-    'B2 o superior': 'You understand complex texts and express yourself fluently; now is the time to work on nuances.'
+    'A1': 'You can introduce yourself, ask simple questions and talk about your daily routine. Next step: describe your home, your city and what you did yesterday.',
+    'A2': 'You can talk about your past, make plans and handle shops and restaurants. Next step: tell longer stories and give your opinion.',
+    'B1': 'You can tell stories, give opinions and handle most travel situations. Next step: hypotheses, the subjunctive and more natural expressions.',
+    'B2 o superior': 'You can discuss complex topics and argue your point of view. Next step: precision, idioms and fluency in professional settings.'
   };
+  // Texto en inglés para mostrar el nivel (el valor interno «A1 en curso» / «B2 o superior» es el que se envía a la hoja; no se cambia)
+  var NIVEL_TXT = { 'A1 en curso': 'A1 in progress', 'B2 o superior': 'B2 or higher' };
 
   var app = document.getElementById('app');
   var banco = null, bancoN = 0, estimulos = {};
@@ -736,6 +738,22 @@
     return d;
   }
 
+  // Zona límite: el último nivel no superado quedó a 1–2 puntos del corte (p. ej. 25–26 de 38 con corte 27) y ya se superó el nivel anterior.
+  function zonaLimite() {
+    var ult = S.bloques[S.bloques.length - 1];
+    if (!ult || ult.aprobado) return null;
+    var falta = ult.umbral - ult.puntos, i = NIVELES.indexOf(ult.nivel);
+    if (falta < 1 || falta > 2 || i < 0) return null;
+    if (i === 0) return "You're close to completing A1 — we'll confirm it in your first class.";   // falla A1 por 1–2 puntos
+    return "You're between " + NIVELES[i - 1] + ' and ' + ult.nivel + " — we'll confirm it in your first class.";
+  }
+  // Descripción del nivel: «lo que ya puedes» + «siguiente paso» (el texto va en dos párrafos)
+  function descripcionNivel(nf) {
+    var t = EXPLICA[nf] || '', k = t.indexOf(' Next step: ');
+    if (k < 0) return [h('p', { text: t })];
+    return [h('p', { text: t.slice(0, k) }), h('p', { class: 'siguiente-paso' }, [h('strong', { text: 'Next step: ' }), t.slice(k + ' Next step: '.length)])];
+  }
+
   function resultado() {
     var datos = datosResultado();
     S.terminado = true; borrarEnCurso(S.email);   // test terminado: ya no hay nada que reanudar
@@ -765,8 +783,9 @@
     mostrar([
       h('div', { class: 'caja' }, [
         h('p', { text: 'Thanks, ' + S.nombre + '! Your result:' }),
-        h('h1', { class: 'resultado-nivel', text: 'Your level: ' + nf }),
-        h('p', { text: EXPLICA[nf] || '' }),
+        h('h1', { class: 'resultado-nivel', text: 'Your level: ' + (NIVEL_TXT[nf] || nf) }),
+        zonaLimite() ? h('p', { class: 'zona-limite', role: 'status', text: zonaLimite() }) : null,
+        h('div', { class: 'descripcion-nivel' }, descripcionNivel(nf)),
         h('p', {}, S.bloques.map(function (b) { return h('span', { style: 'margin-right:1rem' }, [b.nivel + ': ', h('strong', { text: b.puntos + '/' + b.de })]); })),
         h('p', { class: 'privacidad', text: etiquetaTest() + ' · Total time: ' + fmtDur(Date.now() - S.inicio) }),
         h('div', { class: 'acciones' }, [repetir])

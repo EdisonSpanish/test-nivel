@@ -36,7 +36,7 @@
      "nivel": "A1",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "Mi amigo tiene ___ coche rojo.",
+     "enunciado": "Mi amigo tiene ___ carro rojo.",
      "opciones": [
       "una",
       "un",
@@ -44,7 +44,7 @@
       "el"
      ],
      "correcta": "un",
-     "explicacion": "«Coche» es masculino singular: «un coche».",
+     "explicacion": "«Carro» es masculino singular: «un carro».",
      "tema": "articulos"
     },
     {
@@ -392,7 +392,7 @@
      "opciones": [
       "ducha",
       "escalera",
-      "nevera",
+      "refrigerador",
       "sala"
      ],
      "correcta": "sala",
@@ -1334,7 +1334,7 @@
      "nivel": "B1",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "En un restaurante, el camarero dice: «¿___ tomar algo?».",
+     "enunciado": "En un restaurante, el mesero dice: «¿___ tomar algo?».",
      "opciones": [
       "Quise",
       "Querer",
@@ -1654,7 +1654,7 @@
      "nivel": "B1",
      "tipo": "opcion_multiple",
      "habilidad": "vocabulario",
-     "enunciado": "Mi ordenador no tiene ___ a Internet.",
+     "enunciado": "Mi computadora no tiene ___ a Internet.",
      "opciones": [
       "conclusión",
       "convicción",

@@ -169,7 +169,7 @@
       "vuelvo",
       "volvemos",
       "vuelve",
-      "volvéis"
+      "vuelven"
      ],
      "correcta": "volvemos",
      "explicacion": "Con «nosotros»: «volvemos».",
@@ -949,7 +949,7 @@
      "nivel": "A2",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "Es el ___ coche de la tienda: ¡cuesta una fortuna!",
+     "enunciado": "Es el ___ carro de la tienda: ¡cuesta una fortuna!",
      "opciones": [
       "más caro que",
       "muy caro",
@@ -1336,7 +1336,7 @@
      "enunciado": "Si vas al centro, ___ pasar por la farmacia, por favor.",
      "opciones": [
       "pudiste",
-      "puedes",
+      "pude",
       "podrías",
       "poder"
      ],
@@ -1429,7 +1429,7 @@
      "nivel": "B1",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "Para sacar el carné, ___ estudiar bastante.",
+     "enunciado": "Para sacar la licencia, ___ estudiar bastante.",
      "opciones": [
       "tienes que",
       "debes de",
@@ -1493,15 +1493,15 @@
      "nivel": "B1",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "No ___ (vosotros) tan tarde, por favor.",
+     "enunciado": "No ___ (ustedes) tan tarde, por favor.",
      "opciones": [
-      "lleguéis",
-      "llegad",
-      "llegáis",
+      "lleguen",
+      "llegue",
+      "llegan",
       "llegar"
      ],
-     "correcta": "lleguéis",
-     "explicacion": "Imperativo negativo: «no lleguéis».",
+     "correcta": "lleguen",
+     "explicacion": "Imperativo negativo: «no lleguen» (ustedes).",
      "tema": "imperativo-negativo"
     },
     {
@@ -1637,15 +1637,15 @@
      "nivel": "B1",
      "tipo": "opcion_multiple",
      "habilidad": "vocabulario",
-     "enunciado": "Para entrar al país necesito un ___ de entrada.",
+     "enunciado": "Para entrar al país necesito mi ___ de entrada.",
      "opciones": [
       "vestido",
-      "visado",
+      "visa",
       "vaso",
       "volante"
      ],
-     "correcta": "visado",
-     "explicacion": "El visado permite entrar en otro país.",
+     "correcta": "visa",
+     "explicacion": "La visa permite entrar en otro país.",
      "tema_vocab": "b1-16-viajes-de-trabajo"
     },
     {

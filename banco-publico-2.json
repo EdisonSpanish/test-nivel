@@ -313,7 +313,7 @@
       "Puedo",
       "Poder",
       "Puedes",
-      "Podéis"
+      "Podemos"
      ],
      "correcta": "Puedes",
      "explicacion": "Con «tú»: «¿Puedes abrir…?».",
@@ -838,7 +838,7 @@
      "habilidad": "gramatica",
      "enunciado": "Esta noche ___ a cenar con mis primos. (nosotros)",
      "opciones": [
-      "vais",
+      "va",
       "van",
       "ir",
       "vamos"
@@ -1838,7 +1838,7 @@
      "opciones": [
       "Una canción en la radio",
       "Un grito de la gente",
-      "El ruido de los coches",
+      "El ruido de los carros",
       "Un sonido de madera"
      ],
      "correcta": "Un sonido de madera",

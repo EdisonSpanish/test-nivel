@@ -68,7 +68,7 @@
      "nivel": "A1",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "En la nevera hay ___ leche.",
+     "enunciado": "En el refrigerador hay ___ leche.",
      "opciones": [
       "pocos",
       "muy",
@@ -313,7 +313,7 @@
       "quiero",
       "quiere",
       "quieres",
-      "queréis"
+      "queremos"
      ],
      "correcta": "quieres",
      "explicacion": "Con «tú»: «quieres».",
@@ -887,7 +887,7 @@
      "habilidad": "gramatica",
      "enunciado": "Los sábados (nosotros) ___ al mercado. (ir)",
      "opciones": [
-      "vais",
+      "va",
       "van",
       "vamos",
       "iremos"
@@ -1261,7 +1261,8 @@
      "habilidad": "escritura",
      "enunciado": "Mañana ___ a visitar a mi tía. (yo, ir)",
      "aceptadas": [
-      "voy"
+      "voy",
+      "iré"
      ],
      "incorrectas": [
       "va",
@@ -1269,7 +1270,7 @@
       "vamos"
      ],
      "tolerancia_tildes": true,
-     "explicacion": "«Ir a + infinitivo»: «voy a visitar»."
+     "explicacion": "«Ir a + infinitivo» («voy a visitar») o el futuro («iré a visitar»)."
     },
     {
      "id": "b5-A2-29",
@@ -1338,7 +1339,7 @@
       "pudiste",
       "poder",
       "podrías",
-      "puedes"
+      "pude"
      ],
      "correcta": "podrías",
      "explicacion": "El condicional de cortesía: «podrías».",
@@ -1493,15 +1494,15 @@
      "nivel": "B1",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "No ___ (tú) el coche delante de la puerta.",
+     "enunciado": "No ___ (tú) el carro delante de la puerta.",
      "opciones": [
-      "aparques",
-      "aparca",
-      "aparcas",
-      "aparcar"
+      "estaciones",
+      "estaciona",
+      "estacionas",
+      "estacionar"
      ],
-     "correcta": "aparques",
-     "explicacion": "Imperativo negativo: «no aparques».",
+     "correcta": "estaciones",
+     "explicacion": "Imperativo negativo: «no estaciones».",
      "tema": "imperativo-negativo"
     },
     {

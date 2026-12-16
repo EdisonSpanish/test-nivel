@@ -211,7 +211,7 @@
      "opciones": [
       "vamos",
       "vemos",
-      "vais",
+      "va",
       "vas"
      ],
      "correcta": "vamos",
@@ -258,7 +258,7 @@
      "nivel": "A1",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "No hay ___ en la nevera.",
+     "enunciado": "No hay ___ en el refrigerador.",
      "opciones": [
       "nadie",
       "nunca",
@@ -941,7 +941,7 @@
      "nivel": "A2",
      "tipo": "opcion_multiple",
      "habilidad": "gramatica",
-     "enunciado": "—¿Es tu coche? —Sí, es ___.",
+     "enunciado": "—¿Es tu carro? —Sí, es ___.",
      "opciones": [
       "mío",
       "mi",
@@ -1319,16 +1319,16 @@
      "habilidad": "escritura",
      "enunciado": "Mañana ___ a visitar un museo con mi amiga. (yo, ir)",
      "aceptadas": [
-      "voy"
+      "voy",
+      "iré"
      ],
      "incorrectas": [
       "va",
       "vas",
-      "vamos",
-      "iré"
+      "vamos"
      ],
      "tolerancia_tildes": true,
-     "explicacion": "Para un plan usamos «ir a + infinitivo»: «voy a visitar»."
+     "explicacion": "Para un plan usamos «ir a + infinitivo» («voy a visitar») o el futuro («iré a visitar»)."
     }
    ],
    "umbral": {
