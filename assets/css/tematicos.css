@@ -1,0 +1,70 @@
+/* tematicos.css — secciones «Español médico» y «Español para la industria musical» y su página de test */
+.tematico-titulo-nivel{margin:.2rem 0 .4rem}
+.tematico-seccion{border-left:6px solid var(--musgo)}
+.tematico-seccion[data-seccion-tematica="music"]{border-left-color:var(--ocre)}
+.tematico-seccion h2{margin-top:0}
+.tematico-en{font-weight:400;font-size:.85em;color:var(--suave)}
+.tematico-tarjeta-txt{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.tematico-tema{font-size:.95rem;color:var(--suave)}
+.tematico-tarjeta .btn{white-space:nowrap}
+
+.tematico-titulo{font-size:1.35rem;margin:.2rem 0 .8rem}
+.tematico-item .enunciado{line-height:1.55}
+.tematico-hueco{min-width:8rem;max-width:100%}
+.tematico-ayudas{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin:.4rem 0 .2rem}
+.tematico-mic.grabando{background:var(--terracota);color:var(--papel-claro)}
+.tematico-mic-estado{font-size:.92rem;color:var(--suave)}
+.tematico-pista{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.15rem;letter-spacing:.04em;background:#fff;border:1px dashed var(--ocre);border-radius:8px;padding:.35rem .7rem;display:inline-block;margin:.4rem 0 0;white-space:pre-wrap}
+.opcion.op-reintento,.hueco.op-reintento{border-color:var(--ocre);box-shadow:0 0 0 2px rgba(212,163,74,.35)}
+.opcion.op-correcta,.hueco.op-correcta{border-color:var(--musgo);background:rgba(62,86,72,.12)}
+.opcion.op-incorrecta,.hueco.op-incorrecta{border-color:#a33a2a;background:rgba(163,58,42,.10)}
+.opcion[disabled]{cursor:default;opacity:1}
+.tematico-fb{margin-top:1rem}
+.tematico-fb:empty{display:none}
+.tematico-fb{border-radius:10px;padding:.6rem .9rem;border-left:5px solid var(--pizarra);background:#fff}
+.tematico-fb p{margin:.35rem 0 0}
+.fb-bien{border-left-color:var(--musgo);background:rgba(62,86,72,.10)}
+.fb-bien2{border-left-color:#6b8f71;background:rgba(107,143,113,.12)}
+.fb-casi{border-left-color:var(--ocre);background:rgba(212,163,74,.16)}
+.fb-mal{border-left-color:#a33a2a;background:rgba(163,58,42,.09)}
+.fb-aviso{border-left-color:var(--pizarra);font-weight:600}
+.tematico-expl{color:var(--tinta)}
+
+.tematico-desglose{list-style:none;margin:.4rem 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+.tematico-medidor{margin-top:.6rem;padding:.8rem .9rem;border-radius:12px;background:#fff;border:2px solid rgba(47,66,84,.15)}
+.tematico-medidor-cab{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-family:var(--titulo);color:var(--pizarra)}
+.tematico-medidor-barra{position:relative;height:22px;border-radius:999px;margin:.6rem 0 .2rem;overflow:hidden;
+  background:linear-gradient(to right,#e7b3a8 0 60%,#f1d79a 60% 80%,#b9d3bf 80% 100%)}
+.tematico-medidor-valor{height:100%;border-radius:999px 0 0 999px;background:var(--pizarra);opacity:.82;transition:width .5s}
+.med-rojo .tematico-medidor-valor{background:#b23a2a}
+.med-ambar .tematico-medidor-valor{background:#c98a1b}
+.med-verde .tematico-medidor-valor{background:#2f7a45}
+.tematico-marca{position:absolute;top:0;bottom:0;width:2px;background:rgba(47,66,84,.55)}
+.tematico-medidor-escala{position:relative;height:1.2rem;font-size:.8rem;color:var(--suave)}
+.tematico-medidor-escala span{position:absolute}
+.tematico-medidor-escala span:first-child{left:0}
+.tematico-medidor-escala span:last-child{right:0}
+.tematico-medidor-escala .m60{left:60%;transform:translateX(-50%)}
+.tematico-medidor-escala .m80{left:80%;transform:translateX(-50%)}
+.tematico-medidor-msg{margin:.4rem 0 0;font-weight:700}
+.med-rojo .tematico-medidor-msg{color:#9a2f20}
+.med-ambar .tematico-medidor-msg{color:#8a5d0c}
+.med-verde .tematico-medidor-msg{color:#256339}
+.med-rojo{border-color:#d98b7e}.med-ambar{border-color:#e0b85a}.med-verde{border-color:#86b393}
+.tematico-checklist h2{font-size:1.2rem;margin:.4rem 0 .5rem}
+.tematico-checklist h2 + ul + h2,.tematico-checklist h2 + p + h2{margin-top:1.1rem}
+.tematico-check{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.tematico-check li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem .8rem;background:#fff;border:1px solid rgba(47,66,84,.14);border-radius:10px;padding:.45rem .75rem}
+.tematico-check-txt{flex:1 1 16rem}
+.tematico-unidad{font-size:.92rem;white-space:nowrap}
+@media (max-width:480px){
+  .tematico-tarjeta{align-items:flex-start}
+  .tematico-titulo{font-size:1.2rem}
+  .tematico-hueco{min-width:6rem}
+}
+
+/* el atributo hidden debe ocultar aunque .btn fije display */
+.tematico-acciones .btn[hidden]{display:none!important}
+.tematico-progreso .nivel-chip{display:inline-block;line-height:1.3}
+.tematico-progreso .progreso-txt{gap:.4rem}
+.tematico-progreso .progreso-txt > span:last-child{white-space:nowrap}
