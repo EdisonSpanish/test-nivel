@@ -119,32 +119,32 @@
   {
    "id": "dn5-03",
    "numero": 3,
-   "unidad": 25,
-   "unidad_url": "https://dental.edisonspanish.com/unidad-25.html",
-   "unidad_archivo": "unidad-25.html",
-   "unidad_titulo": "Seguimiento después del tratamiento",
+   "unidad": 28,
+   "unidad_url": "https://dental.edisonspanish.com/unidad-28.html",
+   "unidad_archivo": "unidad-28.html",
+   "unidad_titulo": "Cuando algo no sale como se esperaba",
    "area_id": "casos-complejos-seguimiento",
    "area_titulo": "Casos complejos y seguimiento",
-   "puede_decir": "Responder a un paciente que se preocupó después del tratamiento",
-   "puede_decir_en": "Respond to a patient who worried after treatment",
-   "pendiente_decir": "Responder a un paciente que se preocupó después del tratamiento",
+   "puede_decir": "Disculparse y proponer una solución con el condicional",
+   "puede_decir_en": "Apologize and propose a solution with the conditional",
+   "pendiente_decir": "Disculparse y proponer una solución con el condicional",
    "instruccion": "Lee la situación y elige la mejor opción.",
    "instruccion_en": "Read the situation and choose the best option.",
    "tipo": "opcion_multiple",
    "formato": "situacion",
    "habilidad": "situaciones",
    "escena": "seguimiento",
-   "enunciado": "El paciente dice que, si hubiera sabido que la molestia era normal, no se habría preocupado. ¿Qué respondes?",
+   "enunciado": "Después de un empaste, el paciente dice que el diente quedó alto al morder. Quieres disculparte y proponer una solución con tacto. ¿Qué dices?",
    "opciones": [
-    "Si me habría llamado, le habría explicado que era normal.",
-    "Si me hubiera llamado, le habría explicado que era normal.",
-    "Si me hubiera llamado, le explicaré que era normal.",
-    "Si me llamara ayer, le habría explicado."
+    "Eso no es problema mío; vuelva otro día.",
+    "Disculpe la molestia; si quiere, podría pulir la corona un poco hoy mismo.",
+    "El diente está bien, no hay nada que revisar.",
+    "Vuelva cuando pueda, no sé cuándo."
    ],
-   "correcta": "Si me hubiera llamado, le habría explicado que era normal.",
+   "correcta": "Disculpe la molestia; si quiere, podría pulir la corona un poco hoy mismo.",
    "correcta_indice": 1,
-   "respuesta": "Si me hubiera llamado, le habría explicado que era normal.",
-   "explicacion": "Condición pasada no cumplida: «si + pluscuamperfecto de subjuntivo» + condicional compuesto.",
+   "respuesta": "Disculpe la molestia; si quiere, podría pulir la corona un poco hoy mismo.",
+   "explicacion": "Para proponer una solución con tacto usamos el condicional: «ajustaría».",
    "puntos": 1
   },
   {
@@ -212,32 +212,32 @@
   {
    "id": "dn5-06",
    "numero": 6,
-   "unidad": 28,
-   "unidad_url": "https://dental.edisonspanish.com/unidad-28.html",
-   "unidad_archivo": "unidad-28.html",
-   "unidad_titulo": "Cuando algo no sale como se esperaba",
+   "unidad": 29,
+   "unidad_url": "https://dental.edisonspanish.com/unidad-29.html",
+   "unidad_archivo": "unidad-29.html",
+   "unidad_titulo": "Llamadas de seguimiento y recordatorios",
    "area_id": "casos-complejos-seguimiento",
    "area_titulo": "Casos complejos y seguimiento",
-   "puede_decir": "Expresar que habría sido mejor un aviso anterior",
-   "puede_decir_en": "Express that an earlier warning would have been better",
-   "pendiente_decir": "Expresar que habría sido mejor un aviso anterior",
+   "puede_decir": "Contar en estilo indirecto lo que dijo la doctora",
+   "puede_decir_en": "Report in indirect speech what the doctor said",
+   "pendiente_decir": "Contar en estilo indirecto lo que dijo la doctora",
    "instruccion": "Escribe la palabra que falta.",
    "instruccion_en": "Write the missing word.",
    "tipo": "completar",
    "formato": "escribir",
    "habilidad": "escritura",
    "escena": "problema después del tratamiento",
-   "enunciado": "En pluscuamperfecto de subjuntivo. Hablas de un problema anterior: «Ojalá me ___ avisado antes de que el empaste se cayera». (haber, el paciente)",
+   "enunciado": "En estilo indirecto, en pasado. La paciente cuenta lo que dijo la doctora: «La doctora me dijo que ___ a revisión». (venir, ella)",
    "aceptadas": [
-    "hubiera",
-    "hubiese"
+    "viniera",
+    "viniese"
    ],
-   "respuesta": "hubiera",
-   "palabra_clave": "hubiera",
+   "respuesta": "viniera",
+   "palabra_clave": "viniera",
    "incorrectas": [
-    "habría",
-    "haya",
-    "había"
+    "viene",
+    "vendrá",
+    "vino"
    ],
    "tolerancia_tildes": true,
    "tolerancia": {
@@ -246,8 +246,8 @@
     "sin_signos": true,
     "sin_mayusculas": true
    },
-   "tiempo_verbal": "pluscuamperfecto de subjuntivo",
-   "explicacion": "«Ojalá» sobre el pasado pide pluscuamperfecto de subjuntivo: «hubiera avisado» o «hubiese avisado».",
+   "tiempo_verbal": "imperfecto de subjuntivo",
+   "explicacion": "Después de «dijo que» para una instrucción, usamos el imperfecto de subjuntivo: «me dijo que viniera».",
    "puntos": 1
   },
   {
@@ -516,26 +516,26 @@
    "unidad_titulo": "Llamadas de seguimiento y recordatorios",
    "area_id": "casos-complejos-seguimiento",
    "area_titulo": "Casos complejos y seguimiento",
-   "puede_decir": "Decir que habrías llamado al paciente",
-   "puede_decir_en": "Say that you would have called the patient",
-   "pendiente_decir": "Decir que habrías llamado al paciente",
+   "puede_decir": "Contar en estilo indirecto lo que dijo la doctora sobre el hilo dental",
+   "puede_decir_en": "Report in indirect speech what the doctor said about flossing",
+   "pendiente_decir": "Contar en estilo indirecto lo que dijo la doctora sobre el hilo dental",
    "instruccion": "Escribe la palabra que falta.",
    "instruccion_en": "Write the missing word.",
    "tipo": "completar",
    "formato": "escribir",
    "habilidad": "escritura",
    "escena": "seguimiento",
-   "enunciado": "En condicional compuesto. Cuentas lo que habrías hecho: «Si me hubiera avisado, le ___ llamado ese mismo día». (haber, yo)",
+   "enunciado": "En estilo indirecto, en pasado. El paciente cuenta lo que dijo la doctora: «La doctora me dijo que ___ hilo dental». (usar, él)",
    "aceptadas": [
-    "habría",
-    "hubiera"
+    "usara",
+    "usase"
    ],
-   "respuesta": "habría",
-   "palabra_clave": "habría",
+   "respuesta": "usara",
+   "palabra_clave": "usara",
    "incorrectas": [
-    "habré",
-    "había",
-    "he"
+    "usa",
+    "usará",
+    "usó"
    ],
    "tolerancia_tildes": true,
    "tolerancia": {
@@ -544,8 +544,8 @@
     "sin_signos": true,
     "sin_mayusculas": true
    },
-   "tiempo_verbal": "condicional compuesto",
-   "explicacion": "El condicional compuesto es «habría + participio». En este uso también se acepta «hubiera llamado».",
+   "tiempo_verbal": "imperfecto de subjuntivo",
+   "explicacion": "Después de «dijo que» para una instrucción, usamos el imperfecto de subjuntivo: «me dijo que usara».",
    "puntos": 1
   },
   {

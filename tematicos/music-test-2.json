@@ -163,9 +163,9 @@
    "unidad_titulo": "Contratos, sellos y negociación",
    "area_id": "negocio-contratos-derechos",
    "area_titulo": "Negocio, contratos y derechos",
-   "puede_decir": "Decir que ya has leído un contrato con el pretérito perfecto",
-   "puede_decir_en": "Say you have already read a contract with the present perfect",
-   "pendiente_decir": "Decir que ya has leído un contrato con el pretérito perfecto",
+   "puede_decir": "Decir que ya leíste un contrato con el pretérito indefinido",
+   "puede_decir_en": "Say you have already read a contract with the preterite",
+   "pendiente_decir": "Decir que ya leíste un contrato con el pretérito indefinido",
    "instruccion": "Elige la palabra correcta.",
    "instruccion_en": "Choose the correct word.",
    "tipo": "opcion_multiple",
@@ -174,15 +174,15 @@
    "escena": "revisión de contrato",
    "enunciado": "Completa el mensaje que le mandas a tu abogado sobre el contrato: «Ya ___ el contrato dos veces y tengo una duda sobre la exclusividad».",
    "opciones": [
-    "ha leído",
-    "he leído ayer",
-    "he leer",
-    "he leído"
+    "leyó",
+    "leí ayer",
+    "leer",
+    "leí"
    ],
-   "correcta": "he leído",
+   "correcta": "leí",
    "correcta_indice": 3,
-   "respuesta": "he leído",
-   "explicacion": "Con «ya» hablamos de algo hecho antes de ahora, sin decir cuándo: pretérito perfecto, «he leído». El participio de «leer» es «leído», no el infinitivo.",
+   "respuesta": "leí",
+   "explicacion": "Con «ya» y una acción terminada usamos el pretérito indefinido: «ya leí». «Leyó» es de él/ella, y después de «he» va el participio, no el infinitivo.",
    "puntos": 1
   },
   {
@@ -256,24 +256,24 @@
    "unidad_titulo": "Grabación remota y sesiones por Zoom",
    "area_id": "estudio-sesiones-creativas",
    "area_titulo": "Estudio y sesiones creativas",
-   "puede_decir": "Decir qué has terminado esta semana con el pretérito perfecto",
-   "puede_decir_en": "Say what you have finished this week with the present perfect",
-   "pendiente_decir": "Decir qué has terminado esta semana con el pretérito perfecto",
+   "puede_decir": "Decir qué terminaste esta semana con el pretérito indefinido",
+   "puede_decir_en": "Say what you finished this week with the preterite",
+   "pendiente_decir": "Decir qué terminaste esta semana con el pretérito indefinido",
    "instruccion": "Escribe la palabra que falta.",
    "instruccion_en": "Write the missing word.",
    "tipo": "completar",
    "formato": "escribir",
    "habilidad": "escritura",
    "escena": "edición remota",
-   "enunciado": "En pretérito perfecto. Esta semana ya terminaste de editar las voces que te mandaron por internet. Le escribes al productor: «Esta semana ya ___ de editar las voces».",
+   "enunciado": "En pretérito indefinido. La semana pasada terminaste de editar las voces que te mandaron por internet. Le escribes al productor: «La semana pasada ya ___ de editar las voces».",
    "aceptadas": [
-    "he terminado"
+    "terminé"
    ],
-   "respuesta": "he terminado",
-   "palabra_clave": "terminado",
+   "respuesta": "terminé",
+   "palabra_clave": "terminé",
    "incorrectas": [
-    "he terminar",
-    "terminé",
+    "terminar",
+    "termino",
     "terminado"
    ],
    "tolerancia_tildes": true,
@@ -283,8 +283,8 @@
     "sin_signos": true,
     "sin_mayusculas": true
    },
-   "tiempo_verbal": "pretérito perfecto",
-   "explicacion": "«Esta semana», un periodo que todavía no ha terminado, suele ir con pretérito perfecto: «he terminado». Se forma con «haber» + participio.",
+   "tiempo_verbal": "pretérito indefinido",
+   "explicacion": "Con «la semana pasada» usamos el pretérito indefinido: «terminé». La forma de «yo» lleva tilde: terminé.",
    "puntos": 1
   },
   {

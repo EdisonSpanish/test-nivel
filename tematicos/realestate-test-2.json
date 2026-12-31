@@ -80,31 +80,31 @@
   {
    "id": "re2-02",
    "numero": 2,
-   "unidad": 5,
-   "unidad_url": "https://realestate.edisonspanish.com/unidad-5.html",
-   "unidad_archivo": "unidad-5.html",
-   "unidad_titulo": "Describir la casa: habitaciones y espacios",
+   "unidad": 11,
+   "unidad_url": "https://realestate.edisonspanish.com/unidad-11.html",
+   "unidad_archivo": "unidad-11.html",
+   "unidad_titulo": "Presentar y recibir una oferta",
    "area_id": "mostrar-una-propiedad",
    "area_titulo": "Mostrar una propiedad",
-   "puede_decir": "Contar que hoy mostraste la cocina",
-   "puede_decir_en": "Say that you showed the kitchen today",
-   "pendiente_decir": "Contar que hoy mostraste la cocina",
+   "puede_decir": "Contar que ayer mostraste la cocina",
+   "puede_decir_en": "Say that you showed the kitchen yesterday",
+   "pendiente_decir": "Contar que ayer mostraste la cocina",
    "instruccion": "Escribe la palabra que falta.",
    "instruccion_en": "Write the missing word.",
    "tipo": "completar",
    "formato": "escribir",
    "habilidad": "escritura",
    "escena": "describir la casa",
-   "enunciado": "En pretérito perfecto. Hoy ya mostraste la cocina a tus clientes y se lo cuentas a tu colega: «Hoy les ___ la cocina a los clientes». (mostrar, yo)",
+   "enunciado": "En pretérito indefinido. Ayer mostraste la cocina a tus clientes y se lo cuentas a tu colega: «Ayer les ___ la cocina a los clientes». (mostrar, yo)",
    "aceptadas": [
-    "he mostrado"
+    "mostré"
    ],
-   "respuesta": "he mostrado",
-   "palabra_clave": "he mostrado",
+   "respuesta": "mostré",
+   "palabra_clave": "mostré",
    "incorrectas": [
-    "he mostrada",
-    "mostré ayer",
-    "he mostrar"
+    "mostró",
+    "mostrar",
+    "muestro"
    ],
    "tolerancia_tildes": true,
    "tolerancia": {
@@ -113,8 +113,8 @@
     "sin_signos": true,
     "sin_mayusculas": true
    },
-   "tiempo_verbal": "pretérito perfecto",
-   "explicacion": "Pretérito perfecto: «he mostrado». Con «hoy», el perfecto es natural.",
+   "tiempo_verbal": "pretérito indefinido",
+   "explicacion": "Pretérito indefinido: «mostré». Con «ayer», usamos el indefinido.",
    "puntos": 1
   },
   {
