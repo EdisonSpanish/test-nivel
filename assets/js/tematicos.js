@@ -8,8 +8,33 @@
   'use strict';
   var SERIES = {
     medical: { nombre: 'Español médico', nombreEn: 'Medical Spanish', sitio: 'medical.edisonspanish.com', icono: '🩺' },
-    music: { nombre: 'Español para la industria musical', nombreEn: 'Spanish for the Music Industry', sitio: 'music.edisonspanish.com', icono: '🎵' }
+    music: { nombre: 'Español para la industria musical', nombreEn: 'Spanish for the Music Industry', sitio: 'music.edisonspanish.com', icono: '🎵' },
+    realestate: { nombre: 'Español para bienes raíces', nombreEn: 'Spanish for Real Estate', sitio: 'realestate.edisonspanish.com', icono: '🏠', accesoSitio: 'realestate', filtrarEnlaces: true, enviar: true },
+    dental: { nombre: 'Español para dentistas', nombreEn: 'Spanish for Dentists', sitio: 'dental.edisonspanish.com', icono: '🦷', accesoSitio: 'dental', filtrarEnlaces: true, enviar: true },
+    models: { nombre: 'Español para modelos e influencers', nombreEn: 'Spanish for Models & Influencers', sitio: 'models.edisonspanish.com', icono: '✨', accesoSitio: 'models', filtrarEnlaces: true, enviar: true, opcional: true }
   };
+  var ORDEN_SERIES = ['medical', 'music', 'realestate', 'dental', 'models'];
+  var publicadas = null;
+  function cargarPublicadas() {
+    if (publicadas) return Promise.resolve(publicadas);
+    return fetch('tematicos/unidades-publicadas.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+      publicadas = d && typeof d === 'object' ? d : {};
+      return publicadas;
+    }).catch(function () { publicadas = {}; return publicadas; });
+  }
+  function unidadPublicada(serie, unidad) {
+    var s = SERIES[serie];
+    if (!s || !s.filtrarEnlaces) return true;
+    var lista = publicadas && publicadas[serie];
+    if (!Array.isArray(lista)) return false;
+    return lista.indexOf(Number(unidad)) >= 0;
+  }
+  function serieDisponible(serie) {
+    var s = SERIES[serie];
+    if (!s) return Promise.resolve(false);
+    if (!s.opcional) return Promise.resolve(true);
+    return fetch('tematicos/' + serie + '-test-1.json', { cache: 'no-cache' }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
   var LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
   var esPaginaTest = !!document.querySelector('[data-tematico-pagina]');
   var app = document.getElementById('app');
@@ -133,6 +158,29 @@
       med.parentNode.insertBefore(mus, med.nextSibling);
       pintando = false;
       rellenarTemas();
+      anadirSeriesConAcceso(hechos);
+    }
+    var accesoSeriesPedido = false;
+    function anadirSeriesConAcceso(hechos) {
+      if (accesoSeriesPedido) return;
+      accesoSeriesPedido = true;
+      var sitiosP = (window.EdisonAcceso && EdisonAcceso.sitiosListos) ? EdisonAcceso.sitiosListos() : Promise.resolve([]);
+      Promise.all([sitiosP, serieDisponible('models')]).then(function (res) {
+        var lista = res[0] || [];
+        var modelsOk = res[1];
+        var anchor = app.querySelector('[data-seccion-tematica="music"]');
+        if (!anchor) return;
+        ['realestate', 'dental', 'models'].forEach(function (serie) {
+          var s = SERIES[serie];
+          if (s.opcional && !modelsOk) return;
+          if (!lista || lista.indexOf(s.accesoSitio) < 0) return;
+          if (app.querySelector('[data-seccion-tematica="' + serie + '"]')) return;
+          var sec = seccion(serie, hechos || leerHechos());
+          anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+          anchor = sec;
+        });
+        rellenarTemas();
+      }).catch(function () {});
     }
     if (app && window.MutationObserver) new MutationObserver(pintarPortada).observe(app, { childList: true, subtree: true });
     pintarPortada();
@@ -142,7 +190,7 @@
   /* ================= PÁGINA DE UN TEST TEMÁTICO ================= */
   var params = new URLSearchParams(location.search);
   var tid = String(params.get('t') || '');
-  var m = /^(medical|music)-([1-5])$/.exec(tid);
+  var m = /^(medical|music|realestate|dental|models)-([1-5])$/.exec(tid);
   var T = null, R = null;
 
   function mostrar(nodos) {
@@ -156,10 +204,23 @@
 
   function empezar() {
     if (!m) { error('This test does not exist.'); return; }
-    fetch('tematicos/' + m[1] + '-test-' + m[2] + '.json', { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function (d) {
+    var serieCfg = SERIES[m[1]];
+    var accesoSerie = Promise.resolve(true);
+    if (serieCfg && serieCfg.accesoSitio) {
+      accesoSerie = ((window.EdisonAcceso && EdisonAcceso.sitiosListos) ? EdisonAcceso.sitiosListos() : Promise.resolve([])).then(function (l) {
+        return !!(l && l.indexOf(serieCfg.accesoSitio) >= 0);
+      });
+    }
+    Promise.all([
+      fetch('tematicos/' + m[1] + '-test-' + m[2] + '.json', { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }),
+      accesoSerie,
+      cargarPublicadas()
+    ]).then(function (res) {
+      if (!res[1]) { error('This test is not enabled for your account.'); return; }
+      var d = res[0];
       T = d;
       document.title = (d.titulo_en || d.titulo) + ' · Edison Spanish';
       R = { pos: 0, items: d.items.map(function () { return { intentos: 0, primero: null, segundo: false, pistas: 0, resuelto: false, estado: null, elegida: null, texto: '' }; }) };
@@ -285,7 +346,10 @@
     function fbSiVacio() { if (fb.getAttribute('data-estado') === 'aviso') { fb.textContent = ''; fb.removeAttribute('data-estado'); } }
     function evaluar(ok) {
       st.intentos++;
-      if (st.intentos === 1) st.primero = ok;
+      if (st.intentos === 1) {
+        st.primero = ok;
+        if (!ok) st.primerFallo = it.tipo === 'opcion_multiple' ? (it.opciones && st.elegida != null ? it.opciones[st.elegida] : '') : (st.texto || '');
+      }
       if (ok) {
         st.resuelto = true; st.estado = st.intentos === 1 ? 'bien' : 'bien2';
         if (st.intentos > 1) st.segundo = true;
@@ -355,6 +419,86 @@
     return { clase: 'rojo', texto: 'Todavía no. Repasa las unidades marcadas antes de seguir.' };
   }
 
+
+  function limpiarTxtErr(s, max) {
+    var t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    return max && t.length > max ? t.slice(0, Math.max(1, max - 1)) + '…' : t;
+  }
+  function formatearErrores(lista, prefijo) {
+    try {
+      var MAX = 10000;
+      var pre = prefijo ? limpiarTxtErr(prefijo) : '';
+      var arr = Array.isArray(lista) ? lista.filter(Boolean) : [];
+      function obj(it, lim) {
+        return {
+          n: typeof it.n === 'number' ? it.n : (+it.n || 0),
+          pregunta: limpiarTxtErr(it.pregunta, lim[0]) || '(sin enunciado)',
+          respuesta: limpiarTxtErr(it.respuesta, lim[1]) || '(sin respuesta)',
+          correcta: limpiarTxtErr(it.correcta, lim[2]) || '(sin dato)'
+        };
+      }
+      if (!arr.length) {
+        var sin = pre ? (pre + ' | sin errores') : 'sin errores';
+        return sin.length <= MAX ? sin : limpiarTxtErr(pre, MAX - 14) + ' | sin errores';
+      }
+      var sep = pre ? ' | errores: ' : 'errores: ';
+      var reserva = 150;
+      if (pre && pre.length + sep.length + reserva > MAX) pre = limpiarTxtErr(pre, Math.max(24, MAX - sep.length - reserva));
+      var base = pre + sep;
+      var niveles = [[200, 120, 120], [120, 80, 80]];
+      for (var k = 0; k < niveles.length; k++) {
+        var todo = arr.map(function (it) { return obj(it, niveles[k]); });
+        var cand = base + JSON.stringify(todo);
+        if (cand.length <= MAX) return cand;
+      }
+      var packed = [];
+      for (var i = 0; i < arr.length; i++) {
+        var next = packed.concat([obj(arr[i], niveles[1])]);
+        if ((base + JSON.stringify(next)).length <= MAX) packed = next;
+        else break;
+      }
+      if (!packed.length) {
+        var uno = [obj(arr[0], [48, 28, 28])];
+        if ((base + JSON.stringify(uno)).length <= MAX) packed = uno;
+        else packed = [obj(arr[0], [28, 18, 18])];
+      }
+      return base + JSON.stringify(packed);
+    } catch (e) { return null; }
+  }
+  function enviarResultadoTematico(prim, n) {
+    var serie = SERIES[m[1]];
+    if (!serie || !serie.enviar || !T || R.enviado) return;
+    R.enviado = true;
+    var errs = [];
+    T.items.forEach(function (it, i) {
+      var st = R.items[i];
+      if (!st || st.primero) return;
+      var correcta = it.respuesta || it.correcta || '';
+      errs.push({
+        n: it.numero || (i + 1),
+        pregunta: it.enunciado || it.instruccion || '',
+        respuesta: st.primerFallo != null && st.primerFallo !== '' ? st.primerFallo : '(sin respuesta)',
+        correcta: correcta
+      });
+    });
+    var prefijo = (serie.nombreEn || serie.nombre) + ' · Test ' + m[2] + (T.nivel ? ' · Nivel ' + T.nivel : '');
+    var detalles = formatearErrores(errs, prefijo);
+    try {
+      document.dispatchEvent(new CustomEvent('ejercicio:terminado', {
+        detail: {
+          tema: m[1] + '-test-' + m[2],
+          tema_titulo: T.titulo || serie.nombre,
+          ejercicio: tid,
+          titulo: T.titulo_en || T.titulo || tid,
+          numero: Number(m[2]) || 0,
+          aciertos: prim,
+          total: n,
+          detalles: detalles == null ? prefijo : detalles
+        }
+      }));
+    } catch (e) {}
+  }
+
   function pantallaResultado() {
     var n = T.items.length, prim = 0, seg = 0, pistas = 0, fallados = 0;
     var ya = [], aun = [], yaV = {}, aunV = {};
@@ -372,8 +516,11 @@
     var pct = prim / n * 100, pctR = Math.round(pct * 10) / 10;
     var med = nivelMedidor(pct);
     guardarHecho(tid, pct, prim, n);
+    enviarResultadoTematico(prim, n);
 
     function enlaceUnidad(it) {
+      if (!it.unidad_url || it.unidad == null) return null;
+      if (!unidadPublicada(m[1], it.unidad)) return null;
       return h('a', { href: it.unidad_url, target: '_blank', rel: 'noopener', class: 'tematico-unidad', 'data-unidad-url': it.unidad_url }, ['Repasar Unidad ' + it.unidad + (it.unidad_titulo ? ' · ' + it.unidad_titulo : '') + ' ↗']);
     }
     function lista(items, campo, vacio) {
