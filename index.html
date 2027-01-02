@@ -20,7 +20,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-SBS528RFHE', { cookie_domain: 'auto' });
+  (function () { var skip = !!navigator.webdriver; try { if (localStorage.getItem('es-no-analytics') === '1') skip = true; } catch (e) {} if (skip) window['ga-disable-G-SBS528RFHE'] = true; })(); gtag('config', 'G-SBS528RFHE', { cookie_domain: 'auto' });
 </script>
 </head>
 <body>
